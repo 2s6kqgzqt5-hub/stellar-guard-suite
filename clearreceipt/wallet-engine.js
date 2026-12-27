@@ -26,8 +26,8 @@ async function get(path,fetcher=globalThis.fetch){
 }
 async function verifyWallet(api){ok(api&&typeof api.isConnected==='function'&&typeof api.requestAccess==='function'&&typeof api.getNetworkDetails==='function'&&typeof api.getAddress==='function','Varial/Freighter SDK unavailable; use public-address view.');
  const d=await api.isConnected();ok(d&&!d.error&&d.isConnected===true,'Wallet extension not detected. Install Varial/Freighter or use public-address view.');
- const n=await api.getNetworkDetails();ok(n&&!n.error&&n.networkPassphrase===PASS,'Select Stellar TESTNET in your wallet; mainnet is not accepted.');
  const a=await api.requestAccess();ok(a&&!a.error&&address(a.address),'Wallet access rejected or invalid account.');
+ const n=await api.getNetworkDetails();ok(n&&!n.error&&n.networkPassphrase===PASS,'Select Stellar TESTNET in your wallet; mainnet is not accepted.');
  await requireWallet(api,a.address);return a.address;
 }
 async function requireWallet(api,a){const [n,k]=await Promise.all([api.getNetworkDetails(),api.getAddress()]);ok(n&&!n.error&&n.networkPassphrase===PASS&&k&&!k.error&&k.address===a,'Wallet network or active account changed. Reconnect.');return true}
