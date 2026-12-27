@@ -1,0 +1,51 @@
+name: Product verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  workbenches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: RunwayGuard
+        working-directory: runwayguard
+        run: |
+          python3 build.py
+          node --test verify.test.js local-workflow.test.js
+      - name: Historical reference and receipt verifier
+        working-directory: runwayguard/stellar-testnet
+        run: |
+          node --test test/workflow.test.mjs
+          node scripts/verify-live.mjs
+      - name: ClearReceipt
+        working-directory: clearreceipt
+        run: |
+          node build.js
+          node --test test.js integration-test.js integration-ui-test.js ui-dom-test.js workflow-test.js workflow-ui-test.js
+      - name: SwapProof Lab
+        working-directory: swapproof
+        run: |
+          node build.js
+          node --test test.js public-path.test.js ui-smoke.js local-workflow.test.js
+      - name: Reproducible checked-in HTML
+        run: git diff --exit-code -- runwayguard/START-RUNWAYGUARD.html clearreceipt/ClearReceipt.html swapproof/SwapProof-Lab.html
+  soroban_contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup show active-toolchain
+      - name: Locked host and scoped-authorization tests
+        working-directory: runwayguard/stellar-testnet/contracts
+        run: cargo test --locked
+
