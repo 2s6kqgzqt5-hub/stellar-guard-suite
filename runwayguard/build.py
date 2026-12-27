@@ -16,4 +16,4 @@ else:label='Fresh read-only Horizon evidence incomplete; final leg numbers are d
 label+='No new transactions.'
 out=p('template.html').replace('__ARCHIVE__',json.dumps(archive,separators=(',',':')).replace('<','\\u003c')).replace('__ENGINE__',p('engine.js')).replace('__LOCAL_STORE__',p('local-store.js')).replace('__UI__',p('ui.js')).replace('__READBACK_LABEL__',html.escape(label))
 assert not any(k in out for k in ['__ARCHIVE__','__ENGINE__','__LOCAL_STORE__','__UI__','__READBACK_LABEL__'])
-(root/'START-RUNWAYGUARD.html').write_text(out,encoding='utf-8')
+(root/'START-RUNWAYGUARD.html').write_text(out,encoding='utf-8',newline='\n')
