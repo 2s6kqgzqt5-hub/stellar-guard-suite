@@ -1,0 +1,27 @@
+{
+  "name": "runwayguard-wallet",
+  "version": "1.0.0",
+  "description": "RunwayGuard Stellar testnet wallet workflow",
+  "scripts": {
+    "build": "esbuild wallet-ui.mjs --bundle --platform=browser --minify --outfile=wallet.bundle.js --legal-comments=external",
+    "test": "node --test wallet.test.mjs",
+    "live-smoke": "node live-smoke.mjs",
+    "live-refusals": "node negative-smoke.mjs",
+    "browser-smoke": "node browser-smoke.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
+    "@stellar/varial-sdk": "7.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3"
+  },
+  "overrides": {
+    "axios": "1.23.0",
+    "semver": "7.8.6"
+  },
+  "private": true
+}
