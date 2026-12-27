@@ -1,0 +1,6 @@
+{
+  "kind": "UNSIGNED_REFUSAL_NO_SEND",
+  "ledger": 6380473,
+  "contractError": 8,
+  "diagnostic": "HostError: Error(Contract, #8)"
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "TESTNET_INTENT_ONLY",
+  "txHash": "6feb52619259287ab11cc75bf0e2ce4413d3c424d74fc0175c04ba34fc554409",
+  "source": "GA4YYUXETZ6SUB4NHUPZL6VQKUGDV73YQ42RRZGF2FETSEGFZYAPN7OS",
+  "operationSha256": "0b777f4239b34889e7b70a19e8c7a36e5581528589442dd36d9ce62d30ee0a1e",
+  "auth": "source_owner_exact_call_no_children",
+  "feeLimit": "339456",
+  "preview": {
+    "cash": "999998492",
+    "delta": "49998492",
+    "kind": 2,
+    "revision": "8",
+    "shares": "0"
+  }
+}

@@ -1,0 +1,9 @@
+   Compiling runwayguard-reserve v0.1.0 (/workspace/scratch/da376cce77de/runwayguard-workflow/contracts)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.30s
+     Running tests/scoped_auth.rs (target/debug/build/runwayguard-reserve/2e99e6ccc7e3a065/out/scoped_auth-2e99e6ccc7e3a065)
+
+running 1 test
+test allocation_authorizes_only_owner_action_not_a_blanket_vault_or_sac_grant ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

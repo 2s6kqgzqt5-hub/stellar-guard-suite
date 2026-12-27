@@ -1,0 +1,10 @@
+{
+  "kind": "UNSIGNED_UPLOAD_ONLY",
+  "ledger": 6380252,
+  "wasmBytes": 13350,
+  "minResourceFee": "126415035",
+  "assembledFee": "126415135",
+  "network": "TESTNET",
+  "asset": "test XLM, no real value",
+  "rawFeeUnitsPerXlm": "10000000"
+}

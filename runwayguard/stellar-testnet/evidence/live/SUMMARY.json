@@ -1,0 +1,29 @@
+{
+  "status": "FRESH_TESTNET_GUARD_OWNED_DEFINDEX_PAYOUT_VERIFIED",
+  "network": "Test SDF Network ; September 2015",
+  "source": "GA4YYUXETZ6SUB4NHUPZL6VQKUGDV73YQ42RRZGF2FETSEGFZYAPN7OS",
+  "payee": "GA62W2A4S5ES5G2BG6RGZNMK5QCVZ7ZBRZGRLB3PTKEWMYECPYZ6QHRB",
+  "contract": "CDAJNVIY4LEHUOU24VT6IAA5X2HWCTKSDVUKWX5BECBRJ7ENXEE7BFFP",
+  "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "vault": "CCLV4H7WTLJQ7ATLHBBQV2WW3OINF3FOY5XZ7VPHZO7NH3D2ZS4GFSF6",
+  "wasm": "4f56567fb1477ea9d3cf68793c0836170c2408b84c18cb2210784747a3453839",
+  "vaultWasm": "f345228dca59c6605789620e9ec62ff4847a0927c33dac7581a955fe746016be",
+  "depositHash": "56719a15ec6cf7445ca437b9ccbc8ed2146e0e229dfc52d95f7714a856c1f9f4",
+  "redeemHash": "6feb52619259287ab11cc75bf0e2ce4413d3c424d74fc0175c04ba34fc554409",
+  "payouts": [
+    "b62510da895554aee98fb54553cc3c8d32c6a5a66db20135bd908bbc777b1777",
+    "3e858e708762e5a6c5787b6826afafb915571bf5006f6d906e54d2eb34eb326c",
+    "ed082934491b014e07e85ec292b0dd177cb80969e86f5d47ff549e76d7904e22"
+  ],
+  "lastLedger": 6380523,
+  "sharesMinted": "29981",
+  "actualExitCredit": "49998492",
+  "last": {
+    "creditedTotal": "9990000000",
+    "guardCash": "9998492",
+    "shares": "0",
+    "allThreeBillsMarkedPaid": true,
+    "buffer": "500000000"
+  },
+  "claim": "Faucet-only test XLM. Testnet integration and independent receipt/balance proof; not production, a buyer pilot, or a contest submission."
+}

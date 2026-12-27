@@ -1,0 +1,9 @@
+{
+  "kind": "TESTNET_INTENT_ONLY",
+  "txHash": "ea1e3579d7a5a072bee6f1fa62e0a858fe9cc19a7d6e8b31295f7f6addb29d33",
+  "source": "GA4YYUXETZ6SUB4NHUPZL6VQKUGDV73YQ42RRZGF2FETSEGFZYAPN7OS",
+  "operationSha256": "2f11b5a8f566231ea47eebfca4d98291db41faaaf49ffccccb87c2f304719ce9",
+  "auth": "source_owner_exact_call_no_children",
+  "feeLimit": "198106",
+  "preview": "7"
+}

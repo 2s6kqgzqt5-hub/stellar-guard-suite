@@ -1,0 +1,11 @@
+SWAPPROOF LAB 0.2 | STELLAR READ-ONLY PATH EVIDENCE + LOCAL CASE WORKFLOW
+
+1. Open SwapProof-Lab.html with Chrome/Edge or a modern browser. It is the single usable entrypoint and runs offline.
+2. In "Your local swap case" (clearly marked synthetic, no network), enter your own swap or proof case: case name, network, intent ID, recipient alias, asset in/out aliases, amount in, minimum out, platform, fee revision, evidence stage and observed output. Click Evaluate local case. Enter amounts as positive integer strings in smallest units. Do not paste keys, signed XDR, secrets or personal wallet data.
+   Example: My hosting swap / testnet / my-swap-01 / my-alias / synthetic-XLM -> synthetic-USDC / 250000000 / minimum 12000000 / aggregator / fee-my-v2 / confirmed-output observed 12500000 gives RECONCILED (synthetic, not real funds). Observed 11000000 gives CONFIRMED_UNRECONCILED. Quote only gives QUOTED; quote + build gives READY_TO_SIGN; signed only gives SIGNED.
+3. Reload the page or close and reopen the browser. The case inputs, decision, revision and last verdict restore from localStorage. Storage keys: swapproof.local.state.v1 (current), swapproof.local.state.v1.backup (backup), swapproof.local.pending.v1 (in-flight import marker). No server is used.
+4. Click Export proof pack to download one JSON pack with inputs, trace, decision checks, verdict, reason, timestamp, revision and hashes. Import it with the file control or paste box. Bad or tampered packs are refused and change nothing. Reset returns the fresh synthetic baseline.
+5. Read the dated public path receipt separately. Click Replay at capture time to see why it is still only a quote; Check expiry now returns the current local age. The public capture is read-only and is not a Soroswap quote or a swap.
+6. Click Run all acceptance cases to reproduce all 41 synthetic outcomes. Inspect any row and download the separate synthetic QA report.
+
+HTML is offline; no wallet, keys, funds, network access, or installation. The captured Horizon response is real; synthetic traces and the local case panel stay labelled synthetic. Soroswap auth was unavailable: no authenticated Soroswap quote or live integration. See README for schema, storage details and developer tests.

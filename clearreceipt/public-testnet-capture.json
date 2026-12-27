@@ -1,0 +1,79 @@
+{
+  "capturedAt": "2026-12-26T06:20:19Z",
+  "chain": "stellar-testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "sourceBase": "https://horizon-testnet.stellar.org",
+  "operation": {
+    "id": "27695959169351681",
+    "paging_token": "27695959169351681",
+    "type": "payment",
+    "transaction_successful": true,
+    "transaction_hash": "37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4",
+    "created_at": "2026-12-26T06:20:00Z",
+    "source_account": "GCNIJH4ZS3XLNKS3FGUCV4B5RVXSMS7I7GCCBKQSHIGWREPBDXIQBSQE",
+    "from": "GCNIJH4ZS3XLNKS3FGUCV4B5RVXSMS7I7GCCBKQSHIGWREPBDXIQBSQE",
+    "to": "GB24RIC7JMWTDYNPUZCFQ3KFB7SYZDEMIIBSMNJZ6CH56LC7R4JE7URN",
+    "asset_type": "credit_alphanum4",
+    "asset_code": "USDC",
+    "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "amount": "120.0000000"
+  },
+  "transaction": {
+    "id": "37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4",
+    "hash": "37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4",
+    "successful": true,
+    "ledger": 6448468,
+    "created_at": "2026-12-26T06:20:00Z",
+    "operation_count": 1,
+    "memo_type": "text",
+    "fee_charged": "100"
+  },
+  "ledger": {
+    "sequence": 6448468,
+    "hash": "bc9c21f6826256e11d3ff71d0dd7ad006bab999c76b9084c43e77aed864f093e",
+    "closed_at": "2026-12-26T06:20:00Z"
+  },
+  "transactionPayment": {
+    "id": "27695959169351681",
+    "paging_token": "27695959169351681",
+    "type": "payment",
+    "transaction_successful": true,
+    "transaction_hash": "37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4",
+    "created_at": "2026-12-26T06:20:00Z",
+    "source_account": "GCNIJH4ZS3XLNKS3FGUCV4B5RVXSMS7I7GCCBKQSHIGWREPBDXIQBSQE",
+    "from": "GCNIJH4ZS3XLNKS3FGUCV4B5RVXSMS7I7GCCBKQSHIGWREPBDXIQBSQE",
+    "to": "GB24RIC7JMWTDYNPUZCFQ3KFB7SYZDEMIIBSMNJZ6CH56LC7R4JE7URN",
+    "asset_type": "credit_alphanum4",
+    "asset_code": "USDC",
+    "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "amount": "120.0000000"
+  },
+  "responseMeta": [
+    {
+      "url": "https://horizon-testnet.stellar.org/operations/27695959169351681",
+      "httpStatus": 200,
+      "sha256Raw": "bf41091aaaa92b36fa82f3b0dcf485e14563e88eba349a8c921f1635e367db20"
+    },
+    {
+      "url": "https://horizon-testnet.stellar.org/transactions/37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4",
+      "httpStatus": 200,
+      "sha256Raw": "28719931446b08a460c08af43d3f1623b5bd670d79902426349b56685b271c8f"
+    },
+    {
+      "url": "https://horizon-testnet.stellar.org/transactions/37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4/payments?limit=200",
+      "httpStatus": 200,
+      "sha256Raw": "797835b26f7459872461bd2627863833de90615159b4fc557ee78be6f0751db5"
+    },
+    {
+      "url": "https://horizon-testnet.stellar.org/ledgers/6448468",
+      "httpStatus": 200,
+      "sha256Raw": "f64853f8014344987b21c5488f5348c98a6a98b093ed6fd4c8c7d69a441e0899"
+    }
+  ],
+  "limits": [
+    "public testnet operation, not origin of a real customer obligation",
+    "independent endpoints on same Horizon indexer; not independent validator quorum proof",
+    "raw response hashes include fields deliberately discarded from this minimal evidence packet; exact persisted projection separately fingerprinted",
+    "no transaction submission, wallet, account creation, recipient contact or proof of off-chain settlement"
+  ]
+}

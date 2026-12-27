@@ -1,0 +1,20 @@
+{
+  "name": "runwayguard",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node src/server.mjs",
+    "evidence": "node src/demo.mjs",
+    "rpc:probe": "node src/rpc-probe.mjs",
+    "observe": "node src/stellar-observe.mjs",
+    "verify": "node scripts/verify-evidence.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  }
+}

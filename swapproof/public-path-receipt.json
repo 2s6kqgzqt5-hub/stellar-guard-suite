@@ -1,0 +1,79 @@
+{
+  "schema": "swapproof.horizon.public-path-receipt.v1",
+  "captured_at": "2026-12-26T06:20:59.992Z",
+  "source": "Stellar public Horizon, classic pathfinding only",
+  "intent": {
+    "network": "mainnet",
+    "source_asset": "native",
+    "source_amount_units": "100000000",
+    "destination_asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+    "min_out_units": "10000000",
+    "base_fee_budget_stroops": "10000",
+    "max_observation_age_seconds": 60
+  },
+  "provenance": {
+    "scope": "Public HTTP GET response capture; no transaction, wallet, simulation, signing or credentials.",
+    "issuer_reference": "https://www.circle.com/multi-chain-usdc/stellar",
+    "path_reference": "https://developers.stellar.org/docs/data/apis/horizon/api-reference/list-strict-send-payment-paths",
+    "fee_reference": "https://developers.stellar.org/docs/data/apis/horizon/api-reference/retrieve-fee-stats",
+    "soroswap_reference": "https://docs.soroswap.finance/api/quickstart",
+    "integrity": "Body hashes record original UTF-8 response bytes, not a signed proof."
+  },
+  "records": [
+    {
+      "label": "soroswap_auth",
+      "method": "GET",
+      "url": "https://api.soroswap.finance/protocols?network=mainnet",
+      "requested_at": "2026-12-26T06:20:51.181Z",
+      "received_at": "2026-12-26T06:20:51.898Z",
+      "http_status": 401,
+      "response_date": "Sat, 26 Dec 2026 06:20:58 GMT",
+      "body_utf8": "{\"statusCode\":401,\"error\":\"Unauthorized\",\"code\":\"MISSING_CREDENTIAL\",\"message\":\"Missing credential. Get an API key at https://console.soroswap.finance/register and send it as \\\"Authorization: Bearer sk_...\\\"\",\"registerUrl\":\"https://console.soroswap.finance/register\"}",
+      "body_sha256": "a18b173b6f9f22e698c61ab720da53acacbacfff34c0165bf9d53c5e0920b952"
+    },
+    {
+      "label": "root_before",
+      "method": "GET",
+      "url": "https://horizon.stellar.org/",
+      "requested_at": "2026-12-26T06:20:51.898Z",
+      "received_at": "2026-12-26T06:20:53.566Z",
+      "http_status": 200,
+      "response_date": "Sat, 26 Dec 2026 06:20:59 GMT",
+      "body_utf8": "{\n  \"_links\": {\n    \"account\": {\n      \"href\": \"https://horizon.stellar.org/accounts/{account_id}\",\n      \"templated\": true\n    },\n    \"accounts\": {\n      \"href\": \"https://horizon.stellar.org/accounts{?signer,sponsor,asset,liquidity_pool,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"account_transactions\": {\n      \"href\": \"https://horizon.stellar.org/accounts/{account_id}/transactions{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"claimable_balances\": {\n      \"href\": \"https://horizon.stellar.org/claimable_balances{?asset,sponsor,claimant,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"assets\": {\n      \"href\": \"https://horizon.stellar.org/assets{?asset_code,asset_issuer,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"effects\": {\n      \"href\": \"https://horizon.stellar.org/effects{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"fee_stats\": {\n      \"href\": \"https://horizon.stellar.org/fee_stats\"\n    },\n    \"ledger\": {\n      \"href\": \"https://horizon.stellar.org/ledgers/{sequence}\",\n      \"templated\": true\n    },\n    \"ledgers\": {\n      \"href\": \"https://horizon.stellar.org/ledgers{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"liquidity_pools\": {\n      \"href\": \"https://horizon.stellar.org/liquidity_pools{?reserves,account,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"offer\": {\n      \"href\": \"https://horizon.stellar.org/offers/{offer_id}\",\n      \"templated\": true\n    },\n    \"offers\": {\n      \"href\": \"https://horizon.stellar.org/offers{?selling,buying,seller,sponsor,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"operation\": {\n      \"href\": \"https://horizon.stellar.org/operations/{id}\",\n      \"templated\": true\n    },\n    \"operations\": {\n      \"href\": \"https://horizon.stellar.org/operations{?cursor,limit,order,include_failed}\",\n      \"templated\": true\n    },\n    \"order_book\": {\n      \"href\": \"https://horizon.stellar.org/order_book{?selling_asset_type,selling_asset_code,selling_asset_issuer,buying_asset_type,buying_asset_code,buying_asset_issuer,limit}\",\n      \"templated\": true\n    },\n    \"payments\": {\n      \"href\": \"https://horizon.stellar.org/payments{?cursor,limit,order,include_failed}\",\n      \"templated\": true\n    },\n    \"self\": {\n      \"href\": \"https://horizon.stellar.org/\"\n    },\n    \"strict_receive_paths\": {\n      \"href\": \"https://horizon.stellar.org/paths/strict-receive{?source_assets,source_account,destination_account,destination_asset_type,destination_asset_issuer,destination_asset_code,destination_amount}\",\n      \"templated\": true\n    },\n    \"strict_send_paths\": {\n      \"href\": \"https://horizon.stellar.org/paths/strict-send{?destination_account,destination_assets,source_asset_type,source_asset_issuer,source_asset_code,source_amount}\",\n      \"templated\": true\n    },\n    \"trade_aggregations\": {\n      \"href\": \"https://horizon.stellar.org/trade_aggregations?base_asset_type={base_asset_type}\\u0026base_asset_code={base_asset_code}\\u0026base_asset_issuer={base_asset_issuer}\\u0026counter_asset_type={counter_asset_type}\\u0026counter_asset_code={counter_asset_code}\\u0026counter_asset_issuer={counter_asset_issuer}\",\n      \"templated\": true\n    },\n    \"trades\": {\n      \"href\": \"https://horizon.stellar.org/trades?base_asset_type={base_asset_type}\\u0026base_asset_code={base_asset_code}\\u0026base_asset_issuer={base_asset_issuer}\\u0026counter_asset_type={counter_asset_type}\\u0026counter_asset_code={counter_asset_code}\\u0026counter_asset_issuer={counter_asset_issuer}\",\n      \"templated\": true\n    },\n    \"transaction\": {\n      \"href\": \"https://horizon.stellar.org/transactions/{hash}\",\n      \"templated\": true\n    },\n    \"transactions\": {\n      \"href\": \"https://horizon.stellar.org/transactions{?cursor,limit,order}\",\n      \"templated\": true\n    }\n  },\n  \"horizon_version\": \"30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd\",\n  \"core_version\": \"stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)\",\n  \"ingest_latest_ledger\": 66194920,\n  \"history_latest_ledger\": 66194920,\n  \"history_latest_ledger_closed_at\": \"2026-12-26T06:20:55Z\",\n  \"history_elder_ledger\": 59887441,\n  \"core_latest_ledger\": 66194920,\n  \"network_passphrase\": \"Public Global Stellar Network ; September 2015\",\n  \"current_protocol_version\": 30,\n  \"supported_protocol_version\": 30,\n  \"core_supported_protocol_version\": 30\n}",
+      "body_sha256": "ea052bae6ec2ecb36b207c0802d81251621e2ea5c533b05ef13ddff98ed9b00e"
+    },
+    {
+      "label": "strict_send",
+      "method": "GET",
+      "url": "https://horizon.stellar.org/paths/strict-send?source_asset_type=native&source_amount=10.0000000&destination_assets=USDC%3AGA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "requested_at": "2026-12-26T06:20:53.566Z",
+      "received_at": "2026-12-26T06:20:55.196Z",
+      "http_status": 200,
+      "response_date": "Sat, 26 Dec 2026 06:21:02 GMT",
+      "body_utf8": "{\n  \"_embedded\": {\n    \"records\": [\n      {\n        \"source_asset_type\": \"native\",\n        \"source_amount\": \"10.0000000\",\n        \"destination_asset_type\": \"credit_alphanum4\",\n        \"destination_asset_code\": \"USDC\",\n        \"destination_asset_issuer\": \"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN\",\n        \"destination_amount\": \"1.1527220\",\n        \"path\": []\n      }\n    ]\n  }\n}",
+      "body_sha256": "68095c8e7ecb60a12a72ccaac0cbb6708a0b073ff33f66f8ead8bae0e63ad2a7"
+    },
+    {
+      "label": "fee_stats",
+      "method": "GET",
+      "url": "https://horizon.stellar.org/fee_stats",
+      "requested_at": "2026-12-26T06:20:55.196Z",
+      "received_at": "2026-12-26T06:20:56.716Z",
+      "http_status": 200,
+      "response_date": "Sat, 26 Dec 2026 06:21:03 GMT",
+      "body_utf8": "{\n  \"last_ledger\": \"66194921\",\n  \"last_ledger_base_fee\": \"100\",\n  \"ledger_capacity_usage\": \"0.57\",\n  \"fee_charged\": {\n    \"max\": \"1436392\",\n    \"min\": \"100\",\n    \"mode\": \"100\",\n    \"p10\": \"100\",\n    \"p20\": \"100\",\n    \"p30\": \"100\",\n    \"p40\": \"100\",\n    \"p50\": \"100\",\n    \"p60\": \"100\",\n    \"p70\": \"100\",\n    \"p80\": \"100\",\n    \"p90\": \"3522\",\n    \"p95\": \"6991\",\n    \"p99\": \"13356\"\n  },\n  \"max_fee\": {\n    \"max\": \"77770000\",\n    \"min\": \"100\",\n    \"mode\": \"58005\",\n    \"p10\": \"171\",\n    \"p20\": \"250\",\n    \"p30\": \"512\",\n    \"p40\": \"1395\",\n    \"p50\": \"5009\",\n    \"p60\": \"12105\",\n    \"p70\": \"20001\",\n    \"p80\": \"58005\",\n    \"p90\": \"75495\",\n    \"p95\": \"270000\",\n    \"p99\": \"2000001\"\n  }\n}",
+      "body_sha256": "d383c3a8a5611bf95f509e68013b52fd22795ce3f7f9e6d50bba8bb6fcd358cd"
+    },
+    {
+      "label": "root_after",
+      "method": "GET",
+      "url": "https://horizon.stellar.org/",
+      "requested_at": "2026-12-26T06:20:56.716Z",
+      "received_at": "2026-12-26T06:20:59.992Z",
+      "http_status": 200,
+      "response_date": "Sat, 26 Dec 2026 06:21:04 GMT",
+      "body_utf8": "{\n  \"_links\": {\n    \"account\": {\n      \"href\": \"https://horizon.stellar.org/accounts/{account_id}\",\n      \"templated\": true\n    },\n    \"accounts\": {\n      \"href\": \"https://horizon.stellar.org/accounts{?signer,sponsor,asset,liquidity_pool,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"account_transactions\": {\n      \"href\": \"https://horizon.stellar.org/accounts/{account_id}/transactions{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"claimable_balances\": {\n      \"href\": \"https://horizon.stellar.org/claimable_balances{?asset,sponsor,claimant,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"assets\": {\n      \"href\": \"https://horizon.stellar.org/assets{?asset_code,asset_issuer,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"effects\": {\n      \"href\": \"https://horizon.stellar.org/effects{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"fee_stats\": {\n      \"href\": \"https://horizon.stellar.org/fee_stats\"\n    },\n    \"ledger\": {\n      \"href\": \"https://horizon.stellar.org/ledgers/{sequence}\",\n      \"templated\": true\n    },\n    \"ledgers\": {\n      \"href\": \"https://horizon.stellar.org/ledgers{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"liquidity_pools\": {\n      \"href\": \"https://horizon.stellar.org/liquidity_pools{?reserves,account,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"offer\": {\n      \"href\": \"https://horizon.stellar.org/offers/{offer_id}\",\n      \"templated\": true\n    },\n    \"offers\": {\n      \"href\": \"https://horizon.stellar.org/offers{?selling,buying,seller,sponsor,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"operation\": {\n      \"href\": \"https://horizon.stellar.org/operations/{id}\",\n      \"templated\": true\n    },\n    \"operations\": {\n      \"href\": \"https://horizon.stellar.org/operations{?cursor,limit,order,include_failed}\",\n      \"templated\": true\n    },\n    \"order_book\": {\n      \"href\": \"https://horizon.stellar.org/order_book{?selling_asset_type,selling_asset_code,selling_asset_issuer,buying_asset_type,buying_asset_code,buying_asset_issuer,limit}\",\n      \"templated\": true\n    },\n    \"payments\": {\n      \"href\": \"https://horizon.stellar.org/payments{?cursor,limit,order,include_failed}\",\n      \"templated\": true\n    },\n    \"self\": {\n      \"href\": \"https://horizon.stellar.org/\"\n    },\n    \"strict_receive_paths\": {\n      \"href\": \"https://horizon.stellar.org/paths/strict-receive{?source_assets,source_account,destination_account,destination_asset_type,destination_asset_issuer,destination_asset_code,destination_amount}\",\n      \"templated\": true\n    },\n    \"strict_send_paths\": {\n      \"href\": \"https://horizon.stellar.org/paths/strict-send{?destination_account,destination_assets,source_asset_type,source_asset_issuer,source_asset_code,source_amount}\",\n      \"templated\": true\n    },\n    \"trade_aggregations\": {\n      \"href\": \"https://horizon.stellar.org/trade_aggregations?base_asset_type={base_asset_type}\\u0026base_asset_code={base_asset_code}\\u0026base_asset_issuer={base_asset_issuer}\\u0026counter_asset_type={counter_asset_type}\\u0026counter_asset_code={counter_asset_code}\\u0026counter_asset_issuer={counter_asset_issuer}\",\n      \"templated\": true\n    },\n    \"trades\": {\n      \"href\": \"https://horizon.stellar.org/trades?base_asset_type={base_asset_type}\\u0026base_asset_code={base_asset_code}\\u0026base_asset_issuer={base_asset_issuer}\\u0026counter_asset_type={counter_asset_type}\\u0026counter_asset_code={counter_asset_code}\\u0026counter_asset_issuer={counter_asset_issuer}\",\n      \"templated\": true\n    },\n    \"transaction\": {\n      \"href\": \"https://horizon.stellar.org/transactions/{hash}\",\n      \"templated\": true\n    },\n    \"transactions\": {\n      \"href\": \"https://horizon.stellar.org/transactions{?cursor,limit,order}\",\n      \"templated\": true\n    }\n  },\n  \"horizon_version\": \"30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd\",\n  \"core_version\": \"stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)\",\n  \"ingest_latest_ledger\": 66194921,\n  \"history_latest_ledger\": 66194921,\n  \"history_latest_ledger_closed_at\": \"2026-12-26T06:21:00Z\",\n  \"history_elder_ledger\": 59887441,\n  \"core_latest_ledger\": 66194921,\n  \"network_passphrase\": \"Public Global Stellar Network ; September 2015\",\n  \"current_protocol_version\": 30,\n  \"supported_protocol_version\": 30,\n  \"core_supported_protocol_version\": 30\n}",
+      "body_sha256": "15f5fff5cace216cd37252b1fdd49e509c00886e4f54dd3dd4a5e897c99a1346"
+    }
+  ]
+}

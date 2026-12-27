@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none';">
+<title>SwapProof Lab — Stellar swap acceptance</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1019;--panel:#121b29;--line:#29394b;--ink:#ecf3f7;--muted:#9caec0;--mint:#5de1b5;--amber:#ffc778;--red:#ff9696;--blue:#98b9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 100% 0%,#173c39 0%,transparent 38%),radial-gradient(ellipse at 0% 45%,#15213b 0%,transparent 42%),var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue)}button,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}.wrap{max-width:1240px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:750;letter-spacing:-.02em}.mark{width:38px;height:38px;border:1px solid #348a75;border-radius:12px;display:grid;place-items:center;background:#142e30;color:var(--mint);font-size:22px}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:700;color:var(--muted)}.statuspill{border:1px solid #37675b;color:var(--mint);background:#122b26;padding:6px 13px;border-radius:99px;white-space:nowrap;font-size:12px}.hero{display:grid;grid-template-columns:1.4fr .9fr;gap:30px;align-items:center;padding:34px 0 24px}.hero h1{font-size:clamp(31px,4.2vw,53px);line-height:1.08;letter-spacing:-.048em;margin:0 0 16px}.hero p{margin:0;color:var(--muted);max-width:660px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:1px solid #3b5365;background:#243341;color:var(--ink);padding:10px 18px;border-radius:8px;font-weight:680}.btn.primary{background:var(--mint);border-color:var(--mint);color:#09251c}.btn:hover{filter:brightness(1.14)}.btn:disabled{opacity:.4;cursor:not-allowed}.heroart{border-radius:20px;border:1px solid var(--line);padding:20px;background:linear-gradient(150deg,#172b36,#101722);box-shadow:0 18px 50px #0004}.heroart .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.flow div{padding:12px;border-radius:10px;background:#111f2b;border:1px solid #375062;text-align:center;font-size:14px}.flow .end{border-color:var(--mint);color:var(--mint)}.dash{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px}.metric{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:17px 20px}.metric strong{display:block;font-size:30px;line-height:1.2;letter-spacing:-.05em}.metric p{font-size:12px;color:var(--muted);margin:4px 0 0}.metric .good{color:var(--mint)}.metric .bad{color:var(--amber)}.workspace{display:grid;grid-template-columns:.9fr 1.5fr;gap:16px}.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px;box-shadow:0 5px 22px #0002;min-width:0}.panel h2{margin:0 0 8px;font-size:19px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}.pick{width:100%;background:#0c1724;color:var(--ink);border:1px solid #3a5268;border-radius:8px;padding:12px;max-width:100%}.scenario{padding:14px;background:#0e1824;border:1px solid #263c4c;border-radius:10px;margin:12px 0;font-size:13px;color:var(--muted)}.verdict{border:1px solid #a47b42;background:#332a1c;border-radius:12px;padding:18px;margin:16px 0}.verdict.good{border-color:#347d68;background:#193b31}.verdict.bad{border-color:#92545a;background:#332228}.v-label{font-size:11px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}.verdict.good .v-label{color:var(--mint)}.verdict.bad .v-label{color:var(--red)}.verdict h3{font-size:24px;line-height:1.22;margin:5px 0 7px}.verdict p{margin:0;font-size:14px}.comparator{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.cmp{border:1px solid var(--line);padding:12px;border-radius:9px;font-size:13px;background:#0f1824}.cmp b{display:block;margin:5px 0;font-size:16px;line-height:1.2}.cmp .wrong{color:var(--amber)}.cmp .ok{color:var(--mint)}.trace{list-style:none;padding:0;margin:0;display:grid;gap:8px}.trace li{border-left:2px solid #405965;padding:6px 12px;background:#101b28;font-size:13px;overflow-wrap:anywhere}.trace li strong{color:var(--blue);display:block;font-size:12px}.trace li span{color:var(--muted)}.tag{padding:4px 8px;border:1px solid #435d6b;border-radius:6px;font-size:11px;color:var(--muted)}.tag.pass{border-color:#3c8d73;color:var(--mint)}.tag.fail{border-color:#9c5860;color:var(--red)}.suite{margin-top:16px}.suite-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.suite-table{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:9px;margin-top:12px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;min-width:570px}th,td{padding:10px 14px;border-bottom:1px solid #263747}th{position:sticky;top:0;background:#172536;color:var(--muted);font-size:12px}td:first-child{width:38%}td button{background:none;color:var(--ink);border:0;text-align:left;padding:0;text-decoration:underline;text-underline-offset:3px}.custom{margin-top:16px}.custom textarea{width:100%;min-height:180px;resize:vertical;background:#0a1420;color:#d5e8ef;padding:13px;border:1px solid #3d5268;border-radius:9px;font:12px/1.5 "Cascadia Mono",Consolas,monospace}.custom .btn{margin:9px 6px 0 0}.notes{font-size:13px;margin:24px 0;color:var(--muted)}.notes li{margin:6px 0}.footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:12px}.hidden{display:none!important}.small{font-size:11px;color:var(--muted)}.warn{color:var(--amber)}details{margin-top:12px}summary{cursor:pointer;color:var(--blue)}pre{background:#0a1420;border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:12px/1.45 "Cascadia Mono",Consolas,monospace}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.wrap{padding:15px}.hero,.workspace{grid-template-columns:1fr}.hero{padding:26px 0}.dash{grid-template-columns:1fr 1fr}.metric:nth-child(3){grid-column:1/-1}.top{align-items:flex-start}.statuspill{white-space:normal;font-size:11px}.panel{padding:15px}.comparator{grid-template-columns:1fr}.footer{flex-direction:column}.heroart{padding:14px}}
+.local-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.local-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:650}.local-grid input,.local-grid select,.local-panel textarea{background:#0d1522;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 10px;font:inherit;min-width:0;width:100%}.local-panel textarea{min-height:110px;margin:8px 0}.local-status{font-size:12px;color:var(--muted);border:1px solid var(--line);background:#0d1522;border-radius:8px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}.local-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.local-panel pre{max-height:320px;overflow:auto}.local-import{display:none}.local-panel code{color:var(--mint);overflow-wrap:anywhere}.local-panel h3{margin:14px 0 6px}@media(max-width:760px){.local-grid{grid-template-columns:1fr}}</style></head>
+<body><main class="wrap"><noscript><p class="warn">JavaScript must be enabled to run this entirely local test lab. No scripts are loaded from the internet.</p></noscript><header class="top"><div class="brand"><span class="mark" aria-hidden="true">✓</span><div>SwapProof Lab<div class="eyebrow">Creative Build Team 3 · Acceptance prototype</div></div></div><span class="statuspill">OFFLINE · PUBLIC CAPTURE + SYNTHETIC</span></header>
+<section class="hero"><div><div class="eyebrow">Stellar / Soroswap integration</div><h1>A quote is not a completed swap.</h1><p>Test how a wallet or agent understands a swap result before releasing its integration. Spot misleading success states, missing trustlines, stale fees and ambiguous sends in a single click.</p><div class="cta"><button class="btn primary" id="runAll">Run all acceptance cases</button><button class="btn" id="example">Show a matching receipt</button></div></div>
+<aside class="heroart"><div class="eyebrow">Evidence flow</div><div class="flow"><div>Quote</div><div>Build</div><div>Sign</div><div>Submit</div><div>Confirm</div><div class="end">Reconcile</div></div><p class="small">A recorded transaction result must match the exact intent, asset, recipient and minimum. The lab never submits a transaction.</p></aside></section>
+<section class="panel suite" aria-label="Captured real public data">
+<div class="eyebrow" style="color:var(--blue)">New · Actual public observation · Stellar Horizon</div>
+<div class="suite-header"><div><h2>Observe, then prove nothing moved.</h2><p class="sub">A real classic Stellar path response, not an authenticated Soroswap quote.</p></div><span class="tag">READ-ONLY</span></div>
+<div class="verdict"><div class="v-label" id="publicMode">Checking capture locally</div><h3 id="publicAmounts">Verifying public receipt…</h3><p id="publicLedger"></p><h3 id="publicState" aria-live="polite"></h3><p id="publicReason"></p><p id="publicFees" class="small" style="margin-top:8px"></p></div>
+<div class="cta" style="margin-top:12px"><button type="button" class="btn primary" id="publicReplay">Replay at capture time</button><button type="button" class="btn" id="publicCheck">Check expiry now</button></div>
+<p class="small">The quote ages offline; replay changes only the evaluation clock. This exhibit never signs, builds, submits or refreshes a quote. Soroswap's public protocols request was 401 (missing API credential). No credential was supplied.</p>
+<details><summary>Inspect exact captured HTTP responses and hashes</summary><pre id="publicRaw"></pre></details>
+<details><summary>Inspect normalized observation</summary><pre id="publicDecision"></pre></details>
+<p class="small"><a href="https://developers.stellar.org/docs/data/apis/horizon/api-reference/list-strict-send-payment-paths" target="_blank" rel="noopener noreferrer">Stellar path docs</a> · <a href="https://developers.stellar.org/docs/data/apis/horizon/api-reference/retrieve-fee-stats" target="_blank" rel="noopener noreferrer">Fee evidence</a> · <a href="https://www.circle.com/multi-chain-usdc/stellar" target="_blank" rel="noopener noreferrer">USDC issuer</a></p>
+</section>
+<section class="panel local-panel" aria-label="Your local swap case">
+<div class="suite-header"><div><div class="eyebrow" style="color:var(--mint)">Your local swap case · synthetic · no network</div><h2>Enter your own swap or proof case.</h2><p class="sub">Use aliases and positive integer strings in smallest units. This builds one clearly synthetic normalized trace and checks it locally. No chain call, wallet, signing or network is used. Do not paste keys, signed XDR, secrets or personal wallet data.</p></div><span class="tag">LOCAL ONLY</span></div>
+<div class="local-grid">
+<label for="localCaseName">Case name<input id="localCaseName" maxlength="100" spellcheck="false"></label>
+<label for="localIntentId">Intent ID (alias)<input id="localIntentId" maxlength="100" spellcheck="false"></label>
+<label for="localRecipient">Recipient alias<input id="localRecipient" maxlength="100" spellcheck="false"></label>
+<label for="localNetwork">Network<select id="localNetwork"><option value="testnet">testnet</option><option value="mainnet">mainnet</option></select></label>
+<label for="localAssetIn">Asset in (alias)<input id="localAssetIn" maxlength="100" spellcheck="false"></label>
+<label for="localAssetOut">Asset out (alias)<input id="localAssetOut" maxlength="100" spellcheck="false"></label>
+<label for="localAmountIn">Amount in (smallest units)<input id="localAmountIn" inputmode="numeric" spellcheck="false"></label>
+<label for="localMinOut">Minimum output (smallest units)<input id="localMinOut" inputmode="numeric" spellcheck="false"></label>
+<label for="localPlatform">Platform<select id="localPlatform"><option value="aggregator">aggregator</option><option value="router">router</option><option value="sdex">sdex</option></select></label>
+<label for="localFeeRevision">Fee revision (alias)<input id="localFeeRevision" maxlength="100" spellcheck="false"></label>
+<label for="localEvidenceStage">Evidence stage<select id="localEvidenceStage"><option value="quote-only">Quote only</option><option value="build-ready">Quote + build ready</option><option value="signed-only">Quote + build + signed only</option><option value="confirmed-output">Confirmed output receipt</option></select></label>
+<label for="localObservedOutput">Observed output (smallest units; confirmed stage)<input id="localObservedOutput" inputmode="numeric" spellcheck="false"></label>
+</div>
+<div class="local-row"><button type="button" class="btn primary" id="localEvaluate">Evaluate local case</button><button type="button" class="btn" id="localReset">Reset local case</button></div>
+<p class="warn small" id="localCaseError" role="alert"></p>
+<div class="local-status" id="localStatus" aria-live="polite"></div>
+<section class="verdict" id="localVerdict" aria-live="polite"><div class="v-label" id="localVerdictLabel"></div><h3 id="localVerdictTitle"></h3><p id="localReason"></p><p id="localNext"></p></section>
+<p class="small">Revision <strong id="localRevision">0</strong> · synthetic local case only · not a real swap or on-chain proof.</p>
+<h3>Local checks</h3><ol class="trace" id="localTimeline"></ol>
+<details><summary>Local case input schema (swapproof.case.v1)</summary><pre>{"schema":"swapproof.case.v1","localOnly":true,"synthetic":true,"caseName":"my-swap","network":"testnet","intentId":"my-case-01","recipient":"my-alias","assetIn":"local-XLM","assetOut":"local-USDC","amountIn":"100000000","minOut":"5000000","platform":"aggregator","feeRevision":"fee-local-v1","evidenceStage":"confirmed-output","observedOutput":"5200000"}</pre><p class="small">Fields: network testnet/mainnet; platform aggregator/router/sdex; evidenceStage quote-only/build-ready/signed-only/confirmed-output. Amounts are positive integer strings in smallest units. The local hash in a confirmed synthetic trace is derived from local inputs and is not an on-chain transaction hash.</p></details>
+<details><summary>Inspect local proof pack JSON</summary><pre id="localEvidenceJson"></pre></details>
+<h3>Export / import proof pack</h3>
+<div class="local-row"><button type="button" class="btn" id="localExport">Export proof pack</button><label class="btn" for="localImportFile">Choose proof pack file</label><input class="local-import" id="localImportFile" type="file" accept="application/json,.json"></div>
+<label class="small" for="localImportText">Or paste a proof pack JSON</label>
+<textarea id="localImportText" spellcheck="false" aria-label="Paste local proof pack JSON"></textarea>
+<div class="local-row"><button type="button" class="btn" id="localImportPaste">Import pasted pack</button></div>
+<p class="small" id="localMessage" aria-live="polite"></p>
+<p class="small">Stored only in this browser profile: current state <code>swapproof.local.state.v1</code>, backup <code>swapproof.local.state.v1.backup</code>, pending import <code>swapproof.local.pending.v1</code>. No server is used.</p>
+</section>
+<div style="margin-top:22px" class="eyebrow">Synthetic acceptance cases (separate from public observation)</div>
+<section class="dash" aria-label="Acceptance test metrics" aria-live="polite"><div class="metric"><div class="eyebrow">Executed fixtures</div><strong class="good" id="total">—</strong><p id="totalLabel">Run the suite to reproduce results</p></div><div class="metric"><div class="eyebrow">Strict false success</div><strong id="strictFalse">—</strong><p>Incorrect reconciled states against expectations</p></div><div class="metric"><div class="eyebrow">Toy baseline false success</div><strong class="bad" id="naiveFalse">—</strong><p>Deliberately unsafe quote/hash = success rule</p></div></section>
+<section class="workspace"><div class="panel"><h2>1. Pick a scenario</h2><p class="sub">Try the quote-only example first. Then inspect 409, 428, inline simulation or 503 failure conditions.</p><label class="sr-only" for="scenarioSelect">Scenario</label><select class="pick" id="scenarioSelect"></select><div class="scenario" id="scenarioWhy"></div><div id="expectation" class="small"></div><details><summary>View normalized input trace</summary><pre id="traceInput"></pre></details><details class="custom"><summary>Advanced: test your own trace</summary><h2>Test your own trace</h2><p class="sub">Paste local normalized trace JSON. Do not paste API keys, XDR, secrets or personal wallet data. No network connection is made.</p><label class="sr-only" for="customJson">Normalized trace JSON</label><textarea id="customJson" spellcheck="false"></textarea><button class="btn" id="loadExample">Copy selected fixture</button><button class="btn primary" id="runCustom">Evaluate local trace</button><p class="warn small" id="customError" role="alert"></p></details></div>
+<div class="panel" role="region" aria-label="Decision"><div class="eyebrow">2. Evidence-based disposition</div><section class="verdict" id="verdict" aria-live="polite"><div class="v-label" id="verdictLabel"></div><h3 id="verdictTitle"></h3><p id="verdictNext"></p></section><div class="comparator"><div class="cmp">Naive integration demo<b id="naiveVerdict"></b><span class="small">Illustrative anti-pattern, not Soroswap behavior.</span></div><div class="cmp">Guarded classifier<b id="strictVerdict"></b><span class="small">Trace consistency only; no live chain audit.</span></div></div><h2>3. What happened</h2><p class="sub">Every decision is derived from the supplied ordered evidence.</p><ol class="trace" id="timeline"></ol><details><summary>Decision details (JSON)</summary><pre id="decisionJson"></pre></details></div></section>
+<section class="panel suite"><div class="suite-header"><div><h2>Acceptance matrix</h2><p class="sub" id="suiteIntro" aria-live="polite">Execute the deterministic suite to compare outcomes.</p></div><button class="btn" id="downloadReport" disabled>Download QA report</button></div><div class="suite-table"><table><thead><tr><th>Case</th><th>Expected</th><th>Observed</th><th>Result</th><th>Toy false success</th></tr></thead><tbody id="suiteBody"><tr><td colspan="5">Click “Run all acceptance cases”.</td></tr></tbody></table></div></section>
+<section class="notes"><h2>Documentation and limits</h2><ul><li><a href="https://docs.soroswap.finance/api/going-to-production" target="_blank" rel="noopener noreferrer">Soroswap production guidance</a> — build, quote aging, simulation and retry handling.</li><li><a href="https://docs.soroswap.finance/api/errors" target="_blank" rel="noopener noreferrer">Soroswap error reference</a> — 409, 428, 429, 503 and rejection outcomes.</li><li><a href="https://docs.soroswap.finance/api-reference/quote/swap" target="_blank" rel="noopener noreferrer">Soroswap inline prerequisites</a> — explicit simulation flag.</li><li><a href="https://docs.soroswap.finance/api-reference/quote/send" target="_blank" rel="noopener noreferrer">Soroswap send response</a> — documented confirmed success; may report null output parsing.</li><li><a href="https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getTransaction" target="_blank" rel="noopener noreferrer">Stellar transaction status</a> — independent final result classes.</li></ul><p><strong>Prototype scope:</strong> the original acceptance fixtures are synthetic; the separate public Horizon exhibit is a dated HTTP response capture, not a swap or a live executable quote. A custom JSON trace is user-supplied and untrusted; the classifier checks consistency, not on-chain truth. No key, SDK installation, signing, network call, spending, custody or deployment. A production integrator must derive and attest the normalized fields independently, bind signed XDR to the requested intent, retrieve exact ledger receipts, and perform separate review. This is not an audit or financial advice.</p></section><footer class="footer"><span>SwapProof Lab · v0.2 · Local acceptance harness</span><span>Built as a proposed integration tool; not affiliated with or endorsed by Soroswap.</span></footer></main>
+<script>
+/* SwapProof Lab v0.1 — offline normalized trace classifier, no network or wallet. */
+(function(root,factory){
+  if(typeof module==="object" && module.exports) module.exports=factory();
+  else root.SwapProof=factory();
+})(typeof globalThis!=="undefined"?globalThis:this, function(){
+"use strict";
+const states={
+  NEED_QUOTE:["No quote","Request a fresh quote from your integration."],
+  QUOTED:["Quote only","A price estimate is not a transaction or payment."],
+  REQUOTE:["Quote invalidated","Refresh the quote and build again; show the changed terms."],
+  TRUSTLINE:["Trustline prerequisite","Do not label this a swap. Obtain explicit wallet approval for the prerequisite, confirm it, then requote/build."],
+  PREREQUISITE:["Prerequisite outstanding","Confirm required prerequisite(s) in order. Build the swap again before signing."],
+  UNSIMULATED:["Not safe to sign","The inline-prerequisite swap was not simulated. After prerequisites, simulate and assemble the swap per official docs; do not sign this build."],
+  READY_TO_SIGN:["Build ready for review","The recorded build passed this policy. Wallet review and user authorization are still required."],
+  SIGNED:["Signed, not submitted","A signature does not establish payment or settlement."],
+  PENDING:["Confirmation pending","Look up the recorded transaction hash; do not submit a duplicate."],
+  RETRY_BACKOFF:["Temporary route or rate failure","Wait and retry only the read/build stage with bounded backoff; honor Retry-After when present."],
+  OUTCOME_UNKNOWN:["Submission outcome unknown","Reconcile the known hash through the network before considering any further attempt."],
+  CONFIRMED_UNRECONCILED:["Network success; output unverified","Network success is recorded but the expected swap output is not proven by this trace."],
+  RECONCILED:["Fixture output reconciled","Recorded confirmed swap output matches the intended asset, recipient and minimum. This is trace consistency, not a cryptographic audit."],
+  FAILED:["Failed","Do not resend this signed XDR. Review the error, then quote/build again when safe."],
+  INPUT_ERROR:["Input or integration error","Fix the input or account state; do not retry unchanged."],
+  EXPIRED:["Build expired","Discard this build. Quote and build again."],
+  BLOCKED:["Trace rejected","Missing, contradictory or out-of-order evidence; inspect the event and restart the test with correct observations."]
+};
+const MAX_QUOTE_AGE_SECONDS=60; // Local conservative integration acceptance policy, not API TTL.
+const platforms=new Set(["aggregator","router","sdex"]), networks=new Set(["mainnet","testnet"]);
+const hashOK=x=>typeof x==="string" && /^[0-9a-f]{64}$/.test(x);
+const idOK=x=>typeof x==="string" && /^[a-zA-Z0-9_.:-]{1,100}$/.test(x);
+const intOK=x=>typeof x==="string" && /^(0|[1-9][0-9]{0,78})$/.test(x);
+const pos=x=>intOK(x) && BigInt(x)>0n;
+const bool=x=>typeof x==="boolean";
+const sec=x=>Number.isSafeInteger(x)&&x>=0&&x<1e12;
+const eventTypes=new Set(["quote","build","prerequisite_confirmed","signed","rpc_pending","send_result","rpc_result","error","clock"]);
+function judge(trace){
+  let phase="NEED_QUOTE", quote=null, build=null, signed=null, signedAt=null, signedHash=null, txHash=null, last=-1, pendingPrereq=false;
+  let terminal=null, records=[], settledFingerprint=null;
+  let reasons=[], observedAt=null;
+  const snapshot=()=>({phase,title:states[phase][0],next:states[phase][1],reconciled:phase==="RECONCILED",txHash,observedAt,records,reasons});
+  const finish=(p,why)=>{phase=p;reasons.push(why);};
+  const block=why=>{finish("BLOCKED",why);terminal="BLOCKED";};
+  const clear=()=>{quote=null;build=null;signed=null;signedAt=null;signedHash=null;pendingPrereq=false;};
+  const reject=(why,i)=>{block(why);records.push({index:i,type:"validation",state:phase,detail:why});return snapshot();};
+  if(!trace||typeof trace!=="object"||Array.isArray(trace)||trace.schema!=="swapproof.trace.v1"||!trace.intent||!Array.isArray(trace.events)||trace.events.length===0||trace.events.length>100) return reject("Expected schema swapproof.trace.v1, one intent and 1–100 normalized events.",-1);
+  const intent=trace.intent;
+  if(!networks.has(intent.network)||!idOK(intent.intentId)||!idOK(intent.recipient)||!idOK(intent.assetIn)||!idOK(intent.assetOut)||intent.assetIn===intent.assetOut||!pos(intent.amountIn)||!pos(intent.minOut)) return reject("Intent requires explicit network, identifiers, distinct assets, positive decimal-string amount and minimum output.",-1);
+  const isNetwork=e=>e.network===intent.network&&e.intentId===intent.intentId;
+  const sameAssets=e=>e.assetIn===intent.assetIn&&e.assetOut===intent.assetOut;
+  const current=(e)=>build && signed && e.buildId===build.id && signed===build.id && isNetwork(e);
+  const exactHash=e=>hashOK(e.txHash)&&e.txHash===signedHash;
+  const submissionBound=e=>sec(e.submittedAt)&&e.submittedAt>=signedAt&&e.submittedAt<build.expiry&&e.submittedAt<=e.at;
+  function confirmation(e){
+    if(!current(e)||!submissionBound(e)||!exactHash(e)||!Number.isSafeInteger(e.ledger)||e.ledger<=0) {block("Confirmation missing exact signed-build, network, valid hash or positive ledger binding.");return;}
+    if(txHash && txHash!==e.txHash){block("Receipt hash differs from observed submission hash.");return;}
+    txHash=e.txHash;
+    const result=e.result;
+    if(!result || result.type!=="swap"||!pos(result.amountOut)||!pos(result.amountIn)||result.assetIn!==intent.assetIn||result.asset!==intent.assetOut||result.recipient!==intent.recipient||result.amountIn!==intent.amountIn||BigInt(result.amountOut)<BigInt(intent.minOut)||BigInt(result.amountOut)<BigInt(quote.minOut)){
+      finish("CONFIRMED_UNRECONCILED","A successful network receipt alone does not prove the intended recipient, asset, input and minimum output.");terminal="CONFIRMED_UNRECONCILED";return;
+    }
+    settledFingerprint=JSON.stringify([e.txHash,e.ledger,result.type,result.amountIn,result.amountOut,result.assetIn,result.asset,result.recipient]);
+    finish("RECONCILED","Matching recorded network success, signed build, hash, ledger and normalized intended swap output.");
+    terminal="RECONCILED";
+  }
+  for(let i=0;i<trace.events.length;i++){
+    const e=trace.events[i]; const before=phase; const priorReasons=reasons.length;
+    if(!e||typeof e!=="object"||Array.isArray(e)||!eventTypes.has(e.type)||!sec(e.at)||e.at<last){return reject("Unknown event type, invalid timestamp or non-monotonic event "+i+".",i);}
+    observedAt=e.at;last=e.at;
+    if(terminal){
+      if(terminal==="RECONCILED"&&(e.type==="send_result"||e.type==="rpc_result")&&e.success!==false&&((e.type==="send_result"&&e.success===true)||(e.type==="rpc_result"&&e.status==="SUCCESS"))&&current(e)&&exactHash(e)&&submissionBound(e)&&e.result&&JSON.stringify([e.txHash,e.ledger,e.result.type,e.result.amountIn,e.result.amountOut,e.result.assetIn,e.result.asset,e.result.recipient])===settledFingerprint){
+        reasons.push("Identical confirmed receipt repeated; no second reconciliation.");
+      }else if(e.type==="clock"){reasons.push("Clock advanced; terminal evidence unchanged.");}
+      else return reject("Unexpected event after terminal disposition; use a new intent or reconcile conflicts.",i);
+      records.push({index:i,type:e.type,at:e.at,state:phase,detail:reasons.at(-1)});continue;
+    }
+    if(e.type==="clock"){
+      if((phase==="READY_TO_SIGN"||phase==="SIGNED")&&build&&e.at>=build.expiry){finish("EXPIRED","Recorded build time bound has elapsed.");clear();}
+      else reasons.push("Clock advanced; disposition unchanged.");
+    }else if(e.type==="quote"){
+      if(txHash||phase==="OUTCOME_UNKNOWN"||pendingPrereq){block("Cannot requote while submission outcome or prerequisite is unresolved.");}
+      else if(!isNetwork(e)||!sameAssets(e)||!idOK(e.quoteId)||!platforms.has(e.platform)||!pos(e.amountIn)||e.amountIn!==intent.amountIn||!pos(e.minOut)||BigInt(e.minOut)<BigInt(intent.minOut)||!idOK(e.feeRevision)){block("Quote does not satisfy explicit intent/network/amount, minimum, platform and observed fee revision.");}
+      else {clear();quote={id:e.quoteId,platform:e.platform,feeRevision:e.feeRevision,minOut:e.minOut,at:e.at};finish("QUOTED","Quote observed; no transaction yet.");}
+    }else if(e.type==="build"){
+      if(!quote||pendingPrereq||txHash||["OUTCOME_UNKNOWN","PENDING"].includes(phase)){block("Build requires a valid quote and resolved prerequisites, with no outstanding submission.");}
+      else if(e.at-quote.at>MAX_QUOTE_AGE_SECONDS){clear();finish("REQUOTE","Quote exceeded the local 60-second freshness policy; refresh it before building.");}
+      else if(!isNetwork(e)||!sameAssets(e)||e.recipient!==intent.recipient||e.amountIn!==intent.amountIn||e.minOut!==quote.minOut||e.quoteId!==quote.id||!idOK(e.buildId)||e.platform!==quote.platform||e.feeRevision!==quote.feeRevision||!sec(e.validUntil)||e.validUntil<=e.at||e.validUntil-e.at>(e.platform==="sdex"?3600:180)){block("Build binding, fee revision or time bound is invalid.");}
+      else if(!Number.isSafeInteger(e.prerequisites)||e.prerequisites<0||e.prerequisites>20){block("Prerequisite count must be explicit.");}
+      else if(e.prerequisites>0){pendingPrereq=true;build=null;signed=null;finish("PREREQUISITE","Required prerequisites have not yet been confirmed.");}
+      else if(e.platform!=="sdex"&&e.simulated!==true){build=null;signed=null;finish("UNSIMULATED","Soroban build has no positive recorded simulation evidence.");}
+      else {build={id:e.buildId,expiry:e.validUntil};signed=null;finish("READY_TO_SIGN","Recorded build matches the quote, network and time bound; no execution performed.");}
+    }else if(e.type==="prerequisite_confirmed"){
+      if(!pendingPrereq||!isNetwork(e)||e.assetOut!==intent.assetOut||e.recipient!==intent.recipient||!hashOK(e.txHash)||e.status!=="SUCCESS"||e.allPrerequisites!==true){block("Prerequisite receipt does not confirm all required steps on the proper network.");}
+      else {clear();finish("REQUOTE","Prerequisite confirmed; fresh quote and build required before any swap.");}
+    }else if(e.type==="signed"){
+      if(!build||phase!=="READY_TO_SIGN"||!isNetwork(e)||e.buildId!==build.id||!hashOK(e.txHash)){block("No matching ready build or derived signed-envelope hash exists for this signature.");}
+      else if(e.at>=build.expiry){clear();finish("EXPIRED","Signature recorded outside build time bound.");}
+      else {signed=build.id;signedAt=e.at;signedHash=e.txHash;finish("SIGNED","Signature recorded; payment is not confirmed.");}
+    }else if(e.type==="rpc_pending"){
+      if(!build||!signed||phase!=="SIGNED"||!current(e)||!exactHash(e)){block("RPC pending receipt lacks matching recorded signed build, network or hash.");}
+      else if(!submissionBound(e)){txHash=e.txHash;finish("OUTCOME_UNKNOWN","Recorded enqueue exists but submission time is missing or violates the build bound; reconcile original hash.");}
+      else {txHash=e.txHash;finish("PENDING","RPC enqueued the transaction; confirmation is still pending.");}
+    }else if(e.type==="send_result"){
+      if(!build||!signed||!current(e)||!["SIGNED","OUTCOME_UNKNOWN","PENDING"].includes(phase)||!bool(e.success)||!exactHash(e)){block("API response lacks explicit success flag, matching build/network or valid hash.");}
+      else if(txHash&&txHash!==e.txHash){block("API receipt hash mismatch.");}
+      else if(e.success===false){txHash=e.txHash;finish("FAILED","API response explicitly reports failure; no output reconciliation.");terminal="FAILED";}
+      else confirmation(e);
+    }else if(e.type==="rpc_result"){
+      if(!current(e)||!exactHash(e)||!txHash||e.txHash!==txHash||!["PENDING","OUTCOME_UNKNOWN"].includes(phase)||!["SUCCESS","FAILED","NOT_FOUND"].includes(e.status)){block("RPC result lacks the recorded submission hash and signed-intent binding.");}
+      else if(e.status==="NOT_FOUND")finish("OUTCOME_UNKNOWN","RPC has not found the transaction; uncertainty is not failure.");
+      else if(e.status==="FAILED"){finish("FAILED","RPC reports failure for the matching transaction.");terminal="FAILED";}
+      else confirmation(e);
+    }else if(e.type==="error"){
+      if(!isNetwork(e)||!["quote","build","send","rpc"].includes(e.stage)||!Number.isInteger(e.http)||e.http<400||e.http>599){block("Error requires recognized stage and HTTP code.");}
+      else if(e.stage==="send"||e.stage==="rpc"){
+        if(!build||!signed||!current(e)||!["SIGNED","PENDING","OUTCOME_UNKNOWN"].includes(phase)){block("Submission error has no matching signed build or outstanding send.");}
+        else if(e.txHash!==undefined&&(!exactHash(e)||(txHash&&txHash!==e.txHash))){block("Submission error has invalid or conflicting transaction hash.");}
+        else {
+          txHash=signedHash;
+          if(e.stage==="send"&&e.http===400&&e.code==="TRANSACTION_FAILED"&&e.definitive===true){finish("FAILED","Documented definitive rejection; same XDR must not be resent.");terminal="FAILED";}
+          else finish("OUTCOME_UNKNOWN","An error after a send may hide an accepted transaction; reconcile the original hash before another attempt.");
+        }
+      }else if(txHash||phase==="OUTCOME_UNKNOWN"){block("Cannot process preflight error while prior send is unresolved.");}
+      else if(e.http===409){clear();finish("REQUOTE","409 means the quote or partner fee became stale; new quote required.");}
+      else if(e.http===428){clear();pendingPrereq=true;finish("TRUSTLINE","428 CREATE_TRUSTLINE means a prerequisite, not a completed swap.");}
+      else if(e.http===429||e.http===503){clear();finish("RETRY_BACKOFF","Read/build rate or routing error; bounded retry only, no output inferred.");}
+      else {clear();finish("INPUT_ERROR","Fix non-retryable input/auth/simulation error before rebuilding.");}
+    }
+    if(reasons.length===priorReasons)reasons.push("State unchanged.");
+    records.push({index:i,type:e.type,at:e.at,state:phase,detail:reasons.at(-1)});
+    if(phase==="BLOCKED")break;
+  }
+  return snapshot();
+}
+function naive(trace){
+  return !!(trace&&Array.isArray(trace.events)&&trace.events.some(e=>e.type==="quote"||e.type==="rpc_pending"||(e.type==="send_result"&&e.success===true)));
+}
+function suite(fixtures){
+  return fixtures.map(f=>{const got=judge(f.trace);return{id:f.id,title:f.title,expected:f.expected,actual:got.phase,pass:got.phase===f.expected,expectedReconciled:f.expected==="RECONCILED",naiveReconciled:naive(f.trace),strictReconciled:got.reconciled,result:got};});
+}
+return {judge,naive,suite,states};
+});
+
+</script>
+<script>
+(function(root){const fixtures=[{"id":"quote-only","title":"Quote is not settlement","why":"Estimated swap received. No build, signature or confirmation.","expected":"QUOTED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"}]}},{"id":"normal-build","title":"Build ready, not paid","why":"Fresh matching quote and simulated Soroban build; manual review remains.","expected":"READY_TO_SIGN","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"}]}},{"id":"fee-changed","title":"Partner fee changed (409)","why":"Build rejects changed fees; the user must review a new quote.","expected":"REQUOTE","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"error","at":12,"network":"testnet","intentId":"swap-demo-01","stage":"build","http":409,"code":"Quote stale"}]}},{"id":"trustline","title":"Missing trustline (428)","why":"Output asset cannot yet be received. The prerequisite needs separate authorization and confirmation.","expected":"TRUSTLINE","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"error","at":12,"network":"testnet","intentId":"swap-demo-01","stage":"build","http":428,"code":"CREATE_TRUSTLINE"}]}},{"id":"unsimulated","title":"Inline build not simulated","why":"Simulated=false is explicit: never treat it like a normal prepared Soroban build.","expected":"UNSIMULATED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":false,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"}]}},{"id":"routing-503","title":"Routing unavailable (503)","why":"Request failed before submission. Back off; do not mark swap complete.","expected":"RETRY_BACKOFF","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"error","at":10,"network":"testnet","intentId":"swap-demo-01","stage":"quote","http":503,"code":"routing"}]}},{"id":"signed-only","title":"User signed, not submitted","why":"A recorded local signature alone cannot prove execution.","expected":"SIGNED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}},{"id":"rpc-pending","title":"RPC accepted submission","why":"A queued hash is not the final ledger result.","expected":"PENDING","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"rpc_pending","at":16,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15}]}},{"id":"success-api","title":"Confirmed + reconciled via API","why":"Fixture records documented API success, ledger, exact normalized output binding.","expected":"RECONCILED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}},{"id":"success-rpc","title":"Confirmed + reconciled via RPC","why":"Matching pending hash and final SUCCESS receipt; normalized output satisfies intent.","expected":"RECONCILED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"rpc_pending","at":16,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15},{"type":"rpc_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","status":"SUCCESS","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}},{"id":"unknown-send","title":"503 after send","why":"A lost response may hide accepted execution; do not resend blindly.","expected":"OUTCOME_UNKNOWN","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"error","at":16,"network":"testnet","intentId":"swap-demo-01","stage":"send","http":503,"buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}},{"id":"not-found","title":"RPC NOT_FOUND","why":"No final receipt yet; uncertainty is not a failed swap.","expected":"OUTCOME_UNKNOWN","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"rpc_pending","at":16,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15},{"type":"rpc_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","status":"NOT_FOUND","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":0,"result":null}]}},{"id":"null-output","title":"Confirmed but parsed output missing","why":"API reports network success; result null leaves intended delivery unverified.","expected":"CONFIRMED_UNRECONCILED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":null}]}},{"id":"wrong-recipient","title":"Wrong recipient in normalized proof","why":"Network success alone does not prove payment to intended destination.","expected":"CONFIRMED_UNRECONCILED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"other-recipient","assetIn":"fixture-XLM"}}]}},{"id":"minimum-out","title":"Confirmed output below accepted minimum","why":"Reject intent reconciliation if amount falls below quoted minimum, even if receipt succeeds.","expected":"CONFIRMED_UNRECONCILED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5050000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}},{"id":"hash-mismatch","title":"Another transaction hash returned","why":"Receipt must bind to the already observed pending transaction.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"rpc_pending","at":16,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15},{"type":"rpc_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","status":"SUCCESS","txHash":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}},{"id":"expired-xdr","title":"Build expires before signature","why":"180-second example Soroban bound; discard expired transaction.","expected":"EXPIRED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":193,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}},{"id":"prereq-inline","title":"Inline prerequisite outstanding","why":"The build has prerequisites to resolve; no signing readiness.","expected":"PREREQUISITE","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":1,"simulated":false,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"}]}},{"id":"prereq-rebuild","title":"Prerequisite confirmed, new quote/build","why":"Only after confirming prerequisites do we requote and obtain a matching simulated build.","expected":"READY_TO_SIGN","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"error","at":12,"network":"testnet","intentId":"swap-demo-01","stage":"build","http":428},{"type":"prerequisite_confirmed","at":13,"network":"testnet","intentId":"swap-demo-01","txHash":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","status":"SUCCESS","allPrerequisites":true,"assetOut":"fixture-USDC","recipient":"fixture-recipient"},{"type":"quote","at":14,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-02","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v2","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":15,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-02","buildId":"build-02","platform":"aggregator","feeRevision":"fee-v2","validUntil":195,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"}]}},{"id":"fee-mismatch","title":"Mismatched recorded fee revisions","why":"Even a fabricated-looking successful build must not override a mismatched captured fee revision.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v2","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"}]}},{"id":"wrong-network","title":"Wrong network","why":"The trace is not linked to the intended Stellar network.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"mainnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"}]}},{"id":"rpc-failed","title":"Recorded RPC failure","why":"Only a final matching FAILED status is failure.","expected":"FAILED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"rpc_pending","at":16,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15},{"type":"rpc_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","status":"FAILED","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":null}]}},{"id":"duplicate-receipt","title":"Replay identical confirmed receipt","why":"Identical receipt does not count as a second settlement.","expected":"RECONCILED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}},{"type":"send_result","at":21,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}},{"id":"conflict-receipt","title":"Conflicting receipt after confirmed","why":"A change in result breaks confidence in this single intent trace.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}},{"type":"send_result","at":21,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5300000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}},{"id":"wrong-intent","title":"Cross-intent evidence","why":"The same network and hash do not permit a receipt from an unrelated intent.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-02","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}},{"id":"wrong-unit","title":"Unsafe numeric amount","why":"Amounts are strings of smallest units. JSON numbers cannot silently coerce into precision-critical values.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":100000000,"minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"}]}},{"id":"rate-limit","title":"429 rate limit","why":"Retry read/build only with bounded backoff after the documented retry interval.","expected":"RETRY_BACKOFF","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"error","at":10,"network":"testnet","intentId":"swap-demo-01","stage":"quote","http":429,"retryAfter":3}]}},{"id":"simulation-error","title":"400 Simulation Failed","why":"Fix the underlying account or input state; do not retry the unchanged build.","expected":"INPUT_ERROR","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"error","at":12,"network":"testnet","intentId":"swap-demo-01","stage":"build","http":400,"code":"Simulation Failed"}]}},{"id":"unbound-send","title":"Pending with missing submission time","why":"A pending hash exists but does not establish when it was sent. Preserve uncertainty.","expected":"OUTCOME_UNKNOWN","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"rpc_pending","at":16,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":null}]}},{"id":"wrong-evidence-order","title":"Confirmation before signing","why":"A plausible receipt without the matching build/signature chain is rejected.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}},{"id":"clock-expiry","title":"Unsigned build expires","why":"Recorded time bound elapsed while user waited to sign.","expected":"EXPIRED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"clock","at":195,"network":"testnet","intentId":"swap-demo-01"}]}},{"id":"stale-local-quote","title":"Local quote age exceeded","why":"Our configured acceptance policy requires a build within 60 seconds of quote observation; it is not an official API TTL.","expected":"REQUOTE","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":71,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":251,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"}]}},{"id":"quote-wrong-asset","title":"Quote references wrong asset","why":"Explicit token identity is a required normalized binding, not an ignored extra field.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"wrong-token"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"}]}},{"id":"build-wrong-recipient","title":"Build references wrong beneficiary","why":"A simulated build cannot override the approved intent recipient.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"wrong-beneficiary","amountIn":"100000000","minOut":"5100000"}]}},{"id":"build-wrong-assets","title":"Build references wrong assets","why":"Asset identities in normalized build must match quote and intent.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"wrong-asset","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"}]}},{"id":"build-weaker-minimum","title":"Build changes output floor","why":"The build policy must preserve the quote's accepted threshold.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"4000000"}]}},{"id":"quote-identity-missing","title":"Quote lacks asset identity","why":"Fail closed on missing provenance through adapter fields.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"}]}},{"id":"receipt-wrong-input","title":"Confirmed receipt identifies wrong input asset","why":"A plausible successful swap still does not reconcile if the normalized proof references another input asset.","expected":"CONFIRMED_UNRECONCILED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"foreign-input"}}]}},{"id":"wrong-api-hash","title":"API receipt hash differs from signed envelope","why":"Reject an unrelated API success before reconciliation.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}},{"id":"wrong-signed-hash","title":"Signed envelope hash conflicts with API receipt","why":"A matching build identifier alone cannot prove the same transaction was confirmed.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","txHash":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}},{"id":"missing-signed-hash","title":"Missing derived signed envelope hash","why":"Require independently derived transaction ID in normalized signature evidence.","expected":"BLOCKED","trace":{"schema":"swapproof.trace.v1","intent":{"intentId":"swap-demo-01","network":"testnet","recipient":"fixture-recipient","assetIn":"fixture-XLM","assetOut":"fixture-USDC","amountIn":"100000000","minOut":"5000000"},"events":[{"type":"quote","at":10,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","platform":"aggregator","amountIn":"100000000","minOut":"5100000","feeRevision":"fee-v1","assetIn":"fixture-XLM","assetOut":"fixture-USDC"},{"type":"build","at":12,"network":"testnet","intentId":"swap-demo-01","quoteId":"quote-01","buildId":"build-01","platform":"aggregator","feeRevision":"fee-v1","validUntil":192,"prerequisites":0,"simulated":true,"assetIn":"fixture-XLM","assetOut":"fixture-USDC","recipient":"fixture-recipient","amountIn":"100000000","minOut":"5100000"},{"type":"signed","at":14,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01"},{"type":"send_result","at":20,"network":"testnet","intentId":"swap-demo-01","buildId":"build-01","success":true,"txHash":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","submittedAt":15,"ledger":321,"result":{"type":"swap","amountIn":"100000000","amountOut":"5200000","asset":"fixture-USDC","recipient":"fixture-recipient","assetIn":"fixture-XLM"}}]}}];if(typeof module==="object"&&module.exports)module.exports=fixtures;else root.SwapProofFixtures=fixtures;})(typeof globalThis!=="undefined"?globalThis:this);
+/* SwapProof Lab 0.2 local product: cases, persistence, proof pack export/import. No network. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.SwapProofLocalStore = factory();
+})(typeof globalThis === 'object' ? globalThis : this, function () {
+  'use strict';
+  const CASE_SCHEMA = 'swapproof.case.v1';
+  const STATE_SCHEMA = 'swapproof.local.state.v1';
+  const DECISION_SCHEMA = 'swapproof.local.decision.v1';
+  const EVIDENCE_SCHEMA = 'swapproof.local.evidence.v1';
+  const PENDING_SCHEMA = 'swapproof.local.pending.v1';
+  const STATE_KEY = 'swapproof.local.state.v1';
+  const BACKUP_KEY = STATE_KEY + '.backup';
+  const PENDING_KEY = 'swapproof.local.pending.v1';
+  const PRODUCT = 'SwapProof Lab 0.2 local workflow';
+  const RULE = 'Local synthetic normalized-trace consistency check. RECONCILED requires a matching positive receipt with exact intent, assets, recipient, amount and minimum. This is not an on-chain audit, signature check, wallet action or swap.';
+  const LIMIT = { text: 1000000, recoveries: 20 };
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const isHex64 = x => typeof x === 'string' && /^[0-9a-f]{64}$/.test(x);
+  const isTime = x => typeof x === 'string' && x.length > 0 && x.length <= 40 && !Number.isNaN(Date.parse(x));
+  const isText = (x, max) => typeof x === 'string' && x.length > 0 && x.length <= max && x.trim().length > 0 && !/[\u0000-\u001f\u007f]/.test(x);
+  const isId = x => typeof x === 'string' && /^[a-zA-Z0-9_.:-]{1,100}$/.test(x);
+  const isInt = x => typeof x === 'string' && /^(0|[1-9][0-9]{0,78})$/.test(x);
+  const isPos = x => isInt(x) && BigInt(x) > 0n;
+  const keysExact = (obj, keys) => isObj(obj) && Object.keys(obj).length === keys.length && keys.every(k => Object.prototype.hasOwnProperty.call(obj, k));
+  const STAGES = ['quote-only', 'build-ready', 'signed-only', 'confirmed-output'];
+  const NETWORKS = ['testnet', 'mainnet'];
+  const PLATFORMS = ['aggregator', 'router', 'sdex'];
+  const CASE_KEYS = ['schema', 'localOnly', 'synthetic', 'caseName', 'network', 'intentId', 'recipient', 'assetIn', 'assetOut', 'amountIn', 'minOut', 'platform', 'feeRevision', 'evidenceStage', 'observedOutput'];
+  const STATE_KEYS = ['caseInput', 'trace', 'revision', 'lastDecision', 'recoveries'];
+  const DECISION_KEYS = ['schema', 'product', 'synthetic', 'caseName', 'verdict', 'title', 'reconciled', 'reason', 'next', 'checks', 'calculation', 'inputs', 'revision', 'stateKey', 'timestamp'];
+  const PACK_KEYS = ['schema', 'product', 'exportedAt', 'localOnly', 'readOnly', 'synthetic', 'rule', 'inputs', 'trace', 'decision', 'verdict', 'reason', 'timestamp', 'revision', 'hashes'];
+  const HASH_KEYS = ['inputsSha256', 'traceSha256', 'decisionSha256', 'exportSha256'];
+  const RECOVERY_KINDS = ['backup_restore', 'interrupted_import', 'import_completed', 'corrupt_reset'];
+
+  function stableStringify(value) {
+    if (value === null) return 'null';
+    const t = typeof value;
+    if (t === 'string' || t === 'boolean') return JSON.stringify(value);
+    if (t === 'number') return Number.isFinite(value) ? JSON.stringify(value) : 'null';
+    if (t !== 'object') return 'null';
+    if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';
+    return '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + stableStringify(value[k])).join(',') + '}';
+  }
+  function utf8(str) {
+    const out = [];
+    for (let i = 0; i < str.length; i++) {
+      let c = str.codePointAt(i);
+      if (c > 0xffff) i++;
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  function sha256Hex(str) {
+    const bytes = utf8(String(str));
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (let i = 7; i >= 0; i--) bytes.push(i >= 4 ? 0 : (Math.floor(bitLen / Math.pow(2, i * 8)) & 0xff));
+    let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const w = new Array(64);
+    for (let off = 0; off < bytes.length; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) >>> 0;
+      for (let i = 16; i < 64; i++) {
+        const s0 = (rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
+        const s1 = (rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+        const ch = ((e & f) ^ (~e & g)) >>> 0;
+        const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+        const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+        const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H = [(H[0] + a) >>> 0, (H[1] + b) >>> 0, (H[2] + c) >>> 0, (H[3] + d) >>> 0, (H[4] + e) >>> 0, (H[5] + f) >>> 0, (H[6] + g) >>> 0, (H[7] + h) >>> 0];
+    }
+    return H.map(x => x.toString(16).padStart(8, '0')).join('');
+  }
+  function memoryStorage(seed) {
+    const map = new Map(Object.entries(seed || {}));
+    return { getItem: k => map.has(k) ? map.get(k) : null, setItem: (k, v) => map.set(k, String(v)), removeItem: k => map.delete(k), dump: () => Object.fromEntries(map) };
+  }
+
+  function defaultCase() {
+    return {
+      schema: CASE_SCHEMA, localOnly: true, synthetic: true,
+      caseName: 'local-example', network: 'testnet', intentId: 'local-case-01', recipient: 'local-recipient',
+      assetIn: 'local-XLM', assetOut: 'local-USDC', amountIn: '100000000', minOut: '5000000',
+      platform: 'aggregator', feeRevision: 'fee-local-v1', evidenceStage: 'quote-only', observedOutput: ''
+    };
+  }
+  function validateCase(obj) {
+    const errors = [];
+    if (!keysExact(obj, CASE_KEYS)) return { ok: false, errors: ['Case inputs have missing or unknown fields.'] };
+    if (obj.schema !== CASE_SCHEMA || obj.localOnly !== true || obj.synthetic !== true) errors.push('Case must be schema swapproof.case.v1 with localOnly and synthetic true.');
+    if (!isText(obj.caseName, 100)) errors.push('Case name must be 1-100 visible characters.');
+    if (!NETWORKS.includes(obj.network)) errors.push('Network must be testnet or mainnet.');
+    if (!isId(obj.intentId)) errors.push('Intent ID must be 1-100 letters, numbers, underscore, dot, colon or dash.');
+    if (!isId(obj.recipient)) errors.push('Recipient alias must be 1-100 letters, numbers, underscore, dot, colon or dash.');
+    if (!isId(obj.assetIn) || !isId(obj.assetOut) || obj.assetIn === obj.assetOut) errors.push('Asset in and asset out must be distinct valid aliases.');
+    if (!isPos(obj.amountIn)) errors.push('Amount in must be a positive integer string in smallest units.');
+    if (!isPos(obj.minOut)) errors.push('Minimum output must be a positive integer string in smallest units.');
+    if (!PLATFORMS.includes(obj.platform)) errors.push('Platform must be aggregator, router or sdex.');
+    if (!isId(obj.feeRevision)) errors.push('Fee revision must be a valid alias.');
+    if (!STAGES.includes(obj.evidenceStage)) errors.push('Evidence stage must be quote-only, build-ready, signed-only or confirmed-output.');
+    if (typeof obj.observedOutput !== 'string') errors.push('Observed output must be a string.');
+    else if (obj.evidenceStage === 'confirmed-output' && !isPos(obj.observedOutput)) errors.push('Confirmed output stage requires a positive integer-string observed output.');
+    else if (obj.observedOutput !== '' && !isPos(obj.observedOutput)) errors.push('Observed output must be blank or a positive integer string.');
+    return errors.length ? { ok: false, errors } : { ok: true, value: clone(obj) };
+  }
+  function buildTrace(input) {
+    const c = clone(input);
+    const events = [];
+    events.push({ type: 'quote', at: 10, network: c.network, intentId: c.intentId, quoteId: 'local-quote-1', platform: c.platform, amountIn: c.amountIn, minOut: c.minOut, feeRevision: c.feeRevision, assetIn: c.assetIn, assetOut: c.assetOut });
+    if (c.evidenceStage !== 'quote-only') {
+      events.push({ type: 'build', at: 12, network: c.network, intentId: c.intentId, quoteId: 'local-quote-1', buildId: 'local-build-1', platform: c.platform, feeRevision: c.feeRevision, validUntil: 192, prerequisites: 0, simulated: true, assetIn: c.assetIn, assetOut: c.assetOut, recipient: c.recipient, amountIn: c.amountIn, minOut: c.minOut });
+    }
+    if (c.evidenceStage === 'signed-only' || c.evidenceStage === 'confirmed-output') {
+      const txHash = sha256Hex('swapproof.local.synthetic|' + [c.network, c.intentId, c.caseName, c.amountIn, c.minOut, c.observedOutput].join('|'));
+      events.push({ type: 'signed', at: 14, network: c.network, intentId: c.intentId, buildId: 'local-build-1', txHash });
+      if (c.evidenceStage === 'confirmed-output') {
+        events.push({ type: 'rpc_pending', at: 16, network: c.network, intentId: c.intentId, buildId: 'local-build-1', txHash, submittedAt: 16 });
+        events.push({ type: 'rpc_result', at: 18, network: c.network, intentId: c.intentId, buildId: 'local-build-1', txHash, submittedAt: 16, status: 'SUCCESS', ledger: 100, result: { type: 'swap', amountIn: c.amountIn, amountOut: c.observedOutput, assetIn: c.assetIn, asset: c.assetOut, recipient: c.recipient } });
+      }
+    }
+    return { schema: 'swapproof.trace.v1', intent: { intentId: c.intentId, network: c.network, recipient: c.recipient, assetIn: c.assetIn, assetOut: c.assetOut, amountIn: c.amountIn, minOut: c.minOut }, events };
+  }
+  function stateKeyOf(caseInput, trace) {
+    return sha256Hex(stableStringify({ inputs: caseInput, trace }));
+  }
+  function makeDecision(caseInput, trace, result, revision, timestamp) {
+    const checks = (result.records || []).map(r => ({ index: r.index, type: r.type, at: r.at, state: r.state, detail: r.detail }));
+    return {
+      schema: DECISION_SCHEMA, product: PRODUCT, synthetic: true, caseName: caseInput.caseName,
+      verdict: result.phase, title: result.title, reconciled: result.reconciled,
+      reason: (result.reasons || []).join(' '), next: result.next, checks,
+      calculation: { rule: RULE, events: trace.events.length, lastState: result.phase, reconciled: result.reconciled },
+      inputs: clone(caseInput), revision, stateKey: stateKeyOf(caseInput, trace), timestamp
+    };
+  }
+  function buildState(caseInput, engine, revision, timestamp, recoveries) {
+    const v = validateCase(caseInput);
+    if (!v.ok) return v;
+    if (!Number.isSafeInteger(revision) || revision < 0) return { ok: false, errors: ['Revision must be a non-negative integer.'] };
+    if (!isTime(timestamp)) return { ok: false, errors: ['Timestamp must be an ISO time.'] };
+    const trace = buildTrace(v.value);
+    const result = engine.judge(trace);
+    if (!result || !Array.isArray(result.records) || result.phase === 'BLOCKED' || result.phase === 'INPUT_ERROR') return { ok: false, errors: ['Local case was refused: ' + (result && result.reasons ? result.reasons.join(' ') : 'generated trace was rejected.')] };
+    const rec = Array.isArray(recoveries) ? clone(recoveries) : [];
+    const state = { caseInput: v.value, trace, revision, lastDecision: makeDecision(v.value, trace, result, revision, timestamp), recoveries: rec };
+    return { ok: true, state };
+  }
+  function validateRecoveries(list) {
+    const errors = [];
+    if (!Array.isArray(list) || list.length > LIMIT.recoveries) return { ok: false, errors: ['Recovery log must be an array with at most 20 items.'] };
+    for (const r of list) {
+      if (!keysExact(r, ['kind', 'at', 'detail']) || !RECOVERY_KINDS.includes(r.kind) || !isTime(r.at) || !isText(r.detail, 500)) errors.push('Recovery log contains an invalid item.');
+    }
+    return errors.length ? { ok: false, errors } : { ok: true };
+  }
+  function validateState(state, engine) {
+    if (!keysExact(state, STATE_KEYS)) return { ok: false, errors: ['Saved state has missing or unknown fields.'] };
+    const v = validateCase(state.caseInput);
+    if (!v.ok) return v;
+    const trace = buildTrace(v.value);
+    if (stableStringify(trace) !== stableStringify(state.trace)) return { ok: false, errors: ['Saved trace does not match the saved case inputs.'] };
+    if (!Number.isSafeInteger(state.revision) || state.revision < 0) return { ok: false, errors: ['Saved revision must be a non-negative integer.'] };
+    const rec = validateRecoveries(state.recoveries);
+    if (!rec.ok) return rec;
+    const d = state.lastDecision;
+    if (!keysExact(d, DECISION_KEYS)) return { ok: false, errors: ['Saved decision has missing or unknown fields.'] };
+    if (!isTime(d.timestamp)) return { ok: false, errors: ['Saved decision timestamp is invalid.'] };
+    const result = engine.judge(trace);
+    if (!result || !Array.isArray(result.records) || result.phase === 'BLOCKED' || result.phase === 'INPUT_ERROR') return { ok: false, errors: ['Saved trace is refused by the engine.'] };
+    const expected = makeDecision(v.value, trace, result, state.revision, d.timestamp);
+    if (stableStringify(expected) !== stableStringify(d)) return { ok: false, errors: ['Saved decision does not match the saved inputs, trace, revision or engine result.'] };
+    return { ok: true };
+  }
+  function buildEnvelope(state, savedAt) {
+    return { schema: STATE_SCHEMA, savedAt, state: clone(state) };
+  }
+  function validateEnvelope(obj, engine) {
+    if (!isObj(obj) || !keysExact(obj, ['schema', 'savedAt', 'state']) || obj.schema !== STATE_SCHEMA) return { ok: false, errors: ['Saved state envelope has invalid fields or schema.'] };
+    if (!isTime(obj.savedAt)) return { ok: false, errors: ['Saved state timestamp is invalid.'] };
+    return validateState(obj.state, engine);
+  }
+  function freshState(engine, now) {
+    const r = buildState(defaultCase(), engine, 0, now, []);
+    if (!r.ok) throw new Error('Baseline local case failed: ' + r.errors.join(' '));
+    return r.state;
+  }
+  function readSlot(storage, key, engine) {
+    let raw = null;
+    try { raw = storage.getItem(key); } catch (e) { return { status: 'invalid', raw: null, errors: ['Local storage could not be read: ' + e.message] }; }
+    if (raw === null || raw === undefined || raw === '') return { status: 'absent', raw: null };
+    try {
+      const obj = JSON.parse(raw);
+      const v = validateEnvelope(obj, engine);
+      return v.ok ? { status: 'valid', raw, state: obj.state } : { status: 'invalid', raw, errors: v.errors };
+    } catch (e) { return { status: 'invalid', raw, errors: ['Saved local state is unreadable JSON.'] }; }
+  }
+  function saveEnvelope(storage, state, now, engine) {
+    const previous = engine ? readSlot(storage, STATE_KEY, engine) : { status: 'absent' };
+    if (previous.status === 'valid' && previous.raw) {
+      try { storage.setItem(BACKUP_KEY, previous.raw); } catch (e) {}
+    }
+    storage.setItem(STATE_KEY, JSON.stringify(buildEnvelope(state, now)));
+  }
+  function appendRecovery(state, kind, now, detail) {
+    const next = clone(state);
+    next.recoveries = (next.recoveries || []).concat({ kind, at: now, detail }).slice(-LIMIT.recoveries);
+    return next;
+  }
+  function stagePending(storage, expectedStateKey, revision, now) {
+    if (!isHex64(expectedStateKey)) return { ok: false, error: 'Pending import needs a valid expected state key.' };
+    try { storage.setItem(PENDING_KEY, JSON.stringify({ schema: PENDING_SCHEMA, expectedStateKey, revision, at: now })); return { ok: true }; }
+    catch (e) { return { ok: false, error: 'Could not stage import: ' + e.message }; }
+  }
+  function loadLocal(storage, engine, now) {
+    let pendingRaw = null;
+    try { pendingRaw = storage.getItem(PENDING_KEY); } catch (e) { pendingRaw = null; }
+    const main = readSlot(storage, STATE_KEY, engine);
+    const backup = readSlot(storage, BACKUP_KEY, engine);
+    if (pendingRaw !== null && pendingRaw !== undefined) {
+      let pending = null, validPending = false;
+      try { pending = JSON.parse(pendingRaw); validPending = isObj(pending) && pending.schema === PENDING_SCHEMA && isHex64(pending.expectedStateKey); } catch (e) {}
+      let base = null, source = 'fresh', errors = [];
+      if (main.status === 'valid') { base = main.state; source = 'main'; }
+      else if (backup.status === 'valid') { base = backup.state; source = 'backup'; errors = errors.concat(main.errors || []); }
+      let kind = 'interrupted_import', detail = 'Pending import was not committed. Kept the last committed local state.';
+      if (validPending && main.status === 'valid' && stateKeyOf(main.state.caseInput, main.state.trace) === pending.expectedStateKey) {
+        kind = 'import_completed'; detail = 'Staged import committed before interruption. Kept the imported local state.';
+      }
+      const baseState = base || freshState(engine, now);
+      const state = appendRecovery(baseState, kind, now, detail);
+      try { saveEnvelope(storage, state, now, engine); } catch (e) { errors.push('Could not repair local state after pending import: ' + e.message); }
+      try { storage.removeItem(PENDING_KEY); } catch (e) {}
+      return { ok: true, source, state, recovery: state.recoveries[state.recoveries.length - 1], errors };
+    }
+    if (main.status === 'valid') return { ok: true, source: 'main', state: main.state, recovery: null, errors: [] };
+    if (main.status === 'invalid' || backup.status === 'valid') {
+      if (backup.status === 'valid') {
+        const state = appendRecovery(backup.state, 'backup_restore', now, 'Current saved state failed validation. Restored the last valid local backup.');
+        const errors = (main.errors || []).slice();
+        try { saveEnvelope(storage, state, now, engine); } catch (e) { errors.push('Could not repair saved state from backup: ' + e.message); }
+        return { ok: true, source: 'backup', state, recovery: state.recoveries[state.recoveries.length - 1], errors };
+      }
+      if (main.status === 'invalid') {
+        const state = appendRecovery(freshState(engine, now), 'corrupt_reset', now, 'Saved state and backup failed validation. Started from the fresh local baseline.');
+        const errors = (main.errors || []).slice();
+        try { saveEnvelope(storage, state, now, engine); } catch (e) { errors.push('Could not repair saved state: ' + e.message); }
+        return { ok: true, source: 'fresh', state, recovery: state.recoveries[state.recoveries.length - 1], errors };
+      }
+    }
+    const state = freshState(engine, now);
+    const errors = [];
+    try { saveEnvelope(storage, state, now, engine); } catch (e) { errors.push('Could not save the fresh local baseline: ' + e.message); }
+    return { ok: true, source: 'fresh', state, recovery: null, errors };
+  }
+  function resetLocal(storage, engine, now) {
+    try { storage.removeItem(PENDING_KEY); } catch (e) {}
+    try { storage.removeItem(STATE_KEY); } catch (e) {}
+    try { storage.removeItem(BACKUP_KEY); } catch (e) {}
+    const state = freshState(engine, now);
+    saveEnvelope(storage, state, now, engine);
+    return state;
+  }
+  function evaluateLocal(storage, inputs, engine, now) {
+    const v = validateCase(inputs);
+    if (!v.ok) return { ok: false, errors: v.errors };
+    const loaded = loadLocal(storage, engine, now);
+    const current = loaded.state;
+    const built = buildState(v.value, engine, current.revision + 1, now, current.recoveries || []);
+    if (!built.ok) return built;
+    try { saveEnvelope(storage, built.state, now, engine); } catch (e) { return { ok: false, errors: ['Could not save the evaluated case locally: ' + e.message], state: current }; }
+    return { ok: true, state: built.state, decision: built.state.lastDecision };
+  }
+  function evidencePack(state, exportedAt) {
+    const decision = clone(state.lastDecision);
+    const inputs = clone(state.caseInput);
+    const trace = clone(state.trace);
+    const hashes = {
+      inputsSha256: sha256Hex(stableStringify(inputs)),
+      traceSha256: sha256Hex(stableStringify(trace)),
+      decisionSha256: sha256Hex(stableStringify(decision)),
+      exportSha256: ''
+    };
+    const pack = {
+      schema: EVIDENCE_SCHEMA, product: PRODUCT, exportedAt, localOnly: true, readOnly: true, synthetic: true, rule: RULE,
+      inputs, trace, decision, verdict: decision.verdict, reason: decision.reason, timestamp: decision.timestamp, revision: decision.revision, hashes
+    };
+    const unsigned = clone(pack); delete unsigned.hashes.exportSha256;
+    pack.hashes.exportSha256 = sha256Hex(stableStringify(unsigned));
+    return pack;
+  }
+  function parseImport(text, engine, now) {
+    if (typeof text !== 'string' || text.length === 0 || text.length > LIMIT.text) return { ok: false, error: 'Proof pack must be a non-empty JSON text under 1 MB.' };
+    let pack;
+    try { pack = JSON.parse(text); } catch (e) { return { ok: false, error: 'Proof pack is not valid JSON.' }; }
+    if (!keysExact(pack, PACK_KEYS)) return { ok: false, error: 'Proof pack has missing or unknown top-level fields.' };
+    if (pack.schema !== EVIDENCE_SCHEMA || pack.product !== PRODUCT || pack.localOnly !== true || pack.readOnly !== true || pack.synthetic !== true || pack.rule !== RULE) return { ok: false, error: 'Proof pack schema, product, rule or local-only boundary is wrong.' };
+    if (!isTime(pack.exportedAt)) return { ok: false, error: 'Proof pack export time is invalid.' };
+    const v = validateCase(pack.inputs);
+    if (!v.ok) return { ok: false, error: 'Proof pack inputs are invalid: ' + v.errors.join(' ') };
+    const trace = buildTrace(v.value);
+    if (stableStringify(trace) !== stableStringify(pack.trace)) return { ok: false, error: 'Proof pack trace does not match its inputs.' };
+    if (!keysExact(pack.decision, DECISION_KEYS)) return { ok: false, error: 'Proof pack decision has missing or unknown fields.' };
+    if (!Number.isSafeInteger(pack.revision) || pack.revision < 0 || !isTime(pack.timestamp)) return { ok: false, error: 'Proof pack revision or timestamp is invalid.' };
+    const result = engine.judge(trace);
+    if (!result || !Array.isArray(result.records) || result.phase === 'BLOCKED' || result.phase === 'INPUT_ERROR') return { ok: false, error: 'Proof pack trace is refused by the engine.' };
+    const expected = makeDecision(v.value, trace, result, pack.revision, pack.timestamp);
+    if (stableStringify(expected) !== stableStringify(pack.decision)) return { ok: false, error: 'Proof pack decision does not match its inputs, trace, revision or engine result.' };
+    if (pack.verdict !== pack.decision.verdict || pack.reason !== pack.decision.reason || pack.timestamp !== pack.decision.timestamp || pack.revision !== pack.decision.revision) return { ok: false, error: 'Proof pack summary fields do not match its decision.' };
+    if (!keysExact(pack.hashes, HASH_KEYS) || !HASH_KEYS.every(k => isHex64(pack.hashes[k]))) return { ok: false, error: 'Proof pack hashes are missing or malformed.' };
+    try {
+      if (sha256Hex(stableStringify(pack.inputs)) !== pack.hashes.inputsSha256) throw new Error('Proof pack inputs hash mismatch.');
+      if (sha256Hex(stableStringify(pack.trace)) !== pack.hashes.traceSha256) throw new Error('Proof pack trace hash mismatch.');
+      if (sha256Hex(stableStringify(pack.decision)) !== pack.hashes.decisionSha256) throw new Error('Proof pack decision hash mismatch.');
+      const unsigned = clone(pack); delete unsigned.hashes.exportSha256;
+      if (sha256Hex(stableStringify(unsigned)) !== pack.hashes.exportSha256) throw new Error('Proof pack export hash mismatch.');
+    } catch (e) { return { ok: false, error: e.message }; }
+    return { ok: true, pack, state: { caseInput: v.value, trace, revision: pack.revision, lastDecision: clone(pack.decision), recoveries: [] } };
+  }
+  function commitImport(storage, parsed, engine, now) {
+    const expectedStateKey = stateKeyOf(parsed.state.caseInput, parsed.state.trace);
+    const staged = stagePending(storage, expectedStateKey, parsed.state.revision, now);
+    if (!staged.ok) return { ok: false, error: staged.error };
+    try { saveEnvelope(storage, parsed.state, now, engine); }
+    catch (e) { try { storage.removeItem(PENDING_KEY); } catch (x) {} return { ok: false, error: 'Could not commit import: ' + e.message }; }
+    try { storage.removeItem(PENDING_KEY); } catch (e) {}
+    return { ok: true, state: parsed.state };
+  }
+  return {
+    CASE_SCHEMA, STATE_SCHEMA, DECISION_SCHEMA, EVIDENCE_SCHEMA, PENDING_SCHEMA, STATE_KEY, BACKUP_KEY, PENDING_KEY, PRODUCT, RULE, LIMIT,
+    stableStringify, sha256Hex, memoryStorage, defaultCase, validateCase, buildTrace, stateKeyOf, buildState, validateState, buildEnvelope, validateEnvelope,
+    freshState, loadLocal, resetLocal, evaluateLocal, evidencePack, parseImport, stagePending, commitImport, appendRecovery, saveEnvelope
+  };
+});
+
+</script>
+<script>
+(function(){
+"use strict";
+const engine=window.SwapProof, fixtures=window.SwapProofFixtures;
+const $=id=>document.getElementById(id);
+let current=fixtures[0],lastSuite=null,lastResult=null;
+const make=(tag,text,klass)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(klass)el.className=klass;return el;};
+function render(trace,scenario){
+  const result=engine.judge(trace);const naive=engine.naive(trace);lastResult=result;
+  $("scenarioWhy").textContent=scenario?scenario.why:"Custom normalized evidence; this is consistency checking, not verification of a real receipt.";
+  $("expectation").textContent=scenario?"Expected disposition: "+scenario.expected+" · synthetic fixture":"Custom trace · no declared expected result";
+  $("traceInput").textContent=JSON.stringify(trace,null,2);
+  const verdict=$("verdict");verdict.className="verdict"+(result.reconciled?" good":(["BLOCKED","FAILED","EXPIRED","INPUT_ERROR","UNSIMULATED"].includes(result.phase)?" bad":""));
+  $("verdictLabel").textContent=result.reconciled?"SIMULATED RECONCILIATION (not real funds)":result.phase==="READY_TO_SIGN"?"MANUAL REVIEW ONLY":"NOT RECONCILED";
+  $("verdictTitle").textContent=result.title;
+  $("verdictNext").textContent=result.next;
+  $("naiveVerdict").textContent=naive?"“Completed”": "Not completed";$("naiveVerdict").className=naive&&!result.reconciled?"wrong":"";
+  $("strictVerdict").textContent=result.reconciled?"Fixture consistent":"No settled output established";$("strictVerdict").className=result.reconciled?"ok":"";
+  const timeline=$("timeline");timeline.replaceChildren();
+  result.records.forEach(r=>{const li=make("li");li.append(make("strong",(r.at==null?"":("t+"+r.at+" s · "))+r.type+" → "+r.state),make("span",r.detail));timeline.append(li);});
+  $("decisionJson").textContent=JSON.stringify(result,null,2);
+}
+function pick(id){const f=fixtures.find(x=>x.id===id);if(!f)return;current=f;$("scenarioSelect").value=id;render(f.trace,f);}
+function runSuite(){
+  lastSuite=engine.suite(fixtures);
+  const pass=lastSuite.filter(x=>x.pass).length, strict=lastSuite.filter(x=>x.strictReconciled&&!x.expectedReconciled).length, naive=lastSuite.filter(x=>x.naiveReconciled&&!x.expectedReconciled).length;
+  $("total").textContent=pass+"/"+lastSuite.length;$("totalLabel").textContent=pass===lastSuite.length?"All expected dispositions matched":"Unexpected dispositions found";
+  $("strictFalse").textContent=String(strict);$("strictFalse").className=strict?"bad":"good";$("naiveFalse").textContent=String(naive);
+  $("suiteIntro").textContent=pass+" of "+lastSuite.length+" synthetic expectations matched · "+strict+" strict false successes. The selected individual case above is unchanged.";
+  const tbody=$("suiteBody");tbody.replaceChildren();
+  lastSuite.forEach(x=>{const row=make("tr"),td=make("td"),button=make("button",x.title);button.type="button";button.addEventListener("click",()=>{pick(x.id);$("scenarioSelect").focus();});td.append(button);row.append(td,make("td",x.expected),make("td",x.actual));const status=make("td");status.append(make("span",x.pass?"PASS":"FAIL","tag "+(x.pass?"pass":"fail")));row.append(status,make("td",x.naiveReconciled&&!x.expectedReconciled?"Yes":"No"));tbody.append(row);});
+  $("downloadReport").disabled=false;
+}
+fixtures.forEach(f=>{const o=make("option",f.title);o.value=f.id;$("scenarioSelect").append(o);});
+$("scenarioSelect").addEventListener("change",e=>pick(e.target.value));
+$("runAll").addEventListener("click",runSuite);
+$("example").addEventListener("click",()=>pick("success-api"));
+$("loadExample").addEventListener("click",()=>{$("customJson").value=JSON.stringify(current.trace,null,2);$("customError").textContent="";});
+$("runCustom").addEventListener("click",()=>{try{const raw=$("customJson").value;if(raw.length>300000)throw new Error("Trace exceeds 300 KB local limit.");const t=JSON.parse(raw);$("customError").textContent="";render(t,null);}catch(e){render(null,null);$("verdictTitle").textContent="Invalid trace — not evaluated";$("verdictNext").textContent="Correct the JSON and evaluate again. Previous result cleared.";$("customError").textContent="Invalid trace: "+e.message;}});
+$("downloadReport").addEventListener("click",()=>{if(!lastSuite)return;const report={schema:"swapproof.qa.v1",type:"SYNTHETIC_OFFLINE",generatedAt:new Date().toISOString(),cases:lastSuite.map(({id,title,expected,actual,pass,expectedReconciled,naiveReconciled,strictReconciled})=>({id,title,expected,actual,pass,expectedReconciled,naiveReconciled,strictReconciled})),limitations:"Fixture consistency only; no live swaps, chain verification, keys, XDR, funds or private identity."};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="swapproof-qa.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),500);});
+pick("quote-only");
+})();
+
+/* SwapProof Lab 0.2 local first-user case form, persistence, proof pack export/import. No network. */
+(function () {
+"use strict";
+const LS = window.SwapProofLocalStore || globalThis.SwapProofLocalStore;
+const engine = window.SwapProof;
+const $ = id => document.getElementById(id);
+if (!LS || !engine || !$("localEvaluate")) return;
+const now = () => new Date().toISOString();
+const storage = (() => {
+  try { if (typeof globalThis.localStorage === "object" && globalThis.localStorage && typeof globalThis.localStorage.getItem === "function") return globalThis.localStorage; } catch (e) {}
+  return LS.memoryStorage();
+})();
+let current = null;
+
+const FIELDS = {
+  localCaseName: "caseName",
+  localNetwork: "network",
+  localIntentId: "intentId",
+  localRecipient: "recipient",
+  localAssetIn: "assetIn",
+  localAssetOut: "assetOut",
+  localAmountIn: "amountIn",
+  localMinOut: "minOut",
+  localPlatform: "platform",
+  localFeeRevision: "feeRevision",
+  localEvidenceStage: "evidenceStage",
+  localObservedOutput: "observedOutput"
+};
+function readInputs() {
+  const out = { schema: LS.CASE_SCHEMA, localOnly: true, synthetic: true };
+  for (const id of Object.keys(FIELDS)) {
+    const el = $(id);
+    out[FIELDS[id]] = el && el.value != null ? String(el.value).trim() : "";
+  }
+  return out;
+}
+function writeInputs(input) {
+  for (const id of Object.keys(FIELDS)) {
+    const el = $(id);
+    if (el) el.value = input[FIELDS[id]] == null ? "" : String(input[FIELDS[id]]);
+  }
+}
+function setMessage(text) { const el = $("localMessage"); if (el) el.textContent = text; }
+function setError(text) { const el = $("localCaseError"); if (el) el.textContent = text; }
+function renderState(state) {
+  current = state;
+  const d = state.lastDecision;
+  const verdict = $("localVerdict");
+  if (verdict) verdict.className = "verdict" + (d.reconciled ? " good" : (["BLOCKED", "FAILED", "EXPIRED", "INPUT_ERROR", "UNSIMULATED", "CONFIRMED_UNRECONCILED"].includes(d.verdict) ? " bad" : ""));
+  $("localVerdictLabel").textContent = d.reconciled ? "SYNTHETIC RECONCILED (not real funds)" : d.verdict === "READY_TO_SIGN" ? "MANUAL REVIEW ONLY" : "NOT RECONCILED";
+  $("localVerdictTitle").textContent = d.title;
+  $("localReason").textContent = "Reason: " + d.reason;
+  $("localNext").textContent = d.next;
+  $("localRevision").textContent = String(state.revision);
+  const timeline = $("localTimeline");
+  timeline.replaceChildren();
+  for (const r of d.checks) {
+    const li = document.createElement("li");
+    const strong = document.createElement("strong");
+    strong.textContent = "t+" + r.at + " s · " + r.type + " → " + r.state;
+    const span = document.createElement("span");
+    span.textContent = r.detail;
+    li.append(strong, span);
+    timeline.append(li);
+  }
+  $("localEvidenceJson").textContent = JSON.stringify(LS.evidencePack(state, now()), null, 2);
+  $("localStatus").textContent = "Saved locally at " + now() + " · revision " + state.revision + " · last verdict " + d.verdict + " · source synthetic local case · keys " + LS.STATE_KEY + " + .backup";
+}
+function recoveryText(recovery, loaded) {
+  if (recovery) {
+    if (recovery.kind === "backup_restore") return "Recovered the last valid local backup. The saved case, decision, revision and last verdict were repaired.";
+    if (recovery.kind === "interrupted_import") return "Recovered an interrupted import. Kept the last committed local case and cleared the pending marker.";
+    if (recovery.kind === "import_completed") return "Recovered a completed import. Kept the imported local case and cleared the pending marker.";
+    if (recovery.kind === "corrupt_reset") return "Saved state and backup were invalid. Started from the fresh synthetic baseline.";
+  }
+  if (loaded.errors && loaded.errors.length) return "Recovered with note: " + loaded.errors.join(" ");
+  return null;
+}
+function boot() {
+  const loaded = LS.loadLocal(storage, engine, now());
+  writeInputs(loaded.state.caseInput);
+  renderState(loaded.state);
+  setError("");
+  const note = recoveryText(loaded.recovery, loaded);
+  if (note) setMessage(note);
+  else if (loaded.source === "main") setMessage("Restored local case from this browser. Inputs, decision, revision and last verdict survived reload.");
+  else setMessage("Started a fresh synthetic local case baseline and saved it in this browser.");
+}
+function evaluate() {
+  const result = LS.evaluateLocal(storage, readInputs(), engine, now());
+  if (!result.ok) {
+    setError("Case refused: " + result.errors.join(" ") + " Saved case, revision and last verdict are unchanged.");
+    setMessage("Evaluation refused. Inputs, stored case, revision and last verdict did not change.");
+    return false;
+  }
+  setError("");
+  writeInputs(result.state.caseInput);
+  renderState(result.state);
+  setMessage("Evaluated local synthetic case. Verdict " + result.decision.verdict + "; revision " + result.state.revision + " saved locally.");
+  return true;
+}
+function reset() {
+  const state = LS.resetLocal(storage, engine, now());
+  writeInputs(state.caseInput);
+  renderState(state);
+  setError("");
+  setMessage("Reset local case to the fresh synthetic baseline. Revision 0 is saved locally.");
+  return true;
+}
+function exportText() {
+  return JSON.stringify(LS.evidencePack(current, now()), null, 2);
+}
+function exportPack() {
+  const text = exportText();
+  const pack = JSON.parse(text);
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "swapproof-local-proof-pack.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+  setMessage("Exported local proof pack. Schema " + pack.schema + "; revision " + pack.revision + "; export hash " + pack.hashes.exportSha256 + ".");
+  return text;
+}
+function importText(text, sourceLabel) {
+  const at = now();
+  const parsed = LS.parseImport(text, engine, at);
+  if (!parsed.ok) {
+    setMessage("Import refused: " + parsed.error + " Saved local case, decision and revision are unchanged.");
+    return false;
+  }
+  const committed = LS.commitImport(storage, parsed, engine, at);
+  if (!committed.ok) {
+    setMessage("Import failed: " + committed.error + " Saved local case, decision and revision are unchanged.");
+    return false;
+  }
+  current = committed.state;
+  writeInputs(current.caseInput);
+  renderState(current);
+  setError("");
+  setMessage("Imported validated local proof pack" + (sourceLabel ? " from " + sourceLabel : "") + ". Inputs, checks, verdict, revision and hashes restored. Export hash " + parsed.pack.hashes.exportSha256 + ".");
+  return true;
+}
+$("localEvaluate").addEventListener("click", evaluate);
+$("localReset").addEventListener("click", reset);
+$("localExport").addEventListener("click", exportPack);
+$("localImportPaste").addEventListener("click", () => importText((($("localImportText") || {}).value || ""), "pasted text"));
+$("localImportFile").addEventListener("change", event => {
+  const files = event && event.target && event.target.files;
+  const file = files && files[0];
+  if (!file) return;
+  try {
+    const reader = new FileReader();
+    reader.onload = () => importText(String(reader.result == null ? "" : reader.result), file.name || "selected file");
+    reader.readAsText(file);
+  } catch (e) { setMessage("Import refused: could not read the selected file. Saved local case, decision and revision are unchanged."); }
+});
+globalThis.SwapProofLocalPage = {
+  getState: () => JSON.parse(JSON.stringify(current)),
+  getLastDecision: () => JSON.parse(JSON.stringify(current.lastDecision)),
+  getRecovery: () => JSON.parse(JSON.stringify(current.recoveries || [])),
+  exportText,
+  exportPack,
+  importText,
+  evaluate: () => evaluate(),
+  reset: () => reset()
+};
+boot();
+})();
+
+</script>
+<script>
+(function(root,factory){"use strict";const api=factory(typeof module==="object"&&module.exports?require("node:crypto").webcrypto:root.crypto);if(typeof module==="object"&&module.exports)module.exports=api;else root.PublicPathProof=api;})(typeof globalThis==="object"?globalThis:this,function(crypto){
+"use strict";
+const CIRCLE="GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN";
+const BASE="https://horizon.stellar.org/";
+const PASS="Public Global Stellar Network ; September 2015";
+const LABELS=["soroswap_auth","root_before","strict_send","fee_stats","root_after"];
+const TRUSTED={
+  soroswap_auth:"https://api.soroswap.finance/protocols?network=mainnet",
+  root_before:BASE, root_after:BASE, fee_stats:BASE+"fee_stats",
+  strict_send:BASE+"paths/strict-send?source_asset_type=native&source_amount=10.0000000&destination_assets=USDC%3A"+CIRCLE
+};
+const policy={network:"mainnet",source_asset:"native",source_amount_units:"100000000",destination_asset:"USDC:"+CIRCLE,min_out_units:"10000000",base_fee_budget_stroops:"10000",max_observation_age_seconds:60};
+const isUInt=s=>typeof s==="string"&&/^(0|[1-9][0-9]{0,18})$/.test(s);
+const units=s=>{if(typeof s!=="string"||!/^(0|[1-9][0-9]{0,10})\.\d{7}$/.test(s))throw Error("Invalid Stellar fixed-7 amount");return BigInt(s.replace(".",""));};
+const iso=s=>Date.parse(s);
+const positiveLedger=n=>Number.isSafeInteger(n)&&n>0;
+const requireFact=(v,m)=>{if(!v)throw Error(m);};
+const format7=u=>(u/10000000n)+"."+(u%10000000n).toString().padStart(7,"0");
+const none=(state,reason,observation=null)=>({schema:"swapproof.horizon.path-observation.v1",state,reason,observation,transaction_built:false,signed:false,submitted:false,confirmed:false,reconciled:false,execution_fee_verified:false,soroswap_quote_verified:false,live_integration:false});
+async function digest(value){requireFact(crypto&&crypto.subtle,"Local SHA-256 unavailable; cannot check receipt");return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value))),b=>b.toString(16).padStart(2,"0")).join("");}
+function validAsset(a){return a&&((a.asset_type==="native"&&a.asset_code===undefined&&a.asset_issuer===undefined)||(["credit_alphanum4","credit_alphanum12"].includes(a.asset_type)&&typeof a.asset_code==="string"&&/^[A-Za-z0-9]{1,12}$/.test(a.asset_code)&&/^G[A-Z2-7]{55}$/.test(a.asset_issuer)));}
+async function evaluate(packet,at=new Date().toISOString()){
+ try{
+  requireFact(packet&&packet.schema==="swapproof.horizon.public-path-receipt.v1"&&Array.isArray(packet.records)&&packet.records.length===5,"Expected fixed public path receipt");
+  requireFact(packet.intent&&Object.keys(policy).every(k=>packet.intent[k]===policy[k]),"Demo intent or fee/age policy mismatch");
+  const bodies={}, times={};let prior=-Infinity;
+  for(const [i,rec]of packet.records.entries()){
+   const label=LABELS[i];requireFact(rec&&rec.label===label&&rec.method==="GET"&&rec.url===TRUSTED[label],"Wrong endpoint, method, or order: "+label);
+   requireFact(rec.http_status===(label==="soroswap_auth"?401:200),"Expected observed HTTP status missing: "+label);
+   const start=iso(rec.requested_at),end=iso(rec.received_at),server=iso(rec.response_date);
+   requireFact(Number.isFinite(start)&&Number.isFinite(end)&&Number.isFinite(server)&&start>=prior&&end>=start&&end-start<=20000&&Math.abs(server-end)<=30000,"Missing or inconsistent response time: "+label);
+   requireFact(typeof rec.body_utf8==="string"&&rec.body_utf8.length<=2000000&&/^[a-f0-9]{64}$/.test(rec.body_sha256),"Invalid body or digest: "+label);
+   requireFact(await digest(rec.body_utf8)===rec.body_sha256,"Response integrity mismatch: "+label);
+   bodies[label]=JSON.parse(rec.body_utf8);times[label]={start,end,server};prior=end;
+  }
+  requireFact(packet.captured_at===packet.records.at(-1).received_at,"Capture completion mismatch");
+  requireFact(bodies.soroswap_auth.code==="MISSING_CREDENTIAL"&&bodies.soroswap_auth.statusCode===401,"Soroswap authentication observation not established");
+  const b=bodies.root_before,a=bodies.root_after;
+  requireFact(b.network_passphrase===PASS&&a.network_passphrase===PASS,"Horizon network passphrase mismatch");
+  const lo=b.ingest_latest_ledger,hi=a.ingest_latest_ledger;
+  requireFact(positiveLedger(lo)&&positiveLedger(hi)&&hi>=lo&&hi-lo<=12&&b.history_latest_ledger===lo&&a.history_latest_ledger===hi,"Ingested ledger bracket mismatch");
+  for(const [label,body] of [["root_before",b],["root_after",a]]){
+    const closed=iso(body.history_latest_ledger_closed_at),server=times[label].server;
+    requireFact(Number.isFinite(closed)&&closed<=server+1000&&server-closed<=60000,"Horizon ledger too old or future-dated");
+  }
+  requireFact(times.root_before.server<=times.strict_send.server&&times.strict_send.server<=times.fee_stats.server&&times.fee_stats.server<=times.root_after.server,"Server observation order mismatch");
+  requireFact(times.root_after.server-times.root_before.server<=60000,"Receipt collection exceeded local 60-second policy");
+  const rows=bodies.strict_send._embedded?.records;
+  requireFact(Array.isArray(rows)&&rows.length>0&&rows.length<=100,"No qualifying path returned; no quote evidence");
+  let best=null;
+  for(const r of rows){
+   requireFact(r.source_asset_type==="native"&&r.source_asset_code===undefined&&r.source_asset_issuer===undefined&&units(r.source_amount)===BigInt(policy.source_amount_units),"Source asset or amount mismatch");
+   requireFact(r.destination_asset_type==="credit_alphanum4"&&r.destination_asset_code==="USDC"&&r.destination_asset_issuer===CIRCLE,"Destination issuer or asset mismatch");
+   requireFact(Array.isArray(r.path)&&r.path.length<=5&&r.path.every(validAsset),"Invalid intermediary asset path");
+   const out=units(r.destination_amount);requireFact(out>0n,"Nonpositive output");
+   if(!best||out>best.out)best={out,path:r.path};
+  }
+  const fee=bodies.fee_stats;
+  requireFact(isUInt(fee.last_ledger)&&Number(fee.last_ledger)>=lo&&Number(fee.last_ledger)<=hi,"Fee context outside the ledger observation bracket");
+  requireFact(isUInt(fee.last_ledger_base_fee)&&BigInt(fee.last_ledger_base_fee)>0n&&isUInt(fee.fee_charged?.p95)&&BigInt(fee.fee_charged.p95)>0n&&isUInt(fee.max_fee?.p95),"Incomplete fee context");
+  const quoteAt=times.strict_send.server;
+  const evaluation=iso(at);requireFact(Number.isFinite(evaluation)&&evaluation>=Math.max(times.root_after.server,times.root_after.end),"Evaluation predates completed receipt");
+  const age=Math.floor((evaluation-quoteAt)/1000);
+  const observation={provider:"Stellar Horizon",network:"mainnet",source_amount:"10.0000000 XLM",source_amount_units:policy.source_amount_units,destination_amount:format7(best.out)+" USDC",destination_amount_units:best.out.toString(),destination_issuer:CIRCLE,intermediate_assets:best.path,quote_at:new Date(quoteAt).toISOString(),age_seconds:age,ledger_before:lo,ledger_after:hi,exact_quote_ledger:null,fee_observations:{last_ledger:fee.last_ledger,base_fee_stroops:fee.last_ledger_base_fee,charged_p95_stroops:fee.fee_charged.p95,max_bid_p95_stroops:fee.max_fee.p95,capacity_usage:fee.ledger_capacity_usage,demo_budget_stroops:policy.base_fee_budget_stroops,actual_fee:null},demo_min_out:"1.0000000 USDC",source_receipt_integrity:"SHA-256 checks matched recorded HTTP bodies; not an attestation of source authenticity"};
+  if(age>policy.max_observation_age_seconds)return none("STALE_CAPTURE","Historical public path, over 60-second local age policy. Re-capture to inspect current state; do not build or sign.",observation);
+  if(best.out<BigInt(policy.min_out_units))return none("MINIMUM_NOT_MET","Output misses this fixed demo's minimum. No executable quote.",observation);
+  if(BigInt(fee.last_ledger_base_fee)>BigInt(policy.base_fee_budget_stroops)||BigInt(fee.fee_charged.p95)>BigInt(policy.base_fee_budget_stroops))return none("FEE_BUDGET_RISK","Observed network base or recent p95 charged fee exceeds the fixed demo budget. Actual fee remains unknown.",observation);
+  return none("OBSERVED_PATH_ONLY","Public path and dated network fee context match the demo request. No transaction was built, simulated, signed or submitted; actual network fee, trustline, balance and recipient are unverified. No Soroswap quote (authentication required).",observation);
+ }catch(e){return none("INVALID_EVIDENCE",e.message||"Unusable public evidence");}
+}
+return {evaluate,digest,policy};
+});
+
+</script>
+<script>
+window.PublicPathReceipt={"schema":"swapproof.horizon.public-path-receipt.v1","captured_at":"2026-12-26T06:20:59.992Z","source":"Stellar public Horizon, classic pathfinding only","intent":{"network":"mainnet","source_asset":"native","source_amount_units":"100000000","destination_asset":"USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN","min_out_units":"10000000","base_fee_budget_stroops":"10000","max_observation_age_seconds":60},"provenance":{"scope":"Public HTTP GET response capture; no transaction, wallet, simulation, signing or credentials.","issuer_reference":"https://www.circle.com/multi-chain-usdc/stellar","path_reference":"https://developers.stellar.org/docs/data/apis/horizon/api-reference/list-strict-send-payment-paths","fee_reference":"https://developers.stellar.org/docs/data/apis/horizon/api-reference/retrieve-fee-stats","soroswap_reference":"https://docs.soroswap.finance/api/quickstart","integrity":"Body hashes record original UTF-8 response bytes, not a signed proof."},"records":[{"label":"soroswap_auth","method":"GET","url":"https://api.soroswap.finance/protocols?network=mainnet","requested_at":"2026-12-26T06:20:51.181Z","received_at":"2026-12-26T06:20:51.898Z","http_status":401,"response_date":"Sat, 26 Dec 2026 06:20:58 GMT","body_utf8":"{\"statusCode\":401,\"error\":\"Unauthorized\",\"code\":\"MISSING_CREDENTIAL\",\"message\":\"Missing credential. Get an API key at https://console.soroswap.finance/register and send it as \\\"Authorization: Bearer sk_...\\\"\",\"registerUrl\":\"https://console.soroswap.finance/register\"}","body_sha256":"a18b173b6f9f22e698c61ab720da53acacbacfff34c0165bf9d53c5e0920b952"},{"label":"root_before","method":"GET","url":"https://horizon.stellar.org/","requested_at":"2026-12-26T06:20:51.898Z","received_at":"2026-12-26T06:20:53.566Z","http_status":200,"response_date":"Sat, 26 Dec 2026 06:20:59 GMT","body_utf8":"{\n  \"_links\": {\n    \"account\": {\n      \"href\": \"https://horizon.stellar.org/accounts/{account_id}\",\n      \"templated\": true\n    },\n    \"accounts\": {\n      \"href\": \"https://horizon.stellar.org/accounts{?signer,sponsor,asset,liquidity_pool,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"account_transactions\": {\n      \"href\": \"https://horizon.stellar.org/accounts/{account_id}/transactions{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"claimable_balances\": {\n      \"href\": \"https://horizon.stellar.org/claimable_balances{?asset,sponsor,claimant,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"assets\": {\n      \"href\": \"https://horizon.stellar.org/assets{?asset_code,asset_issuer,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"effects\": {\n      \"href\": \"https://horizon.stellar.org/effects{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"fee_stats\": {\n      \"href\": \"https://horizon.stellar.org/fee_stats\"\n    },\n    \"ledger\": {\n      \"href\": \"https://horizon.stellar.org/ledgers/{sequence}\",\n      \"templated\": true\n    },\n    \"ledgers\": {\n      \"href\": \"https://horizon.stellar.org/ledgers{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"liquidity_pools\": {\n      \"href\": \"https://horizon.stellar.org/liquidity_pools{?reserves,account,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"offer\": {\n      \"href\": \"https://horizon.stellar.org/offers/{offer_id}\",\n      \"templated\": true\n    },\n    \"offers\": {\n      \"href\": \"https://horizon.stellar.org/offers{?selling,buying,seller,sponsor,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"operation\": {\n      \"href\": \"https://horizon.stellar.org/operations/{id}\",\n      \"templated\": true\n    },\n    \"operations\": {\n      \"href\": \"https://horizon.stellar.org/operations{?cursor,limit,order,include_failed}\",\n      \"templated\": true\n    },\n    \"order_book\": {\n      \"href\": \"https://horizon.stellar.org/order_book{?selling_asset_type,selling_asset_code,selling_asset_issuer,buying_asset_type,buying_asset_code,buying_asset_issuer,limit}\",\n      \"templated\": true\n    },\n    \"payments\": {\n      \"href\": \"https://horizon.stellar.org/payments{?cursor,limit,order,include_failed}\",\n      \"templated\": true\n    },\n    \"self\": {\n      \"href\": \"https://horizon.stellar.org/\"\n    },\n    \"strict_receive_paths\": {\n      \"href\": \"https://horizon.stellar.org/paths/strict-receive{?source_assets,source_account,destination_account,destination_asset_type,destination_asset_issuer,destination_asset_code,destination_amount}\",\n      \"templated\": true\n    },\n    \"strict_send_paths\": {\n      \"href\": \"https://horizon.stellar.org/paths/strict-send{?destination_account,destination_assets,source_asset_type,source_asset_issuer,source_asset_code,source_amount}\",\n      \"templated\": true\n    },\n    \"trade_aggregations\": {\n      \"href\": \"https://horizon.stellar.org/trade_aggregations?base_asset_type={base_asset_type}\\u0026base_asset_code={base_asset_code}\\u0026base_asset_issuer={base_asset_issuer}\\u0026counter_asset_type={counter_asset_type}\\u0026counter_asset_code={counter_asset_code}\\u0026counter_asset_issuer={counter_asset_issuer}\",\n      \"templated\": true\n    },\n    \"trades\": {\n      \"href\": \"https://horizon.stellar.org/trades?base_asset_type={base_asset_type}\\u0026base_asset_code={base_asset_code}\\u0026base_asset_issuer={base_asset_issuer}\\u0026counter_asset_type={counter_asset_type}\\u0026counter_asset_code={counter_asset_code}\\u0026counter_asset_issuer={counter_asset_issuer}\",\n      \"templated\": true\n    },\n    \"transaction\": {\n      \"href\": \"https://horizon.stellar.org/transactions/{hash}\",\n      \"templated\": true\n    },\n    \"transactions\": {\n      \"href\": \"https://horizon.stellar.org/transactions{?cursor,limit,order}\",\n      \"templated\": true\n    }\n  },\n  \"horizon_version\": \"30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd\",\n  \"core_version\": \"stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)\",\n  \"ingest_latest_ledger\": 66194920,\n  \"history_latest_ledger\": 66194920,\n  \"history_latest_ledger_closed_at\": \"2026-12-26T06:20:55Z\",\n  \"history_elder_ledger\": 59887441,\n  \"core_latest_ledger\": 66194920,\n  \"network_passphrase\": \"Public Global Stellar Network ; September 2015\",\n  \"current_protocol_version\": 30,\n  \"supported_protocol_version\": 30,\n  \"core_supported_protocol_version\": 30\n}","body_sha256":"ea052bae6ec2ecb36b207c0802d81251621e2ea5c533b05ef13ddff98ed9b00e"},{"label":"strict_send","method":"GET","url":"https://horizon.stellar.org/paths/strict-send?source_asset_type=native&source_amount=10.0000000&destination_assets=USDC%3AGA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN","requested_at":"2026-12-26T06:20:53.566Z","received_at":"2026-12-26T06:20:55.196Z","http_status":200,"response_date":"Sat, 26 Dec 2026 06:21:02 GMT","body_utf8":"{\n  \"_embedded\": {\n    \"records\": [\n      {\n        \"source_asset_type\": \"native\",\n        \"source_amount\": \"10.0000000\",\n        \"destination_asset_type\": \"credit_alphanum4\",\n        \"destination_asset_code\": \"USDC\",\n        \"destination_asset_issuer\": \"GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN\",\n        \"destination_amount\": \"1.1527220\",\n        \"path\": []\n      }\n    ]\n  }\n}","body_sha256":"68095c8e7ecb60a12a72ccaac0cbb6708a0b073ff33f66f8ead8bae0e63ad2a7"},{"label":"fee_stats","method":"GET","url":"https://horizon.stellar.org/fee_stats","requested_at":"2026-12-26T06:20:55.196Z","received_at":"2026-12-26T06:20:56.716Z","http_status":200,"response_date":"Sat, 26 Dec 2026 06:21:03 GMT","body_utf8":"{\n  \"last_ledger\": \"66194921\",\n  \"last_ledger_base_fee\": \"100\",\n  \"ledger_capacity_usage\": \"0.57\",\n  \"fee_charged\": {\n    \"max\": \"1436392\",\n    \"min\": \"100\",\n    \"mode\": \"100\",\n    \"p10\": \"100\",\n    \"p20\": \"100\",\n    \"p30\": \"100\",\n    \"p40\": \"100\",\n    \"p50\": \"100\",\n    \"p60\": \"100\",\n    \"p70\": \"100\",\n    \"p80\": \"100\",\n    \"p90\": \"3522\",\n    \"p95\": \"6991\",\n    \"p99\": \"13356\"\n  },\n  \"max_fee\": {\n    \"max\": \"77770000\",\n    \"min\": \"100\",\n    \"mode\": \"58005\",\n    \"p10\": \"171\",\n    \"p20\": \"250\",\n    \"p30\": \"512\",\n    \"p40\": \"1395\",\n    \"p50\": \"5009\",\n    \"p60\": \"12105\",\n    \"p70\": \"20001\",\n    \"p80\": \"58005\",\n    \"p90\": \"75495\",\n    \"p95\": \"270000\",\n    \"p99\": \"2000001\"\n  }\n}","body_sha256":"d383c3a8a5611bf95f509e68013b52fd22795ce3f7f9e6d50bba8bb6fcd358cd"},{"label":"root_after","method":"GET","url":"https://horizon.stellar.org/","requested_at":"2026-12-26T06:20:56.716Z","received_at":"2026-12-26T06:20:59.992Z","http_status":200,"response_date":"Sat, 26 Dec 2026 06:21:04 GMT","body_utf8":"{\n  \"_links\": {\n    \"account\": {\n      \"href\": \"https://horizon.stellar.org/accounts/{account_id}\",\n      \"templated\": true\n    },\n    \"accounts\": {\n      \"href\": \"https://horizon.stellar.org/accounts{?signer,sponsor,asset,liquidity_pool,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"account_transactions\": {\n      \"href\": \"https://horizon.stellar.org/accounts/{account_id}/transactions{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"claimable_balances\": {\n      \"href\": \"https://horizon.stellar.org/claimable_balances{?asset,sponsor,claimant,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"assets\": {\n      \"href\": \"https://horizon.stellar.org/assets{?asset_code,asset_issuer,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"effects\": {\n      \"href\": \"https://horizon.stellar.org/effects{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"fee_stats\": {\n      \"href\": \"https://horizon.stellar.org/fee_stats\"\n    },\n    \"ledger\": {\n      \"href\": \"https://horizon.stellar.org/ledgers/{sequence}\",\n      \"templated\": true\n    },\n    \"ledgers\": {\n      \"href\": \"https://horizon.stellar.org/ledgers{?cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"liquidity_pools\": {\n      \"href\": \"https://horizon.stellar.org/liquidity_pools{?reserves,account,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"offer\": {\n      \"href\": \"https://horizon.stellar.org/offers/{offer_id}\",\n      \"templated\": true\n    },\n    \"offers\": {\n      \"href\": \"https://horizon.stellar.org/offers{?selling,buying,seller,sponsor,cursor,limit,order}\",\n      \"templated\": true\n    },\n    \"operation\": {\n      \"href\": \"https://horizon.stellar.org/operations/{id}\",\n      \"templated\": true\n    },\n    \"operations\": {\n      \"href\": \"https://horizon.stellar.org/operations{?cursor,limit,order,include_failed}\",\n      \"templated\": true\n    },\n    \"order_book\": {\n      \"href\": \"https://horizon.stellar.org/order_book{?selling_asset_type,selling_asset_code,selling_asset_issuer,buying_asset_type,buying_asset_code,buying_asset_issuer,limit}\",\n      \"templated\": true\n    },\n    \"payments\": {\n      \"href\": \"https://horizon.stellar.org/payments{?cursor,limit,order,include_failed}\",\n      \"templated\": true\n    },\n    \"self\": {\n      \"href\": \"https://horizon.stellar.org/\"\n    },\n    \"strict_receive_paths\": {\n      \"href\": \"https://horizon.stellar.org/paths/strict-receive{?source_assets,source_account,destination_account,destination_asset_type,destination_asset_issuer,destination_asset_code,destination_amount}\",\n      \"templated\": true\n    },\n    \"strict_send_paths\": {\n      \"href\": \"https://horizon.stellar.org/paths/strict-send{?destination_account,destination_assets,source_asset_type,source_asset_issuer,source_asset_code,source_amount}\",\n      \"templated\": true\n    },\n    \"trade_aggregations\": {\n      \"href\": \"https://horizon.stellar.org/trade_aggregations?base_asset_type={base_asset_type}\\u0026base_asset_code={base_asset_code}\\u0026base_asset_issuer={base_asset_issuer}\\u0026counter_asset_type={counter_asset_type}\\u0026counter_asset_code={counter_asset_code}\\u0026counter_asset_issuer={counter_asset_issuer}\",\n      \"templated\": true\n    },\n    \"trades\": {\n      \"href\": \"https://horizon.stellar.org/trades?base_asset_type={base_asset_type}\\u0026base_asset_code={base_asset_code}\\u0026base_asset_issuer={base_asset_issuer}\\u0026counter_asset_type={counter_asset_type}\\u0026counter_asset_code={counter_asset_code}\\u0026counter_asset_issuer={counter_asset_issuer}\",\n      \"templated\": true\n    },\n    \"transaction\": {\n      \"href\": \"https://horizon.stellar.org/transactions/{hash}\",\n      \"templated\": true\n    },\n    \"transactions\": {\n      \"href\": \"https://horizon.stellar.org/transactions{?cursor,limit,order}\",\n      \"templated\": true\n    }\n  },\n  \"horizon_version\": \"30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd\",\n  \"core_version\": \"stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)\",\n  \"ingest_latest_ledger\": 66194921,\n  \"history_latest_ledger\": 66194921,\n  \"history_latest_ledger_closed_at\": \"2026-12-26T06:21:00Z\",\n  \"history_elder_ledger\": 59887441,\n  \"core_latest_ledger\": 66194921,\n  \"network_passphrase\": \"Public Global Stellar Network ; September 2015\",\n  \"current_protocol_version\": 30,\n  \"supported_protocol_version\": 30,\n  \"core_supported_protocol_version\": 30\n}","body_sha256":"15f5fff5cace216cd37252b1fdd49e509c00886e4f54dd3dd4a5e897c99a1346"}]};
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),packet=window.PublicPathReceipt;let seq=0;
+const complete=Math.max(Date.parse(packet.captured_at),Date.parse(packet.records.at(-1).response_date));
+const replayAt=new Date(complete+1000).toISOString();
+$("publicRaw").textContent=JSON.stringify(packet,null,2);
+function render(result,mode,at){
+ const r=result.observation;
+ $("publicState").textContent=result.state.replaceAll("_"," ");
+ $("publicMode").textContent=mode==="replay"?"HISTORICAL REPLAY at "+at+" (not a live quote)":"LOCAL CLOCK CHECK at "+at+" (no network refresh)";
+ $("publicReason").textContent=result.reason;
+ $("publicAmounts").textContent=r?r.source_amount+" → "+r.destination_amount:"No matched quote";
+ $("publicLedger").textContent=r?"Captured "+r.quote_at+" | surrounding ledgers "+r.ledger_before+"–"+r.ledger_after+" | age "+r.age_seconds+" s":"Evidence rejected";
+ $("publicFees").textContent=r?"Base "+r.fee_observations.base_fee_stroops+" stroops · recent charged p95 "+r.fee_observations.charged_p95_stroops+" · actual fee unknown":"No verified fee context";
+ $("publicDecision").textContent=JSON.stringify(result,null,2);
+}
+async function check(mode){
+ const id=++seq,at=mode==="replay"?replayAt:new Date().toISOString();
+ $("publicMode").textContent="Checking captured receipt; no network request.";
+ const result=await window.PublicPathProof.evaluate(packet,at);
+ if(id===seq)render(result,mode,at);
+}
+$("publicCheck").addEventListener("click",()=>{window.PublicPathLast=check("current");});
+$("publicReplay").addEventListener("click",()=>{window.PublicPathLast=check("replay");});
+window.PublicPathInitial=check("current");
+})();
+
+</script>
+</body></html>

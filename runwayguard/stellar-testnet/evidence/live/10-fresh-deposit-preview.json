@@ -1,0 +1,10 @@
+{
+  "value": {
+    "ledger": 6380353,
+    "simulatedShares": "29981",
+    "minShares": "29681",
+    "minValue": "49500000",
+    "currentValuation": "49998492",
+    "note": "quote is indicative, not exit proof"
+  }
+}

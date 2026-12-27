@@ -1,0 +1,48 @@
+{
+  "schema": "clearreceipt.local_import.v1",
+  "dataClass": "SYNTHETIC_DEMO",
+  "sourceLabel": "Clearly marked synthetic local demo: one fictional order, one origin record and one fictional booked credit.",
+  "note": "All names, references, destinations and amounts are fictional synthetic demo data. No real USDC, SDP or SEP-31 settlement.",
+  "orders": [
+    {
+      "id": "LOCAL-DEMO-ORDER-001",
+      "flow": "SEP31",
+      "amountMinor": 10000,
+      "currency": "EUR",
+      "destination": "SYN-FICTIONAL-RECEIVER-001",
+      "reference": "SYN-FICTIONAL-EXT-001",
+      "createdAt": "2026-12-26T06:19:00Z",
+      "buyer": "SYNTHETIC-BUYER-001"
+    }
+  ],
+  "events": [
+    {
+      "kind": "ORDER_PENDING",
+      "source": "origin",
+      "providerId": "pending-local-demo-001",
+      "orderId": "LOCAL-DEMO-ORDER-001",
+      "at": "2026-12-26T06:21:00Z",
+      "verified": true
+    },
+    {
+      "kind": "CHAIN_CONFIRMED",
+      "source": "origin",
+      "providerId": "chain-local-demo-001",
+      "orderId": "LOCAL-DEMO-ORDER-001",
+      "at": "2026-12-26T06:24:00Z",
+      "verified": true
+    },
+    {
+      "kind": "CREDIT_BOOKED",
+      "source": "bank",
+      "providerId": "synthetic-bank-booking-local-demo-001",
+      "orderId": "LOCAL-DEMO-ORDER-001",
+      "reference": "SYN-FICTIONAL-EXT-001",
+      "amountMinor": 10000,
+      "currency": "EUR",
+      "destination": "SYN-FICTIONAL-RECEIVER-001",
+      "at": "2026-12-26T06:28:00Z",
+      "verified": true
+    }
+  ]
+}

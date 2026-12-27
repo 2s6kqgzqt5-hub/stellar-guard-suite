@@ -1,0 +1,35 @@
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=/workspace/scratch/da376cce77de/rust-toolchain-isolated/cargo/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.0.1 cargo rustc --locked --manifest-path=Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling num-traits v0.2.19
+   Compiling stellar-xdr v30.0.0
+   Compiling escape-bytes v0.1.1
+   Compiling byteorder v1.5.1
+   Compiling hash32 v0.3.1
+   Compiling soroban-env-common v30.0.1
+   Compiling heapless v0.9.4
+   Compiling zeroize v1.9.2
+   Compiling ethnum v1.5.3
+   Compiling stable_deref_trait v1.2.1
+   Compiling static_assertions v1.1.0
+   Compiling stellar-strkey v1.0.0
+   Compiling data-encoding v2.11.1
+   Compiling soroban-sdk v30.0.0
+   Compiling visibility v0.1.1
+   Compiling soroban-spec v30.1.0
+   Compiling soroban-env-guest v30.0.1
+   Compiling runwayguard-reserve v0.1.0 (/workspace/scratch/da376cce77de/runwayguard-workflow/contracts)
+    Finished `release` profile [optimized] target(s) in 9.61s
+ℹ️  Build Summary:
+    Wasm File: ../artifacts/runwayguard_reserve.wasm (13350 bytes optimized (original size was 21717 bytes))
+    Wasm Hash: 4f56567fb1477ea9d3cf68793c0836170c2408b84c18cb2210784747a3453839
+    Wasm Size: 13350 bytes optimized (original size was 21717 bytes)
+    Exported Functions: 8 found
+      • __constructor
+      • add_bill
+      • allocate
+      • payout
+      • receipt
+      • redeem
+      • reserve
+      • state
+✅ Build Complete
+

@@ -1,0 +1,43 @@
+{
+  "sourceZipSha256": "2425d32e63b567ebddf0ab4d06de3c4eaed9ed8a412ad7e11d32cd3a45df4737",
+  "scope": "historical Stellar testnet only; standalone account held the vault shares",
+  "vault": "CCLV4H7WTLJQ7ATLHBBQV2WW3OINF3FOY5XZ7VPHZO7NH3D2ZS4GFSF6",
+  "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "owner": "GDBJTHQ5G3DQUFKH3YIXNXVAB273REAO4DGKWGPKZDSNCAV27N5ECI7O",
+  "guardFixtureContract": "CCVCXIVNXLGPQGDHUOWEFOITWTINO7BJEY5A5R2UKQBWNXOAZHRLL55G",
+  "guard": {
+    "status": "SUCCESS",
+    "txHash": "7df0b0973d206fdc30bbdaddb7e54a9aaefdf00a58eda424cda0d9b64c1d6c04",
+    "ledger": 6367868,
+    "rawRecordSha256": "5abef960f360c735c9586ee0e6faf3ccae61c8c62089a607e30c1e2d81846688",
+    "receipt": {
+      "after": "9500000000",
+      "before": "10000000000",
+      "required": "9500000000",
+      "revision": "3",
+      "transferred": "500000000"
+    },
+    "limitation": "Fixture recipient, not real yield protocol. No production or real funds. Captured RPC results archived separately."
+  },
+  "vaultCalls": {
+    "deposit": {
+      "status": "SUCCESS",
+      "txHash": "1c97b0f6a31bdeec5944f5ad46b2126761c8fc743da52dd74f01e7796be3e4c9",
+      "ledger": 6367906,
+      "rawRecordSha256": "9423c9a7ed17b9d005e4f3e0ce80045972eb5826a009f798359ce11f1ae64bdd",
+      "invokeContractArgsXdr": "AAAAAZdeH/aa0w+CazhDCurW25DS7K7Hb5/V58u+0+x6zLhiAAAAB2RlcG9zaXQAAAAABAAAABAAAAABAAAAAQAAAAoAAAAAAAAAAAAAAAAC+vCAAAAAEAAAAAEAAAABAAAACgAAAAAAAAAAAAAAAAL68IAAAAASAAAAAAAAAADCmZ4dNscKFUfeEXbeoA6/uJAO4MyrGerI5NECuvt6QQAAAAAAAAAB"
+    },
+    "withdraw": {
+      "status": "SUCCESS",
+      "txHash": "1eb813a00cb0ca09933defbdc4221616f963ea30a48faf0bf4337dd094df1bae",
+      "ledger": 6367912,
+      "rawRecordSha256": "3539abcbb21542f097cf3acb32a27b1b025116350a3712fc58d3cb871c872339",
+      "invokeContractArgsXdr": "AAAAAZdeH/aa0w+CazhDCurW25DS7K7Hb5/V58u+0+x6zLhiAAAACHdpdGhkcmF3AAAAAwAAAAoAAAAAAAAAAAAAAAAAAHUdAAAAEAAAAAEAAAABAAAACgAAAAAAAAAAAAAAAALzSYkAAAASAAAAAAAAAADCmZ4dNscKFUfeEXbeoA6/uJAO4MyrGerI5NECuvt6QQ=="
+    }
+  },
+  "sharesMinted": "29981",
+  "quotedUnderlying": "49998490",
+  "minimumOut": "49498505",
+  "endShares": "0",
+  "quoteLedger": 6367909
+}

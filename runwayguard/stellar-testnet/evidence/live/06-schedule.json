@@ -1,0 +1,7 @@
+{
+  "value": {
+    "due": 1797925797,
+    "deadline": 1797932297
+  },
+  "basis": "Fresh public deployment ledger close; set before either mandate is registered. Same maturity for the two dated bills, tie broken by bill ID. 11m40s from deployment absorbs measured RPC delays."
+}

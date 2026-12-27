@@ -1,0 +1,11 @@
+{
+  "kind": "INDEPENDENT_UNSIGNED_READ",
+  "ledger": 6380450,
+  "value": {
+    "cash": "3950000000",
+    "delta": "6000000000",
+    "kind": 3,
+    "revision": "5",
+    "shares": null
+  }
+}

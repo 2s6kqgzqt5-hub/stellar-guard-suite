@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ClearReceipt — Settlement evidence desk</title>
+<style>
+:root{color-scheme:dark;--bg:#080f18;--panel:#101e2d;--panel2:#142538;--line:#264054;--text:#ebf3f8;--muted:#9cb3c4;--aqua:#50dcb7;--blue:#8cbfff;--amber:#ffcb78;--red:#ff969b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 88% 0%,#123045 0,transparent 43%),var(--bg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
+header{border-bottom:1px solid var(--line);background:#0a1420d9;display:flex;align-items:center;justify-content:space-between;padding:16px max(18px,calc((100vw - 1400px)/2));gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.035em;font-size:21px}.mark{position:relative;width:36px;height:36px;border:1px solid #63e7c4;background:#173b37;border-radius:11px;display:grid;place-items:center;color:#75f0cd;font-size:22px}
+header small{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block}.badge{font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--aqua);border:1px solid #377f6e;padding:6px 10px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+main{max-width:1440px;margin:auto;padding:26px 26px 64px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,45px);line-height:1.1;font-weight:760;letter-spacing:-.05em;max-width:800px}
+h1 span{color:var(--aqua)}.hero{display:flex;justify-content:space-between;align-items:end;gap:22px;margin:12px 0 25px}.hero p{color:var(--muted);max-width:700px;font-size:15px;margin-top:11px}.mini{color:var(--blue);font-size:12px;max-width:245px;line-height:1.5;border-left:2px solid var(--blue);padding-left:12px}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua)}.grid{display:grid;grid-template-columns:minmax(270px,1fr) minmax(0,3fr);gap:16px;align-items:start}
+.panel{background:linear-gradient(145deg,#132334,#0e1b29);border:1px solid var(--line);border-radius:15px;overflow:hidden}.head{padding:17px 18px;border-bottom:1px solid var(--line)}.head h2{font-size:17px;letter-spacing:-.015em}.head p{font-size:12px;color:var(--muted);margin-top:3px}.body{padding:17px 18px}.list{max-height:565px;overflow:auto;scrollbar-width:thin;padding:7px 8px 10px}.case-btn{min-height:44px;display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;margin:0 0 5px;padding:11px 10px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--text);cursor:pointer;font:inherit;gap:10px}.case-btn:hover,.case-btn:focus-visible{background:#1b3041;outline:2px solid #87d9c8;outline-offset:-2px}.case-btn.active{border-color:#3d8a79;background:#183c39;color:#dffff4}.case-btn strong{display:block;font-size:13px}.case-btn small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.arrow{font-size:18px;color:#a7c2d0}.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.btn{min-height:44px;cursor:pointer;border:1px solid #456274;background:#1a3044;color:var(--text);padding:9px 13px;font-size:13px;font-weight:700;border-radius:8px}.btn:hover,.btn:focus-visible{outline:2px solid #87d9c8;outline-offset:2px}.btn.primary{background:var(--aqua);color:#092621;border-color:var(--aqua)}.btn.secondary{border-color:#527285}.btn:disabled{opacity:.45;cursor:not-allowed;outline:none}.steps span{margin-left:auto;font-size:12px;color:var(--muted)}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.kpi{background:#0a1522;border:1px solid var(--line);border-radius:10px;padding:12px}.kpi small{display:block;color:var(--muted);font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}.kpi b{color:var(--text);font-variant-numeric:tabular-nums;font-size:25px;letter-spacing:-.04em;display:block;margin-top:3px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 17px}.compare{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#101e2d}.compare small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.compare b{display:block;font-size:20px;margin:2px 0;color:var(--aqua)}.compare p{font-size:12px;color:var(--muted)}.compare.caution{border-color:#795b36;background:#2a2118}.compare.caution b{color:var(--amber)}
+details{padding:14px 0 0}summary{cursor:pointer;font-weight:700;color:var(--blue)}details p,details li{color:var(--muted);font-size:13px;line-height:1.6}
+.cards{display:grid;gap:10px}.order-card{background:#0c1723;border:1px solid var(--line);border-radius:11px;padding:15px}.order-top{display:flex;align-items:start;justify-content:space-between;gap:8px}.order-top h3{font-size:15px;letter-spacing:.02em;color:#ebf3f8}.order-top p{color:var(--muted);font-size:11px}.order-top strong{font-size:22px;color:var(--text);letter-spacing:-.04em}.tag{font-weight:750;font-size:10px;letter-spacing:.04em;text-transform:uppercase;display:inline-block;border-radius:7px;padding:5px 8px;border:1px solid #7c6240;color:var(--amber);background:#3a2b1a;margin-top:6px}
+.tag.paid{border-color:#3a9380;color:var(--aqua);background:#163a34}.tag.error{border-color:#a85256;color:var(--red);background:#40242d}.tag.neutral{border-color:#426582;background:#1a3145;color:var(--blue)}
+.order-facts{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--muted);margin:12px 0}.fact{display:block;border-radius:5px;padding:3px 7px;background:#13283a;overflow-wrap:anywhere}.why{color:var(--text);font-size:13px;margin-bottom:8px}.next{padding:10px 11px;background:#152a3c;border-left:2px solid var(--blue);font-size:12px;color:#c6deed;line-height:1.4;border-radius:4px}.proof{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.proof span{word-break:break-all;color:#9ebdcc;font:10px ui-monospace,Consolas,monospace;background:#172a36;border:1px solid #27485b;padding:3px 5px;border-radius:4px}
+.timeline{padding:4px 0 0;margin:0;list-style:none}.event{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:start;gap:9px;padding:10px 0;border-bottom:1px solid #20394c}.event:last-child{border-bottom:0}.dot{width:11px;height:11px;background:var(--aqua);border-radius:50%;margin-top:5px;border:2px solid #143d34}.dot.bank{background:var(--blue);border-color:#183f56}.dot.warning{background:var(--amber);border-color:#554021}.event strong{font-size:13px}.event small{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.event time{color:var(--muted);font-size:11px;white-space:nowrap}.footnote{font-size:11px;color:var(--muted);margin-top:8px}.alerts{border:1px solid #7c6240;background:#33291e;border-radius:8px;padding:9px 12px;font-size:12px;color:var(--amber);margin:10px 0}.alerts[hidden]{display:none}
+footer{margin-top:24px;padding:15px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}footer strong{color:var(--text)}a{color:#a3ceff}#checks{margin-top:8px}.sep{border-top:1px solid var(--line);margin:16px 0}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.grid>section{grid-row:1}.grid>aside{grid-row:2}.list{max-height:220px}.hero{display:block}.mini{margin-top:13px;max-width:100%}}
+@media(max-width:600px){main{padding:16px 12px 40px}.body,.head{padding:12px}.summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi{padding:8px}.kpi b{font-size:20px}.comparison{grid-template-columns:1fr}.steps span{margin-left:0}.brand{font-size:18px}header{padding:12px}.badge{font-size:9px}.hero{margin-bottom:16px}.event{grid-template-columns:12px 1fr}.event time{grid-column:2}.order-top strong{font-size:18px}}
+.integration{margin:0 0 16px;border-color:#398b78}.int-top{display:flex;align-items:start;justify-content:space-between;gap:15px}.int-top h2{font-size:20px;margin-top:2px}.int-mode{font-size:11px;color:var(--aqua);letter-spacing:.1em;font-weight:800;margin-bottom:8px}.int-grid{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:10px}.int-kpi{padding:12px;border:1px solid var(--line);background:#0a1522;border-radius:10px;min-width:0}.int-kpi small{display:block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700}.int-value{display:block;font-size:clamp(14px,1.9vw,21px);margin-top:5px;line-height:1.2;overflow-wrap:anywhere;color:var(--text)}.int-value.good{color:var(--aqua)}.int-value.amber{color:var(--amber)}.int-value.danger{color:var(--red)}.int-proof{font:12px/1.5 ui-monospace,Consolas,monospace;margin-top:12px;color:var(--blue);overflow-wrap:anywhere}.int-import{margin-top:8px}.int-import label{display:block;margin-top:10px}.int-import textarea{color:var(--text);font:12px/1.5 ui-monospace,Consolas,monospace;background:#0a1522;border:1px solid var(--line);border-radius:8px;width:100%;padding:10px;margin-top:5px;resize:vertical}#integrationNotice{font-weight:700}.workflow{margin:0 0 16px;border-color:#3f7892}.workflow select{width:100%;max-width:520px;min-height:42px;color:var(--text);background:#0a1522;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;margin-top:5px}.workflow input[type=file]{display:block;width:100%;max-width:520px;color:var(--text);background:#0a1522;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:5px;font:13px inherit}.workflow .int-import textarea{max-width:100%}@media(max-width:800px){.int-grid{grid-template-columns:1fr 1fr}.int-top{flex-direction:column}.int-top .badge{align-self:start}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark" aria-hidden="true">✓</div><div>ClearReceipt<small>Settlement evidence desk</small></div></div><span class="badge">● Offline review</span></header>
+<main>
+ <noscript><div class="alerts" role="alert">This offline demo requires JavaScript. No evidence was evaluated and no payment status can be inferred.</div></noscript>
+ <div class="hero"><div><span class="eyebrow">Creative Build Team 2 · Stellar ecosystem prototype</span><h1>Execution is not the same as <span>cash received.</span></h1><p>See why a burn, transaction hash or provider's “complete” status is insufficient for a conservative support desk. Replay fictional events, then close a payment only when the exact booked receipt is present.</p></div><p class="mini">Start with the preloaded case. Click <strong>Try late-credit case</strong>, then <strong>Add final booked credit</strong>, to see what an exact matching receipt changes. No wallet, account or setup.</p></div>
+ <section class="panel workflow" aria-label="Local persistent read-only reconciliation workflow">
+  <div class="head"><div class="int-top"><div><span class="eyebrow">Local read-only workflow · persistent</span><h2>Import orders. Reconcile. Keep the evidence.</h2><p>Load local JSON or CSV buyer/order records. Decisions use exact origin plus one booked credit. State survives reload and browser restart in this browser. No network, server or real money.</p></div><span class="badge">Local only · no network</span></div></div>
+  <div class="body">
+   <div class="int-mode" id="workflowMode" aria-live="polite">NOT EVALUATED</div>
+   <div class="int-grid">
+    <div class="int-kpi"><small>Closed obligations</small><b class="int-value" id="workflowClosed">—</b></div>
+    <div class="int-kpi"><small>Held or refused</small><b class="int-value" id="workflowHold">—</b></div>
+    <div class="int-kpi"><small>Duplicate retries ignored</small><b class="int-value" id="workflowDuplicates">—</b></div>
+    <div class="int-kpi"><small>Real verified credits</small><b class="int-value" id="workflowRealPaid">0</b></div>
+   </div>
+   <p class="int-proof" id="workflowSummary"></p>
+   <div class="alerts" id="workflowMessage" role="status"></div><div class="alerts" id="workflowErrors" role="alert" hidden></div>
+   <div class="steps"><button class="btn primary" id="workflowLoadDemo">Run synthetic local demo</button><button class="btn" id="workflowReplay">Replay last import</button><button class="btn" id="workflowDuplicateDemo">Add late duplicate</button><button class="btn secondary" id="workflowExport">Export evidence JSON</button><button class="btn secondary" id="workflowReset">Clear local state</button><span id="workflowRevision" aria-live="polite"></span></div>
+   <div class="int-import">
+    <label for="workflowDataClass" class="footnote">Data class for CSV or unmarked import</label>
+    <select id="workflowDataClass"><option value="SYNTHETIC_DEMO">Synthetic demo (fictional records)</option><option value="AUTHORIZED_REDACTED">Authorized / redacted buyer record</option></select>
+    <label for="workflowFile" class="footnote">Import local JSON or CSV file (no network)</label>
+    <input type="file" id="workflowFile" accept=".json,.csv,application/json,text/csv">
+    <label for="workflowPaste" class="footnote">Or paste local JSON / CSV text</label>
+    <textarea id="workflowPaste" spellcheck="false" rows="5" placeholder="Paste local JSON (clearreceipt.local_import.v1) or CSV order rows..."></textarea>
+    <div class="steps"><button class="btn" id="workflowImportText">Import pasted JSON/CSV</button><span class="footnote" id="workflowPersistNote">State saves in this browser. Reload or restart to verify.</span></div>
+   </div>
+   <div id="workflowRows" class="cards" aria-live="polite"></div>
+   <details><summary>Closed obligations, import history and recovery</summary><div id="workflowClosedList"></div><div id="workflowImports"></div><div id="workflowRecovery"></div></details>
+   <p class="footnote" id="workflowExportInfo">Evidence export includes inputs, decisions, reasons, timestamps, hashes and the closed obligation list. Real verified credits: 0.</p>
+  </div>
+ </section>
+ <section class="panel integration" aria-label="Public Stellar testnet source integration">
+  <div class="head"><div class="int-top"><div><span class="eyebrow">Integration evidence · public Stellar testnet</span><h2>One real chain receipt. No real bank credit.</h2><p>The four recorded Horizon reads agree on one transfer, its transaction and closed ledger. The local reconciliation policy still waits for the beneficiary record.</p></div><span class="badge">Testnet · read only</span></div></div>
+  <div class="body">
+   <div class="int-mode" id="integrationMode" aria-live="polite">NOT EVALUATED</div>
+   <div class="int-grid">
+    <div class="int-kpi"><small>Origin observation</small><b class="int-value" id="integrationOrigin">—</b></div>
+    <div class="int-kpi"><small>Review decision</small><b class="int-value" id="integrationDecision">—</b></div>
+    <div class="int-kpi"><small>Actual external credits verified</small><b class="int-value" id="integrationRealPaid">—</b></div>
+    <div class="int-kpi"><small>Repeated origin deliveries</small><b class="int-value" id="integrationDuplicates">—</b></div>
+   </div>
+   <p class="int-proof" id="integrationProof"></p><p class="footnote" id="integrationDetail"></p>
+   <div class="alerts" id="integrationNotice" role="status"></div><div class="alerts" id="integrationErrors" role="alert" hidden></div>
+   <div class="steps"><button class="btn primary" id="integrationLoad">Reset to captured testnet proof</button><button class="btn" id="integrationRetry">Replay late duplicate</button><button class="btn secondary" id="integrationBooked">Add fictional booked credit</button><button class="btn secondary" id="integrationExport">Export source review JSON</button></div>
+   <details class="int-import"><summary>Review your own public testnet packet (offline, untrusted)</summary><p>Paste only the minimal schema with testnet addresses and fictional recipient aliases. Never paste customer, wallet-secret or bank data. Matching structure does not authenticate the source; imported records cannot close a payment.</p>
+    <div class="steps"><button class="btn" id="integrationExample">Load example JSON</button><button class="btn" id="integrationReview">Validate pasted packet</button></div>
+    <label for="integrationInput" class="footnote">clearreceipt.horizon_origin_review.v1 JSON</label>
+    <textarea id="integrationInput" spellcheck="false" rows="8" placeholder="Paste a minimal public testnet review packet here..."></textarea>
+   </details>
+   <p class="footnote">Recorded source: <a href="https://horizon-testnet.stellar.org/operations/27695959169351681" target="_blank" rel="noopener noreferrer">operation</a> · <a href="https://horizon-testnet.stellar.org/transactions/37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4" target="_blank" rel="noopener noreferrer">transaction</a> · <a href="https://horizon-testnet.stellar.org/transactions/37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4/payments?limit=200" target="_blank" rel="noopener noreferrer">transaction payments</a> · <a href="https://horizon-testnet.stellar.org/ledgers/6448468" target="_blank" rel="noopener noreferrer">closed ledger</a>. Same official indexer, not independent validator quorum. The page makes no network requests; testnet records may later expire.</p>
+  </div>
+ </section>
+ <div class="grid">
+  <aside class="panel"><div class="head"><h2>Scenario library</h2><p>17 reproducible examples, every event synthetic.</p></div><div class="list" id="caseList"></div></aside>
+  <section class="panel"><div class="head"><span class="eyebrow" id="flowLabel">Redemption</span><h2 id="caseTitle"></h2><p id="caseWhy"></p><div class="steps">
+   <button class="btn secondary" id="reset">Reset</button><button class="btn secondary" id="next">Next evidence</button><button class="btn primary" id="all">Replay complete</button><button class="btn secondary" id="showLate">Try late-credit case →</button><span id="progress" aria-live="polite"></span>
+  </div></div>
+  <div class="body">
+   <div class="summary-grid"><div class="kpi"><small>Proven paid</small><b id="paidCount">—</b></div><div class="kpi"><small>Unclosed</small><b id="unclosedCount">—</b></div><div class="kpi"><small>Retries ignored</small><b id="duplicateCount">—</b></div></div>
+   <div class="comparison"><div id="baselinePanel" class="compare caution"><small>Illustrative naïve rule</small><b id="baselineText"></b><p>Marks a payment paid on origin execution or provider completion. Not a claim about a real vendor.</p></div><div class="compare"><small>ClearReceipt decision</small><b id="guardText"></b><p>Requires exact origin execution plus independent, booked destination evidence.</p></div></div>
+   <div id="alerts" class="alerts" hidden></div>
+   <section aria-label="Obligation decisions"><div class="eyebrow" style="margin-bottom:8px">Evidence-backed decisions</div><div id="rows" class="cards" aria-live="polite"></div></section>
+   <div class="sep"></div>
+   <section><div class="eyebrow">Delivery timeline</div><p class="footnote">Events are shown in arrival order. The decision uses the underlying event time, identity and evidence, not arrival order.</p><ol class="timeline" id="timeline"></ol></section>
+   <div class="sep"></div><div class="steps"><button class="btn" id="testAll">Run all scenario checks</button><button class="btn" id="download">Export this audit JSON</button><span>Read-only · nothing sends money</span></div><div id="checks" aria-live="polite"></div>
+   <details><summary>What this prototype proves — and does not prove</summary><ul><li>All examples are fixed synthetic obligations and normalized records. “Verified” is an assumed fixture flag, not real signature, bank or chain validation.</li><li>Production would authenticate separate issuer/provider and beneficiary-ledger feeds, record exact final net amounts and immutable references, and durably deduplicate/reconcile evidence. This demo does not connect to either service.</li><li>Only single exact credits are supported. Partial payouts, FX, variable yield, fees, return accounting and adjudication are outside scope; exceptions must stay open.</li><li>The strict policy can leave true payments unresolved when independent evidence is missing. That is intentional; a human support team must investigate, not automatically resend.</li></ul></details>
+  </div></section>
+ </div>
+ <footer><strong>Design evidence:</strong> Spiko Distributor API <a href="https://docs.spiko.io/developers/distributor_api/technical_guides/webhooks/" target="_blank" rel="noopener noreferrer">webhook semantics</a> and <a href="https://docs.spiko.io/embedded/distributor_api_recipes/withdrawal/" target="_blank" rel="noopener noreferrer">withdrawal status</a>; Stellar's <a href="https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md" target="_blank" rel="noopener noreferrer">SEP-31</a> cross-border settlement stages. External source links are optional; the demo itself makes no network calls. <br>Independent research prototype; not an official Spiko or Stellar product. Fictional obligations plus one captured public TESTNET transaction · no real customer or production readiness.</footer>
+</main>
+<script>
+/* ClearReceipt | deterministic read-only settlement evidence reducer */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.ClearReceipt = api;
+})(typeof globalThis === "object" ? globalThis : this, function () {
+  "use strict";
+  const POLICY = "clearreceipt/1.0";
+  const trustedRoles = Object.freeze({
+    ORDER_PENDING:"origin", SHARES_BURNED:"origin", CHAIN_CONFIRMED:"origin",
+    FUNDS_SENT:"provider", PENDING_EXTERNAL:"provider", PROVIDER_COMPLETED:"provider",
+    CANCELED:"origin", REFUND_REPORTED:"provider", CREDIT_BOOKED:"bank",
+    CREDIT_PROVISIONAL:"bank", CREDIT_REVERSED:"bank"
+  });
+  const isString = x => typeof x==="string" && x.length>0 && x.length<=120;
+  const validTime = s => typeof s==="string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString()===s.replace("Z",".000Z");
+  const amountOk = n => Number.isSafeInteger(n) && n>0;
+  const only = (obj, keys) => keys.every(k=>Object.prototype.hasOwnProperty.call(obj,k));
+  const sortedUnique = a=>Array.from(new Set(a)).sort();
+  const result = (o,status,why,next,proof=[])=>({id:o.id,status,why,next,proof:sortedUnique(proof),amountMinor:o.amountMinor,currency:o.currency,destination:o.destination,reference:o.reference,flow:o.flow});
+  function evidenceKey(e) { return e.source + ":" + e.providerId; }
+  function semantic(e) {
+    // Transport receipt time is deliberately excluded. Retry timestamp changes are not new facts.
+    return JSON.stringify([e.kind,e.source,e.providerId,e.orderId??null,e.reference??null,e.amountMinor??null,e.currency??null,e.destination??null,e.at??null,e.reversesId??null,e.verified]);
+  }
+  function validOrder(o) {
+    return o && only(o,["id","flow","amountMinor","currency","destination","reference","createdAt"]) &&
+      isString(o.id) && ["REDEMPTION","SEP31"].includes(o.flow) && amountOk(o.amountMinor) &&
+      /^[A-Z]{3}$/.test(o.currency) && isString(o.destination) && isString(o.reference) && validTime(o.createdAt);
+  }
+  function validEvent(e) {
+    if (!e || !only(e,["kind","source","providerId","at","verified"]) || !Object.prototype.hasOwnProperty.call(trustedRoles,e.kind) ||
+      e.source!==trustedRoles[e.kind] || !isString(e.providerId) || !validTime(e.at) || typeof e.verified!=="boolean") return false;
+    if (e.receivedAt!==undefined && !validTime(e.receivedAt)) return false;
+    if (e.kind==="CREDIT_BOOKED" || e.kind==="CREDIT_PROVISIONAL") {
+      if (!amountOk(e.amountMinor) || !/^[A-Z]{3}$/.test(e.currency) || !isString(e.destination)) return false;
+      if (e.reference!==null && e.reference!==undefined && !isString(e.reference)) return false;
+      if (e.orderId!==null && e.orderId!==undefined && !isString(e.orderId)) return false;
+      return true;
+    }
+    if (e.kind==="CREDIT_REVERSED") return isString(e.reversesId);
+    return isString(e.orderId);
+  }
+  function reconcile(orders, events) {
+    if (!Array.isArray(orders)||!Array.isArray(events)) throw new Error("Expected arrays for orders and events.");
+    const errors=[], warnings=[], duplicateKeys=[], ignoredKeys=[], orphans=[];
+    const validOrders=orders.filter((o,i)=>validOrder(o) ? true : (errors.push("Invalid obligation at index "+i),false));
+    const byId=new Map(), byRef=new Map();
+    for(const o of validOrders){
+      if(byId.has(o.id))errors.push("Nonunique obligation ID "+o.id); byId.set(o.id,o);
+      if(byRef.has(o.reference))errors.push("Nonunique obligation reference "+o.reference);byRef.set(o.reference,o);
+    }
+    const eventsByKey=new Map();
+    for (const [index,e] of events.entries()){
+      if(!validEvent(e)){errors.push("Invalid evidence at index "+index);continue;}
+      if(!e.verified){ignoredKeys.push(evidenceKey(e));continue;}
+      const key=evidenceKey(e);
+      if(eventsByKey.has(key)){
+        if(semantic(eventsByKey.get(key))!==semantic(e))errors.push("Conflicting records reuse stable ID "+key);
+        else duplicateKeys.push(key);
+        continue;
+      }
+      eventsByKey.set(key,e);
+    }
+    const admitted=[...eventsByKey.values()];
+    const byOrder = new Map(validOrders.map(o=>[o.id,[]]));
+    const credits = new Map(validOrders.map(o=>[o.id,[]]));
+    const ambiguities = new Map(validOrders.map(o=>[o.id,[]]));
+    const mismatch = new Map(validOrders.map(o=>[o.id,[]]));
+    const provisional = new Map(validOrders.map(o=>[o.id,[]]));
+    const bankBooked = new Map();
+    const matches = (o,e)=>o.amountMinor===e.amountMinor && o.currency===e.currency && o.destination===e.destination;
+    for(const e of admitted){
+      if(e.kind==="CREDIT_REVERSED") continue;
+      if(e.kind==="CREDIT_BOOKED"||e.kind==="CREDIT_PROVISIONAL"){
+        if(e.kind==="CREDIT_BOOKED")bankBooked.set(e.providerId,e);
+        const exactRef=e.reference ? byRef.get(e.reference):null;
+        const exactId=e.orderId ? byId.get(e.orderId):null;
+        if(exactRef && exactId && exactRef.id!==exactId.id){
+          errors.push("Receipt "+e.providerId+" has conflicting order ID and reference");continue;
+        }
+        if(e.orderId && !exactId){
+          errors.push("Receipt "+e.providerId+" points to unknown order ID");continue;
+        }
+        if(e.reference && !exactRef && exactId){
+          mismatch.get(exactId.id).push(evidenceKey(e)+" references an unknown obligation");continue;
+        }
+        if(exactRef){
+          const dest=exactRef;
+          if(!matches(dest,e) || Date.parse(e.at)<Date.parse(dest.createdAt)){
+            mismatch.get(dest.id).push(evidenceKey(e)+" amount, currency, destination or date mismatched");
+          }else if(e.kind==="CREDIT_BOOKED")credits.get(dest.id).push(e);
+          else provisional.get(dest.id).push(e);
+        }else {
+          // Never use amount/date/account similarity to choose an obligation, even if only one matches.
+          const candidates=validOrders.filter(o=>matches(o,e)&&Date.parse(e.at)>=Date.parse(o.createdAt));
+          if(exactId && !e.reference && !candidates.some(o=>o.id===exactId.id)) {
+            mismatch.get(exactId.id).push(evidenceKey(e)+" order-only evidence does not match the obligation");
+          }
+          if(candidates.length)for(const o of candidates)ambiguities.get(o.id).push(evidenceKey(e));
+          else orphans.push(evidenceKey(e));
+        }
+        continue;
+      }
+      const o=byId.get(e.orderId);
+      if(!o){orphans.push(evidenceKey(e));continue;}
+      if(Date.parse(e.at)<Date.parse(o.createdAt)){mismatch.get(o.id).push(evidenceKey(e)+" predates obligation");continue;}
+      byOrder.get(o.id).push(e);
+    }
+    const reversals=new Map();
+    for(const e of admitted.filter(e=>e.kind==="CREDIT_REVERSED")){
+      const orig=bankBooked.get(e.reversesId);
+      if(!orig){errors.push("Unmatched reversal "+evidenceKey(e));continue;}
+      if(Date.parse(e.at)<Date.parse(orig.at)){errors.push("Reversal "+evidenceKey(e)+" predates credit");continue;}
+      if(!reversals.has(orig.providerId))reversals.set(orig.providerId,[]);
+      reversals.get(orig.providerId).push(e);
+    }
+    const rows=[];
+    for(const o of validOrders){
+      const own=byOrder.get(o.id), goodCredits=credits.get(o.id);
+      const originKind=o.flow==="REDEMPTION"?"SHARES_BURNED":"CHAIN_CONFIRMED";
+      const wrongKind=o.flow==="REDEMPTION"?"CHAIN_CONFIRMED":"SHARES_BURNED";
+      const origin=own.filter(e=>e.kind===originKind);
+      const refunded=own.filter(e=>e.kind==="REFUND_REPORTED");
+      const canceled=own.filter(e=>e.kind==="CANCELED");
+      const sent=own.filter(e=>["FUNDS_SENT","PENDING_EXTERNAL","PROVIDER_COMPLETED"].includes(e.kind));
+      const candidates=goodCredits.concat(provisional.get(o.id));
+      const ownProof=own.map(evidenceKey), creditProof=candidates.map(evidenceKey);
+      const proof=ownProof.concat(creditProof, ambiguities.get(o.id));
+      const next=(s,w,n,p=proof)=>rows.push(result(o,s,w,n,p));
+      if(errors.length){next("REVIEW","Import has an integrity conflict; no obligations may be closed.", "Repair the conflicting or malformed evidence batch.");continue;}
+      if(mismatch.get(o.id).length){next("REVIEW",mismatch.get(o.id).join("; "),"Reconcile against the exact final amount, currency, destination and event time.");continue;}
+      if(own.some(e=>e.kind===wrongKind)){next("REVIEW","Origin evidence belongs to a different flow.","Check the obligation's rail and exact origin.");continue;}
+      if(refunded.length && canceled.length){next("REVIEW","Cancellation and refund reports disagree.","Resolve with the provider before closure.");continue;}
+      if(canceled.length && (origin.length || sent.length || candidates.length)){next("REVIEW","Cancellation conflicts with execution or payment evidence.","Check origin and receiver ledger.");continue;}
+      if(canceled.length){next("CANCELED","Order canceled; no completed payment has been proven.","Close the order workflow without a PAID outcome.");continue;}
+      if(refunded.length && (goodCredits.length || ambiguities.get(o.id).length)){next("REVIEW","Refund is reported alongside possible destination credits.","Confirm recipient and return receipts separately.");continue;}
+      if(refunded.length){next("REFUND_REPORTED","Provider reports a refund, not a beneficiary credit.","Confirm the separate return receipt if refund accounting requires it.");continue;}
+      if(goodCredits.length>1){next("REVIEW","More than one distinct booked credit claims this obligation.","Check for duplicate payout; do not initiate payment.");continue;}
+      if(ambiguities.get(o.id).length){next("NEEDS_MATCH","Unreferenced credit matches amount, currency and destination only.","Obtain an authoritative order-to-credit reference.");continue;}
+      if(goodCredits.length===1){
+        const e=goodCredits[0], rev=reversals.get(e.providerId)??[];
+        if(rev.length){next("REVERSED","The attributed booked credit has a verified reversal.","Reopen exception; verify current recipient balance.",proof.concat(rev.map(evidenceKey)));continue;}
+        if(origin.length===0){next("CREDIT_BEFORE_ORIGIN","Booked credit matches, but independent origin execution evidence has not arrived.","Wait for origin proof; do not resend.");continue;}
+        if(origin.every(a=>Date.parse(a.at)>Date.parse(e.at))){next("REVIEW","Booked credit predates all qualifying execution facts.","Resolve event-time inconsistency; do not close.");continue;}
+        next("PAID","Origin execution plus one verified, exact, booked credit; no unresolved conflicts.","Record receipt in the support ledger. Do not initiate another payment.",origin.map(evidenceKey).concat([evidenceKey(e)]));continue;
+      }
+      if(origin.length){next("AWAIT_CREDIT","Origin executed; no matching final booked credit is available.","Request an authoritative receiver-side credit record. Do not resend.");continue;}
+      if(sent.length){next("AWAIT_ORIGIN","Provider progress exists, but no independent origin execution or booked credit.","Reconcile origin proof and receiver-side evidence.");continue;}
+      next("AWAIT_ORIGIN","The recorded obligation has no qualifying execution and final credit pair.","Wait for execution and final booked receipt.");
+    }
+    if(ignoredKeys.length)warnings.push("Ignored "+ignoredKeys.length+" unauthenticated synthetic record(s).");
+    if(orphans.length)warnings.push("Unbound evidence retained, never automatically applied.");
+    return {policy:POLICY,rows,errors:sortedUnique(errors),warnings,duplicateKeys:sortedUnique(duplicateKeys),duplicateCount:duplicateKeys.length,
+      ignoredKeys:sortedUnique(ignoredKeys),orphans:sortedUnique(orphans),admittedCount:admitted.length,receivedCount:events.length,
+      paidCount:rows.filter(r=>r.status==="PAID").length};
+  }
+  return Object.freeze({POLICY,reconcile});
+});
+
+</script>
+<script>
+/* Fictional data only: all references, accounts and amounts are examples. */
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.ClearReceiptFixtures=api;})(typeof globalThis==="object"?globalThis:this,function(){
+ const d="2026-12-23T", time=m=>d+"09:"+String(m).padStart(2,"0")+":00Z";
+ const order=(id,flow="REDEMPTION",amountMinor=125000,reference="REF-"+id,destination="DEMO-RECV-001")=>({id,flow,amountMinor,currency:"EUR",reference,destination,createdAt:time(0)});
+ const ev=(kind,source,providerId,orderId,m,extra={})=>({kind,source,providerId,orderId,at:time(m),receivedAt:time(m),verified:true,...extra});
+ const pending=o=>ev("ORDER_PENDING","origin","pending-"+o.id,o.id,1);
+ const burn=o=>ev("SHARES_BURNED","origin","burn-"+o.id,o.id,4);
+ const chain=o=>ev("CHAIN_CONFIRMED","origin","chain-"+o.id,o.id,4);
+ const sent=o=>ev("FUNDS_SENT","provider","send-"+o.id,o.id,5);
+ const pendingExternal=o=>ev("PENDING_EXTERNAL","provider","external-"+o.id,o.id,6);
+ const complete=o=>ev("PROVIDER_COMPLETED","provider","complete-"+o.id,o.id,7);
+ const booked=(o,id="credit-"+o.id,extra={})=>ev("CREDIT_BOOKED","bank",id,null,8,{amountMinor:o.amountMinor,currency:o.currency,destination:o.destination,reference:o.reference,...extra});
+ const provisional=o=>booked(o,"provisional-"+o.id,{kind:"CREDIT_PROVISIONAL"});
+ const cancel=o=>ev("CANCELED","origin","cancel-"+o.id,o.id,3);
+ const refund=o=>ev("REFUND_REPORTED","provider","refund-"+o.id,o.id,9);
+ const reversal=(id)=>ev("CREDIT_REVERSED","bank","reverse-"+id,null,10,{reversesId:id});
+ const caseOf=(id,title,subtitle,why,orders,events,expected)=>({id,title,subtitle,why,orders,events,expected});
+ const a=order("WD-1042"), b=order("WD-1043"), s=order("SEP-205","SEP31",84000);
+ const cases=[
+ caseOf("burn-only","Burned, not booked","Redemption · no receiving credit","The issuer reports execution. The destination ledger has no final credit.",[a],[pending(a),burn(a),sent(a)],["AWAIT_CREDIT"]),
+ caseOf("late-credit","Late credit, exact match","Redemption · replay three delivery paths","Execution comes first; a booked bank credit later closes the exact obligation.",[a],[pending(a),burn(a),sent(a),booked(a)],["PAID"]),
+ caseOf("out-of-order","Out-of-order delivery","Redemption · credit arrives before execution notice","Credit occurred at :08, but the burn observed at :04 is delivered later. Arrival order does not rewrite event time.",[a],[pending(a),booked(a),{...burn(a),receivedAt:time(10)},{...burn(a),receivedAt:time(11)}],["PAID"]),
+ caseOf("identical","Two identical payouts","Redemption · amount-only bank credit","Two pending obligations share amount and destination. One unreferenced credit cannot identify which one settled.",[a,b],[pending(a),pending(b),burn(a),burn(b),booked(a,"unbound",{reference:null})],["NEEDS_MATCH","NEEDS_MATCH"]),
+ caseOf("identified","Only one of two paid","Redemption · exact reference","The same two obligations now have a bank reference for WD-1043. WD-1042 must remain open.",[a,b],[pending(a),pending(b),burn(a),burn(b),booked(b)],["AWAIT_CREDIT","PAID"]),
+ caseOf("provisional","Provisional is not final","Redemption · unbooked credit","Receiver sees a pending credit but no final booked cash record.",[a],[pending(a),burn(a),provisional(a)],["AWAIT_CREDIT"]),
+ caseOf("relay","Chain success, external pending","SEP-31 · receiving rail","A Stellar transfer is confirmed, yet the receiving anchor reports the external payment is pending.",[s],[pending(s),chain(s),pendingExternal(s)],["AWAIT_CREDIT"]),
+ caseOf("provider-complete","Provider says complete","SEP-31 · missing independent receipt","Provider completion can signal delivery. This support desk's conservative policy still requires an independent destination credit.",[s],[pending(s),chain(s),pendingExternal(s),complete(s)],["AWAIT_CREDIT"]),
+ caseOf("relay-paid","Recipient booked","SEP-31 · matched credit","A confirmed chain payment, completed provider report and matching external bank credit are all present.",[s],[pending(s),chain(s),complete(s),booked(s)],["PAID"]),
+ caseOf("wrong-amount","Reference matches, amount wrong","Redemption · amount discrepancy","A credit carries the right reference but does not match the immutable expected net amount.",[a],[pending(a),burn(a),booked(a,"short-credit",{amountMinor:120000})],["REVIEW"]),
+ caseOf("duplicate-retry","Webhook retry is harmless","Redemption · same stable event ID","Delivery timestamps differ while facts and stable IDs are identical; no new payment is counted.",[a],[pending(a),burn(a),{...burn(a),receivedAt:time(6)},booked(a),{...booked(a),receivedAt:time(12)}],["PAID"]),
+ caseOf("duplicate-conflict","Conflicting duplicate","Redemption · reused credit ID","Two records share the same bank receipt ID but disagree about the amount. Freeze the pack.",[a],[pending(a),burn(a),booked(a),booked(a,"credit-"+a.id,{amountMinor:124900,receivedAt:time(12)})],["REVIEW"]),
+ caseOf("double-credit","Two distinct credits","Redemption · duplicate payout suspect","Two separate booked credits reference one obligation. Treat it as a possible duplicate payout requiring review.",[a],[pending(a),burn(a),booked(a),booked(a,"second-credit")],["REVIEW"]),
+ caseOf("refund","Refund is not beneficiary payment","SEP-31 · return reported","The receiving provider reports a refund; no matching beneficiary credit is available.",[s],[pending(s),chain(s),refund(s)],["REFUND_REPORTED"]),
+ caseOf("reversed","Booked credit reversed","Redemption · reopen exception","A matching booked credit was followed by an authenticated reversal referencing its stable bank receipt ID.",[a],[pending(a),burn(a),booked(a),reversal("credit-"+a.id)],["REVERSED"]),
+ caseOf("unauthenticated","Unverified receipt ignored","Redemption · untrusted input","A lookalike bank credit matches every field, but the adapter has not authenticated it.",[a],[pending(a),burn(a),booked(a,"fake-credit",{verified:false})],["AWAIT_CREDIT"]),
+ caseOf("canceled","Order canceled","Redemption · no execution","Cancellation is not a payment. The fixture has no burn or final credit.",[a],[pending(a),cancel(a)],["CANCELED"])
+ ];
+ return {cases,helpers:{order,ev,booked,burn,chain,pending,sent,complete,refund,cancel,reversal,provisional,time}};
+});
+
+</script>
+<script>
+(function(){
+"use strict";
+const {reconcile}=window.ClearReceipt, {cases}=window.ClearReceiptFixtures;
+let selected=0, cursor=cases[0].events.length;
+const $=id=>document.getElementById(id);
+const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+const add=(parent,...nodes)=>nodes.forEach(node=>parent.appendChild(node));
+const money=(r)=>new Intl.NumberFormat("en",{style:"currency",currency:r.currency}).format(r.amountMinor/100);
+const display=Object.freeze({AWAIT_ORIGIN:"Await origin",AWAIT_CREDIT:"Await booked credit",NEEDS_MATCH:"Needs exact match",PAID:"Paid · evidenced",REVIEW:"Review required",CANCELED:"Canceled",REFUND_REPORTED:"Refund reported",CREDIT_BEFORE_ORIGIN:"Credit awaiting origin",REVERSED:"Reversed · reopened"});
+const evLabel=Object.freeze({ORDER_PENDING:"Order pending",SHARES_BURNED:"Shares burned / origin executed",CHAIN_CONFIRMED:"Stellar transfer confirmed",FUNDS_SENT:"Provider says funds sent",PENDING_EXTERNAL:"External payment pending",PROVIDER_COMPLETED:"Provider reports complete",CANCELED:"Order canceled",REFUND_REPORTED:"Refund reported",CREDIT_BOOKED:"Independent booked credit",CREDIT_PROVISIONAL:"Provisional (not booked)",CREDIT_REVERSED:"Booked credit reversed"});
+function selectedData(){const c=cases[selected];return {c,events:c.events.slice(0,cursor)};}
+function choose(i,full=true){selected=i;cursor=full?cases[i].events.length:0;render();}
+function render(){
+ const {c,events}=selectedData();const d=reconcile(c.orders,events);
+ $("caseTitle").textContent=c.title;$("caseWhy").textContent=c.why;$("flowLabel").textContent=c.subtitle;$("progress").textContent="Evidence "+cursor+" / "+c.events.length;
+ $("next").disabled=cursor===c.events.length;$("all").disabled=cursor===c.events.length;$("reset").disabled=cursor===0;
+ const lastCreditStep=c.id==="late-credit" && cursor===3;
+ $("next").textContent=lastCreditStep?"Add final booked credit":"Next evidence"; $("next").className=lastCreditStep?"btn primary":"btn secondary";$("all").className=lastCreditStep?"btn secondary":"btn primary";
+ $("paidCount").textContent=d.paidCount;$("unclosedCount").textContent=d.rows.filter(r=>r.status!=="PAID"&&r.status!=="CANCELED"&&r.status!=="REFUND_REPORTED").length;$("duplicateCount").textContent=d.duplicateCount;
+ const baseline=c.orders.filter(o=>events.some(e=>e.verified&&e.orderId===o.id&&["SHARES_BURNED","CHAIN_CONFIRMED","PROVIDER_COMPLETED"].includes(e.kind))).length;
+ const naiveMismatch=baseline-d.paidCount;
+ $("baselineText").textContent=baseline+" marked paid";$("guardText").textContent=d.paidCount+" proven paid";
+ $("baselinePanel").className="compare"+(naiveMismatch>0?" caution":"");
+ const alertParts=d.errors.concat(d.warnings,d.orphans.length?["Unbound evidence: "+d.orphans.join(", ")]:[]);
+ $("alerts").hidden=!alertParts.length;$("alerts").textContent=alertParts.join(" · ");
+ $("caseList").replaceChildren();
+ cases.forEach((item,i)=>{const b=make("button",undefined,"case-btn"+(i===selected?" active":""));b.setAttribute("aria-pressed",i===selected?"true":"false");b.type="button";const info=make("div");add(info,make("strong",item.title),make("small",item.subtitle.split(" · ")[0]));add(b,info,make("span","›","arrow"));b.addEventListener("click",()=>choose(i));$("caseList").appendChild(b);});
+ $("rows").replaceChildren();
+ for(const r of d.rows){
+  const card=make("article",undefined,"order-card");card.dataset.status=r.status;card.dataset.order=r.id;
+  const top=make("div",undefined,"order-top"), title=make("div"), val=make("div");
+  add(title,make("h3",r.id),make("p",r.flow==="SEP31"?"Cross-border obligation":"Redemption obligation"));
+  add(val,make("strong",money(r)),make("br"),make("span",display[r.status]??r.status,"tag "+(r.status==="PAID"?"paid":["REVIEW","REVERSED"].includes(r.status)?"error":["CANCELED","REFUND_REPORTED"].includes(r.status)?"neutral":"")));
+  add(top,title,val);const facts=make("div",undefined,"order-facts");
+  for(const fact of ["Reference "+r.reference,"Destination "+r.destination,"Currency "+r.currency])add(facts,make("span",fact,"fact"));
+  const proof=make("div",undefined,"proof");
+  for(const p of r.proof)add(proof,make("span",p));
+  add(card,top,facts,make("p",r.why,"why"),make("div","Next action: "+r.next,"next"),proof);$("rows").appendChild(card);
+ }
+ $("timeline").replaceChildren();
+ if(events.length===0)$("timeline").appendChild(make("li","No notices delivered yet. Click Next evidence.","footnote"));
+ events.forEach((e,i)=>{
+  const li=make("li",undefined,"event"), desc=make("div"), role=e.source==="bank"?"Receiver ledger":e.source==="origin"?"Origin record":"Provider report";
+  const duplicate=events.slice(0,i).some(b=>b.source===e.source&&b.providerId===e.providerId);
+  const label=evLabel[e.kind]??e.kind;
+  const detail=role+" · "+e.providerId+(e.orderId?" · "+e.orderId:"")+(e.reference?" · ref "+e.reference:"")+(e.amountMinor?" · "+(money(e)):"")+(duplicate?" · repeated ID":"")+(e.verified?"":" · unverified");
+  add(desc,make("strong",label),make("small",detail));const at=e.at.slice(11,16), arrival=(e.receivedAt??e.at).slice(11,16);
+  const time=make("time",arrival+" arrival"+(at!==arrival?" / "+at+" event":""));add(li,make("span",undefined,"dot "+(!e.verified||duplicate?"warning":e.source==="bank"?"bank":"")),desc,time);$("timeline").appendChild(li);
+ });
+ $("checks").replaceChildren();
+}
+$("reset").addEventListener("click",()=>{cursor=0;render();});
+$("next").addEventListener("click",()=>{cursor=Math.min(cursor+1,cases[selected].events.length);render();});
+$("all").addEventListener("click",()=>{cursor=cases[selected].events.length;render();});
+$("showLate").addEventListener("click",()=>{choose(cases.findIndex(c=>c.id==="late-credit"),false);cursor=3;render(); $("next").focus();});
+$("testAll").addEventListener("click",()=>{
+ const checks=cases.map(c=>({name:c.title,actual:reconcile(c.orders,c.events).rows.map(r=>r.status),expected:c.expected}));
+ const failed=checks.filter(r=>JSON.stringify(r.actual)!==JSON.stringify(r.expected));
+ const paidFalse=checks.reduce((n,r)=>n+r.actual.filter((v,i)=>v==="PAID"&&r.expected[i]!=="PAID").length,0);
+ $("checks").textContent=checks.length-failed.length+"/"+checks.length+" scenarios passed · "+paidFalse+" false PAID outcomes in these synthetic fixtures"+(failed.length?" · Failed: "+failed.map(r=>r.name).join(", "):".");
+});
+$("download").addEventListener("click",()=>{
+ const {c,events}=selectedData(); const content={mode:"synthetic-only",scenario:c.id,obligations:c.orders,receivedEvents:events,audit:reconcile(c.orders,events)};
+ const blob=new Blob([JSON.stringify(content,null,2)],{type:"application/json"}), url=URL.createObjectURL(blob);
+ const anchor=document.createElement("a");anchor.href=url;anchor.download="clearreceipt-"+c.id+"-audit.json";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+})();
+</script>
+<script>
+globalThis.ClearReceiptPublicCapture={"capturedAt":"2026-12-26T06:20:19Z","chain":"stellar-testnet","networkPassphrase":"Test SDF Network ; September 2015","sourceBase":"https://horizon-testnet.stellar.org","operation":{"id":"27695959169351681","paging_token":"27695959169351681","type":"payment","transaction_successful":true,"transaction_hash":"37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4","created_at":"2026-12-26T06:20:00Z","source_account":"GCNIJH4ZS3XLNKS3FGUCV4B5RVXSMS7I7GCCBKQSHIGWREPBDXIQBSQE","from":"GCNIJH4ZS3XLNKS3FGUCV4B5RVXSMS7I7GCCBKQSHIGWREPBDXIQBSQE","to":"GB24RIC7JMWTDYNPUZCFQ3KFB7SYZDEMIIBSMNJZ6CH56LC7R4JE7URN","asset_type":"credit_alphanum4","asset_code":"USDC","asset_issuer":"GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5","amount":"120.0000000"},"transaction":{"id":"37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4","hash":"37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4","successful":true,"ledger":6448468,"created_at":"2026-12-26T06:20:00Z","operation_count":1,"memo_type":"text","fee_charged":"100"},"ledger":{"sequence":6448468,"hash":"bc9c21f6826256e11d3ff71d0dd7ad006bab999c76b9084c43e77aed864f093e","closed_at":"2026-12-26T06:20:00Z"},"transactionPayment":{"id":"27695959169351681","paging_token":"27695959169351681","type":"payment","transaction_successful":true,"transaction_hash":"37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4","created_at":"2026-12-26T06:20:00Z","source_account":"GCNIJH4ZS3XLNKS3FGUCV4B5RVXSMS7I7GCCBKQSHIGWREPBDXIQBSQE","from":"GCNIJH4ZS3XLNKS3FGUCV4B5RVXSMS7I7GCCBKQSHIGWREPBDXIQBSQE","to":"GB24RIC7JMWTDYNPUZCFQ3KFB7SYZDEMIIBSMNJZ6CH56LC7R4JE7URN","asset_type":"credit_alphanum4","asset_code":"USDC","asset_issuer":"GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5","amount":"120.0000000"},"responseMeta":[{"url":"https://horizon-testnet.stellar.org/operations/27695959169351681","httpStatus":200,"sha256Raw":"bf41091aaaa92b36fa82f3b0dcf485e14563e88eba349a8c921f1635e367db20"},{"url":"https://horizon-testnet.stellar.org/transactions/37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4","httpStatus":200,"sha256Raw":"28719931446b08a460c08af43d3f1623b5bd670d79902426349b56685b271c8f"},{"url":"https://horizon-testnet.stellar.org/transactions/37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4/payments?limit=200","httpStatus":200,"sha256Raw":"797835b26f7459872461bd2627863833de90615159b4fc557ee78be6f0751db5"},{"url":"https://horizon-testnet.stellar.org/ledgers/6448468","httpStatus":200,"sha256Raw":"f64853f8014344987b21c5488f5348c98a6a98b093ed6fd4c8c7d69a441e0899"}],"limits":["public testnet operation, not origin of a real customer obligation","independent endpoints on same Horizon indexer; not independent validator quorum proof","raw response hashes include fields deliberately discarded from this minimal evidence packet; exact persisted projection separately fingerprinted","no transaction submission, wallet, account creation, recipient contact or proof of off-chain settlement"]};
+</script>
+<script>
+/* ClearReceipt integration adapter — source-qualified TESTNET origin only, no network. */
+(function(root,factory){
+  const api=typeof module==="object"&&module.exports
+     ?factory(require("./engine"),require("./public-testnet-capture.json"))
+     :factory(root.ClearReceipt,root.ClearReceiptPublicCapture);
+  if(typeof module==="object"&&module.exports)module.exports=api;else root.ClearReceiptIntegration=api;
+})(typeof globalThis==="object"?globalThis:this,function(engine,capture){
+  "use strict";
+  const SCHEMA="clearreceipt.horizon_origin_review.v1", TESTNET="Test SDF Network ; September 2015", BASE="https://horizon-testnet.stellar.org";
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const frozenCapture=clone(capture);
+  const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+  const has=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
+  const equal=(a,b)=>a===b;
+  const str=(x,max=120)=>typeof x==="string"&&x.length>0&&x.length<=max&&x.trim().length>0&&!/[\u0000-\u001f\u007f]/.test(x);
+  const validTime=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&!Number.isNaN(Date.parse(s))&&new Date(s).toISOString()===s.replace("Z",".000Z");
+  const hex=x=>typeof x==="string"&&/^[0-9a-f]{64}$/.test(x);
+  const account=x=>typeof x==="string"&&/^G[A-Z2-7]{55}$/.test(x);
+  const id=x=>typeof x==="string"&&/^[1-9][0-9]{0,18}$/.test(x)&&BigInt(x)<=9223372036854775807n;
+  const positive=x=>Number.isSafeInteger(x)&&x>0;
+  function amountStroops(x){
+    if(typeof x!=="string"||! /^(0|[1-9][0-9]{0,11})(?:\.[0-9]{1,7})?$/.test(x))throw new Error("Invalid Stellar decimal amount");
+    const [integer,frac=""]=x.split(".");
+    const n=BigInt(integer)*10000000n+BigInt((frac+"0000000").slice(0,7));
+    if(n<=0n||n>9223372036854775807n)throw new Error("Stellar amount outside positive int64 range");
+    return n.toString();
+  }
+  function assetIdentity(x){
+    if(x.asset_type==="native"){
+      if(x.asset_code!==undefined||x.asset_issuer!==undefined)throw new Error("Native asset cannot carry code or issuer");
+      return "native:XLM";
+    }
+    const t=x.asset_type, code=x.asset_code, issuer=x.asset_issuer;
+    if(!["credit_alphanum4","credit_alphanum12"].includes(t)||typeof code!=="string"||! /^[A-Za-z0-9]{1,12}$/.test(code)||!account(issuer)||
+      (t==="credit_alphanum4"&&code.length>4)||(t==="credit_alphanum12"&&code.length<5))throw new Error("Invalid Stellar asset identity");
+    return t+":"+code+":"+issuer;
+  }
+  function expectOrder(o){
+    return obj(o)&&str(o.id)&&o.flow==="SEP31"&&positive(o.amountMinor)&&typeof o.currency==="string"&&/^[A-Z]{3}$/.test(o.currency)&&str(o.destination)&&str(o.reference)&&validTime(o.createdAt);
+  }
+  function opProjection(o){
+    return ["id","paging_token","type","transaction_successful","transaction_hash","created_at","source_account","from","to","asset_type","asset_code","asset_issuer","amount","from_muxed","to_muxed"].map(k=>o[k]??null);
+  }
+  // Only fields needed for proof are retained. Never echo pasted raw JSON, memo, XDR or receiver records.
+  function validateCapture(p, expected, order, index) {
+    const errors=[], err=s=>errors.push("Capture "+(index+1)+": "+s);
+    if(!obj(p))return {errors:["Capture "+(index+1)+": missing object"]};
+    if(p.chain!=="stellar-testnet"||p.networkPassphrase!==TESTNET||p.sourceBase!==BASE)err("wrong or unsupported source network");
+    if(!validTime(p.capturedAt))err("invalid capture/arrival time");
+    const op=p.operation, tx=p.transaction, led=p.ledger, listed=p.transactionPayment;
+    if(!obj(op)||!obj(tx)||!obj(led)||!obj(listed))return {errors:errors.concat(["Capture "+(index+1)+": operation, transaction, transaction payment and ledger are required"] )};
+    if(!id(op.id)||op.paging_token!==op.id||op.type!=="payment"||op.transaction_successful!==true||
+      !account(op.from)||!account(op.to)||!account(op.source_account)||op.from===op.to||
+      op.from_muxed!==undefined||op.to_muxed!==undefined||op.source_account_muxed!==undefined||listed.source_account_muxed!==undefined)err("only successful, plain, distinct-account payment operations are supported");
+    if(JSON.stringify(opProjection(op))!==JSON.stringify(opProjection(listed)))err("operation differs from the transaction payments response");
+    if(!hex(op.transaction_hash)||tx.id!==op.transaction_hash||tx.hash!==op.transaction_hash||tx.successful!==true||
+      !positive(tx.operation_count)||!positive(tx.ledger)||tx.ledger!==led.sequence||!hex(led.hash))err("transaction/ledger identity or success differs");
+    if(!validTime(op.created_at)||tx.created_at!==op.created_at||led.closed_at!==op.created_at||
+      Date.parse(op.created_at)<Date.parse(order.createdAt)||Date.parse(op.created_at)>Date.parse(p.capturedAt))err("underlying ledger occurrence/arrival times disagree");
+    let stroops=null,asset=null;
+    try{stroops=amountStroops(op.amount);asset=assetIdentity(op);}
+    catch(e){err(e.message);}
+    try {
+      if(op.id!==expected.operationId||op.transaction_hash!==expected.transactionHash||op.from!==expected.from||op.to!==expected.to||
+         op.source_account!==expected.source_account||asset!==assetIdentity(expected)||
+         stroops!==amountStroops(expected.amount)||tx.ledger!==expected.ledgerSequence||led.hash!==expected.ledgerHash)
+        err("operation is not the exact predeclared origin (transaction, operation, account, asset, amount, ledger)");
+    } catch(e){err(e.message);}
+    const urls=[BASE+"/operations/"+op.id,BASE+"/transactions/"+op.transaction_hash,BASE+"/transactions/"+op.transaction_hash+"/payments?limit=200",BASE+"/ledgers/"+tx.ledger];
+    if(!Array.isArray(p.responseMeta)||p.responseMeta.length!==4||
+       urls.some(u=>p.responseMeta.filter(a=>obj(a)&&a.url===u&&a.httpStatus===200&&hex(a.sha256Raw)).length!==1))err("required public read receipt metadata is missing or mismatched");
+    if(errors.length)return {errors};
+    const semantic=JSON.stringify([opProjection(op),tx.hash,tx.ledger,tx.successful,led.hash,led.closed_at]);
+    return {errors:[],semantic,proof:{operationId:op.id,transactionHash:op.transaction_hash,ledger:tx.ledger,ledgerHash:led.hash,
+      amountStroops:stroops,assetType:op.asset_type,assetCode:op.asset_code??"XLM",assetIssuer:op.asset_issuer??null,
+      occurredAt:op.created_at,capturedAt:p.capturedAt,source:BASE,urls},
+      event:{kind:"CHAIN_CONFIRMED",source:"origin",providerId:"stellar-testnet:"+op.id,orderId:order.id,
+         at:op.created_at,receivedAt:p.capturedAt,verified:false}};
+  }
+  function normalize(packet, trustedBuiltInOnly){
+    const errors=[], proofs=[], events=[], seen=new Map();
+    if(!obj(packet)||packet.schema!==SCHEMA)return {mode:"UNTRUSTED_IMPORT",errors:["Unsupported review packet schema"],proofs,events,duplicateCount:0,audit:null,decision:"REVIEW"};
+    const o=packet.obligation, expected=packet.expectedOrigin, caps=packet.captures;
+    if(!expectOrder(o)||!obj(expected)||!id(expected.operationId)||!hex(expected.transactionHash)||
+      !account(expected.from)||!account(expected.to)||!account(expected.source_account)||expected.from===expected.to||!positive(expected.ledgerSequence)||!hex(expected.ledgerHash)||!Array.isArray(caps)||caps.length<1||caps.length>8)
+      return {mode:"UNTRUSTED_IMPORT",errors:["Invalid synthetic/review obligation, expected origin or capture count (1–8)"],proofs,events,duplicateCount:0,audit:null,decision:"REVIEW"};
+    // Strict local shape: reject hidden top-level or nested fields instead of silently ignoring them.
+    const topKeys=Object.keys(packet), allowedTop=["schema","obligation","expectedOrigin","captures"],
+      orderKeys=["id","flow","amountMinor","currency","destination","reference","createdAt"],
+      expectedKeys=["operationId","transactionHash","from","to","source_account","asset_type","asset_code","asset_issuer","amount","ledgerSequence","ledgerHash"],
+      bannedTop=["receiverEvidence","bankCredits","events","verified","trustMode"],
+      unknownTop=topKeys.filter(k=>!allowedTop.includes(k));
+    // Reject attempts to smuggle receiver-side claims into this origin-only schema.
+    if(unknownTop.some(k=>bannedTop.includes(k)))
+      errors.push("Untrusted input cannot provide bank credits, verified flags or trust mode.");
+    if(unknownTop.some(k=>!bannedTop.includes(k)))
+      errors.push("Untrusted input contains unsupported top-level fields.");
+    if(obj(o)&&Object.keys(o).some(k=>!orderKeys.includes(k)))
+      errors.push("Obligation contains unsupported fields.");
+    if(obj(expected)&&Object.keys(expected).some(k=>!expectedKeys.includes(k)))
+      errors.push("Expected origin contains unsupported fields.");
+    let duplicates=0;
+    for(const [i,p] of caps.entries()){
+      const a=validateCapture(p,expected,o,i);
+      errors.push(...a.errors);
+      if(a.errors.length)continue;
+      const key=a.event.providerId;
+      if(seen.has(key)){
+        if(seen.get(key)!==a.semantic){errors.push("Conflicting repeated origin operation");continue;}
+        duplicates++;
+      }else{seen.set(key,a.semantic);proofs.push(a.proof);}
+      events.push({...a.event,verified:trustedBuiltInOnly===true});
+    }
+    const obligations=[{id:o.id,flow:o.flow,amountMinor:o.amountMinor,currency:o.currency,destination:o.destination,reference:o.reference,createdAt:o.createdAt}];
+    if(errors.length)return {mode:trustedBuiltInOnly?"PUBLIC_TESTNET_DEMO":"UNTRUSTED_IMPORT",errors,proofs,events:[],duplicateCount:duplicates,audit:null,decision:"REVIEW"};
+    const audit=engine.reconcile(obligations,events);
+    return {mode:trustedBuiltInOnly?"PUBLIC_TESTNET_DEMO":"UNTRUSTED_IMPORT",errors:[],proofs,events,duplicateCount:duplicates,audit,
+      decision:audit.rows[0].status,obligations,structureMatched:true,sourceAuthenticated:false,publicObservationAdmitted:trustedBuiltInOnly===true,
+      disclaimer:trustedBuiltInOnly?"Built-in public testnet snapshot; observation, synthetic obligation and no bank receipt.":"Structure checks only: pasted data is not authenticated. No origin or bank facts admitted."};
+  }
+  // This order is authored solely for replay after observing the public operation.
+  // Its EUR amount/reference are deliberately independent of the testnet token.
+  function examplePacket(){
+    const p=clone(frozenCapture), op=p.operation;
+    return {schema:SCHEMA,obligation:{id:"DEMO-SEP31-001",flow:"SEP31",amountMinor:10000,currency:"EUR",
+      destination:"FICTIONAL-RECEIVER-001",reference:"FICTIONAL-EXT-001",createdAt:new Date(Date.parse(op.created_at)-60000).toISOString().replace(".000Z","Z")},
+      expectedOrigin:{operationId:op.id,transactionHash:op.transaction_hash,from:op.from,to:op.to,source_account:op.source_account,
+        asset_type:op.asset_type,...(op.asset_code?{asset_code:op.asset_code,asset_issuer:op.asset_issuer}:{}),
+        amount:op.amount,ledgerSequence:p.ledger.sequence,ledgerHash:p.ledger.hash},
+      captures:[p]};
+  }
+  // The only source-qualified path is a bundled, fixed public testnet capture. No caller-supplied packet can enter it.
+  function replayDemo(options={}){
+    if(!obj(options))throw new Error("Invalid demo replay controls");
+    if(Object.keys(options).some(k=>!["retryCount","fictionalCredit"].includes(k)))throw new Error("Unknown demo replay control");
+    const {retryCount=0,fictionalCredit=false}=options;
+    if(!Number.isSafeInteger(retryCount)||retryCount<0||retryCount>3||typeof fictionalCredit!=="boolean")throw new Error("Invalid demo replay controls");
+    const packet=examplePacket();
+    for(let i=0;i<retryCount;i++){const p=clone(packet.captures[0]);p.capturedAt=new Date(Date.parse(p.capturedAt)+(i+121)*60000).toISOString().replace(".000Z","Z");packet.captures.push(p);}
+    const r=normalize(packet,true);
+    if(!r.audit||r.errors.length)return r;
+    // Deliberately fictional receiver record; no authenticated bank or SEP31 provider read.
+    if(fictionalCredit){
+      if(r.obligations.length!==1||r.audit.rows.length!==1){r.errors=["Demo requires exactly one obligation"];r.decision="REVIEW";return r;}
+      const o=r.obligations[0], at=new Date(Date.parse(frozenCapture.operation.created_at)+3600000).toISOString().replace(".000Z","Z");
+      const e={kind:"CREDIT_BOOKED",source:"bank",providerId:"synthetic-bank-booking-001",orderId:o.id,reference:o.reference,amountMinor:o.amountMinor,currency:o.currency,destination:o.destination,at,receivedAt:at,verified:true};
+      r.events.splice(1,0,e);r.audit=engine.reconcile(r.obligations,r.events);r.decision=r.audit.rows[0].status;
+      if(r.audit.rows.filter(row=>row.status==="PAID").length>1){r.errors=["Demo breached one-booked-credit-one-obligation invariant"];r.decision="REVIEW";}
+    }
+    r.fictionalCredit=fictionalCredit;r.actualExternalCreditVerified=false;r.realPaidCount=0;
+    return r;
+  }
+  function reviewImport(packet){
+    const r=normalize(packet,false);
+    r.actualExternalCreditVerified=false;r.realPaidCount=0;
+    // Imported data gets schema validation, never production verification or a PAID decision.
+    return r;
+  }
+  return Object.freeze({SCHEMA,amountStroops,assetIdentity,examplePacket,replayDemo,reviewImport});
+});
+
+
+</script>
+<script>
+/* Embedded integration UI, real source snapshot separated from fictional closure. */
+(function(){
+  "use strict";
+  const A=window.ClearReceiptIntegration, $=id=>document.getElementById(id);
+  const RULE="one booked credit closes exactly one obligation";
+  let mode="demo", retries=0, fiction=false, last=null;
+  function setText(id,value){$(id).textContent=String(value)}
+  function closedRows(result){return Array.isArray(result?.audit?.rows)?result.audit.rows.filter(r=>r&&r.status==="PAID"):[];}
+  function draw(result){
+    if(!result||typeof result!=="object")result={errors:["No result available; no facts admitted."],proofs:[],events:[],duplicateCount:0,decision:"REVIEW"};
+    last=result;
+    const matched=result.proofs?.[0], failed=(result.errors??[]).length>0, demo=mode==="demo", fake=demo&&result.fictionalCredit===true;
+    const closed=closedRows(result), oneToOne=!fake||(closed.length===1&&closed[0].id===result.obligations?.[0]?.id);
+    setText("integrationMode",demo?"BUILT-IN PUBLIC TESTNET SNAPSHOT":"UNTRUSTED IMPORT · STRUCTURE ONLY");
+    setText("integrationOrigin",failed||!oneToOne?"REVIEW":demo?"TESTNET CONFIRMED":matched?"MATCHES STRUCTURE":"UNKNOWN");
+    setText("integrationDecision",failed||!oneToOne?"REVIEW REQUIRED":fake&&result.decision==="PAID"?"DEMO-ONLY PAID":demo?"AWAIT BOOKED CREDIT":result.decision==="AWAIT_ORIGIN"?"AWAIT AUTHENTICATED ORIGIN":result.decision);
+    setText("integrationRealPaid","0");
+    setText("integrationDuplicates",result.duplicateCount??0);
+    setText("integrationDetail",failed?"No facts admitted. Repair the evidence packet.":demo
+      ?"The public chain payment was observed. The order, EUR amount, external reference and destination alias were authored for this replay; they are not a real customer's data."
+      :"The packet may match all expected fields, but a pasted JSON document is not an authenticated bank, anchor or chain feed.");
+    setText("integrationProof",matched?"Operation "+matched.operationId+" · ledger "+matched.ledger+" · "+matched.amountStroops+" stroops · "+matched.assetCode+" TESTNET · "+matched.occurredAt:"No matching source record.");
+    setText("integrationNotice",failed||!oneToOne?"REVIEW REQUIRED: integration invariant failed. Do not mark any obligation paid.":fake?"SIMULATION ONLY: a fictional booked credit has been added. One booked credit closes exactly one obligation; actual receiver settlement remains unverified.":"No independent receiving-side credit exists in this snapshot. Do not resend or mark a real obligation paid.");
+    setText("integrationErrors",(result.errors??[]).join(" · "));
+    $("integrationErrors").hidden=!failed;
+    $("integrationRetry").disabled=!demo||retries>=3;
+    $("integrationBooked").disabled=!demo||fiction;
+    $("integrationExport").disabled=!result;
+    $("integrationDecision").className=fake&&!failed&&oneToOne?"int-value amber":failed||!oneToOne?"int-value danger":"int-value";
+    $("integrationOrigin").className=demo&&!failed&&oneToOne?"int-value good":"int-value amber";
+  }
+  function demo(){mode="demo";try{draw(A.replayDemo({retryCount:retries,fictionalCredit:fiction}));}catch(e){draw({errors:["Integration result unavailable; no facts admitted."],proofs:[],events:[],duplicateCount:0,decision:"REVIEW"});}}
+  $("integrationLoad").addEventListener("click",()=>{retries=0;fiction=false;demo();});
+  $("integrationRetry").addEventListener("click",()=>{if(mode==="demo"&&retries<3){retries++;demo();}});
+  $("integrationBooked").addEventListener("click",()=>{if(mode==="demo"&&!fiction){fiction=true;demo();}});
+  $("integrationExample").addEventListener("click",()=>{$("integrationInput").value=JSON.stringify(A.examplePacket(),null,2);$("integrationInput").focus();});
+  $("integrationReview").addEventListener("click",()=>{
+    mode="import";retries=0;fiction=false;
+    const text=$("integrationInput").value??"";
+    try{
+      if(text.length===0||text.length>100000)throw new Error("Use a review packet under 100 KB.");
+      const result=A.reviewImport(JSON.parse(text));
+      if(result.fictionalCredit===true||result.realPaidCount!==0||result.actualExternalCreditVerified!==false||result.publicObservationAdmitted===true||result.sourceAuthenticated===true)throw new Error("Untrusted import cannot assert trust.");
+      draw(result);
+    }catch(e){draw({errors:["Unreadable, invalid or trust-asserting JSON; no facts admitted."],proofs:[],events:[],duplicateCount:0,decision:"REVIEW"});}
+  });
+  $("integrationExport").addEventListener("click",()=>{
+    if(!last)return;
+    const closed=closedRows(last), fake=last.fictionalCredit===true;
+    const oneToOne=!fake||(closed.length===1&&closed[0].id===last.obligations?.[0]?.id);
+    const content={schema:"clearreceipt.integration_review_export.v1",rule:RULE,mode:last.mode??"UNTRUSTED_IMPORT",realPaidCount:0,
+      actualExternalCreditVerified:false,decision:oneToOne?(fake&&last.decision==="PAID"?"DEMO_ONLY_PAID":last.decision):"REVIEW",simulationDecision:fake?last.decision:null,fictionalCredit:fake,
+      publicObservationAdmitted:last.publicObservationAdmitted===true,sourceAuthenticated:false,
+      proof:last.proofs??[],errors:[...(last.errors??[]),...(oneToOne?[]:["Simulated decision failed one-booked-credit-one-obligation invariant."])],duplicateCount:last.duplicateCount??0,
+      closedObligations:closed.map(r=>({id:r.id,status:r.status,proof:r.proof??[]})),oneBookedCreditClosesOneObligation:fake?oneToOne:null,
+      audit:last.audit??null,disclaimer:"Read-only review. Built-in testnet origin or untrusted import; never proof of actual off-chain settlement."};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:"application/json"})), a=document.createElement("a");
+    a.href=url;a.download="clearreceipt-origin-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  demo();
+})();
+
+</script>
+<script>
+globalThis.ClearReceiptDemoImport={"schema":"clearreceipt.local_import.v1","dataClass":"SYNTHETIC_DEMO","sourceLabel":"Clearly marked synthetic local demo: one fictional order, one origin record and one fictional booked credit.","note":"All names, references, destinations and amounts are fictional synthetic demo data. No real USDC, SDP or SEP-31 settlement.","orders":[{"id":"LOCAL-DEMO-ORDER-001","flow":"SEP31","amountMinor":10000,"currency":"EUR","destination":"SYN-FICTIONAL-RECEIVER-001","reference":"SYN-FICTIONAL-EXT-001","createdAt":"2026-12-26T06:19:00Z","buyer":"SYNTHETIC-BUYER-001"}],"events":[{"kind":"ORDER_PENDING","source":"origin","providerId":"pending-local-demo-001","orderId":"LOCAL-DEMO-ORDER-001","at":"2026-12-26T06:21:00Z","verified":true},{"kind":"CHAIN_CONFIRMED","source":"origin","providerId":"chain-local-demo-001","orderId":"LOCAL-DEMO-ORDER-001","at":"2026-12-26T06:24:00Z","verified":true},{"kind":"CREDIT_BOOKED","source":"bank","providerId":"synthetic-bank-booking-local-demo-001","orderId":"LOCAL-DEMO-ORDER-001","reference":"SYN-FICTIONAL-EXT-001","amountMinor":10000,"currency":"EUR","destination":"SYN-FICTIONAL-RECEIVER-001","at":"2026-12-26T06:28:00Z","verified":true}]};
+</script>
+<script>
+/* ClearReceipt local read-only persistent workflow. No network. */
+(function(root,factory){
+  const api=typeof module==="object"&&module.exports?factory(require("./engine")):factory(root.ClearReceipt);
+  if(typeof module==="object"&&module.exports)module.exports=api;else root.ClearReceiptWorkflow=api;
+})(typeof globalThis==="object"?globalThis:this,function(engine){
+  "use strict";
+  const STATE_SCHEMA="clearreceipt.local_state.v1";
+  const IMPORT_SCHEMA="clearreceipt.local_import.v1";
+  const EXPORT_SCHEMA="clearreceipt.local_evidence_export.v1";
+  const STORAGE_KEY="clearreceipt.local.workflow.v1";
+  const BACKUP_KEY=STORAGE_KEY+".backup";
+  const DATA_CLASSES=Object.freeze(["SYNTHETIC_DEMO","AUTHORIZED_REDACTED"]);
+  const RULE="one booked credit closes exactly one obligation";
+  const MAX_TEXT=1000000, MAX_ORDERS=500, MAX_EVENTS=5000;
+  const ORDER_KEYS=["id","flow","amountMinor","currency","destination","reference","createdAt","buyer"];
+  const ORDER_REQUIRED=["id","flow","amountMinor","currency","destination","reference","createdAt"];
+  const TOP_KEYS=["schema","dataClass","sourceLabel","note","orders","events"];
+  const EVENT_KEYS=["kind","source","providerId","orderId","reference","amountMinor","currency","destination","at","receivedAt","verified","reversesId"];
+  const TRUSTED_ROLES={ORDER_PENDING:"origin",SHARES_BURNED:"origin",CHAIN_CONFIRMED:"origin",FUNDS_SENT:"provider",PENDING_EXTERNAL:"provider",PROVIDER_COMPLETED:"provider",CANCELED:"origin",REFUND_REPORTED:"provider",CREDIT_BOOKED:"bank",CREDIT_PROVISIONAL:"bank",CREDIT_REVERSED:"bank"};
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  const isObj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+  const isStr=(x,max=120)=>typeof x==="string"&&x.length>0&&x.length<=max&&x.trim().length>0&&!/[\u0000-\u001f\u007f]/.test(x);
+  const validTime=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&!Number.isNaN(Date.parse(s))&&new Date(s).toISOString()===s.replace("Z",".000Z");
+  const nowIso=()=>new Date().toISOString().replace(/\.\d{3}Z$/,"Z");
+  const amountOk=n=>Number.isSafeInteger(n)&&n>0;
+  const HEX="0123456789abcdef";
+  function rotr(x,n){return (x>>>n)|(x<<(32-n));}
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  function utf8Bytes(str){
+    const out=[];for(let i=0;i<str.length;i++){let c=str.charCodeAt(i);
+      if(c<0x80)out.push(c);else if(c<0x800)out.push(0xc0|(c>>6),0x80|(c&63));
+      else if(c>=0xd800&&c<=0xdbff&&i+1<str.length){const c2=str.charCodeAt(++i),cp=0x10000+((c-0xd800)<<10)+(c2-0xdc00);out.push(0xf0|(cp>>18),0x80|((cp>>12)&63),0x80|((cp>>6)&63),0x80|(cp&63));}
+      else out.push(0xe0|(c>>12),0x80|((c>>6)&63),0x80|(c&63));}
+    return out;
+  }
+  function sha256Hex(str){
+    const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const bytes=utf8Bytes(String(str)),bitLen=bytes.length*8,msg=bytes.concat([0x80]);
+    while(msg.length%64!==56)msg.push(0);
+    const hi=Math.floor(bitLen/0x100000000),lo=bitLen>>>0;
+    msg.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+    const w=new Array(64);
+    for(let off=0;off<msg.length;off+=64){
+      for(let i=0;i<16;i++)w[i]=(msg[off+i*4]<<24)|(msg[off+i*4+1]<<16)|(msg[off+i*4+2]<<8)|msg[off+i*4+3];
+      for(let i=16;i<64;i++){const s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3),s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+      let [a,b,c,d,e,f,g,h]=H;
+      for(let i=0;i<64;i++){const S1=rotr(e,6)^rotr(e,11)^rotr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])|0,S0=rotr(a,2)^rotr(a,13)^rotr(a,22),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}
+      H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+    }
+    return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+  }
+  function stableStringify(v){
+    if(Array.isArray(v))return "["+v.map(stableStringify).join(",")+"]";
+    if(isObj(v))return "{"+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+":"+stableStringify(v[k])).join(",")+"}";
+    return JSON.stringify(v);
+  }
+  function validateOrder(o,index,prefix="Order"){
+    const errors=[];
+    if(!isObj(o))return [prefix+" "+index+" must be an object"];
+    for(const k of Object.keys(o))if(!ORDER_KEYS.includes(k))errors.push(prefix+" "+index+": unsupported field "+k);
+    for(const k of ORDER_REQUIRED)if(!has(o,k))errors.push(prefix+" "+index+": missing "+k);
+    if(errors.length)return errors;
+    if(!isStr(o.id)||!isStr(o.destination)||!isStr(o.reference))errors.push(prefix+" "+index+": invalid id, destination or reference");
+    if(!["REDEMPTION","SEP31"].includes(o.flow))errors.push(prefix+" "+index+": flow must be REDEMPTION or SEP31");
+    if(!amountOk(o.amountMinor))errors.push(prefix+" "+index+": amountMinor must be a positive safe integer");
+    if(typeof o.currency!=="string"||!/^[A-Z]{3}$/.test(o.currency))errors.push(prefix+" "+index+": currency must be three uppercase letters");
+    if(!validTime(o.createdAt))errors.push(prefix+" "+index+": createdAt must be UTC YYYY-MM-DDTHH:MM:SSZ");
+    if(o.buyer!==undefined&&!isStr(o.buyer))errors.push(prefix+" "+index+": buyer must be a short redacted alias");
+    return errors;
+  }
+  function validateEvent(e,index,prefix="Event"){
+    const errors=[];
+    if(!isObj(e))return [prefix+" "+index+" must be an object"];
+    for(const k of Object.keys(e))if(!EVENT_KEYS.includes(k))errors.push(prefix+" "+index+": unsupported field "+k);
+    for(const k of ["kind","source","providerId","at","verified"])if(!has(e,k))errors.push(prefix+" "+index+": missing "+k);
+    if(errors.length)return errors;
+    if(!has(TRUSTED_ROLES,e.kind)||e.source!==TRUSTED_ROLES[e.kind])errors.push(prefix+" "+index+": invalid kind/source role");
+    if(!isStr(e.providerId,160))errors.push(prefix+" "+index+": invalid providerId");
+    if(!validTime(e.at))errors.push(prefix+" "+index+": at must be UTC YYYY-MM-DDTHH:MM:SSZ");
+    if(e.receivedAt!==undefined&&!validTime(e.receivedAt))errors.push(prefix+" "+index+": receivedAt must be UTC YYYY-MM-DDTHH:MM:SSZ");
+    if(typeof e.verified!=="boolean")errors.push(prefix+" "+index+": verified must be boolean");
+    if(["CREDIT_BOOKED","CREDIT_PROVISIONAL"].includes(e.kind)){
+      if(!amountOk(e.amountMinor))errors.push(prefix+" "+index+": credit amountMinor invalid");
+      if(typeof e.currency!=="string"||!/^[A-Z]{3}$/.test(e.currency))errors.push(prefix+" "+index+": credit currency invalid");
+      if(!isStr(e.destination))errors.push(prefix+" "+index+": credit destination invalid");
+      if(e.reference!==undefined&&e.reference!==null&&!isStr(e.reference))errors.push(prefix+" "+index+": credit reference invalid");
+      if(e.orderId!==undefined&&e.orderId!==null&&!isStr(e.orderId))errors.push(prefix+" "+index+": credit orderId invalid");
+    }else if(e.kind==="CREDIT_REVERSED"){
+      if(!isStr(e.reversesId))errors.push(prefix+" "+index+": reversesId required");
+    }else if(!isStr(e.orderId))errors.push(prefix+" "+index+": orderId required");
+    return errors;
+  }
+  function cleanOrder(o){
+    const out={id:o.id,flow:o.flow,amountMinor:o.amountMinor,currency:o.currency,destination:o.destination,reference:o.reference,createdAt:o.createdAt};
+    if(o.buyer!==undefined)out.buyer=o.buyer;
+    return out;
+  }
+  function cleanEvent(e){
+    const out={};
+    for(const k of EVENT_KEYS)if(e[k]!==undefined)out[k]=e[k];
+    return out;
+  }
+  function eventKey(e){return e.source+":"+e.providerId;}
+  function eventSemantic(e){return JSON.stringify([e.kind,e.source,e.providerId,e.orderId??null,e.reference??null,e.amountMinor??null,e.currency??null,e.destination??null,e.at??null,e.reversesId??null,e.verified]);}
+  function splitCsv(text){
+    const rows=[];let row=[""],cell="",q=false;
+    for(let i=0;i<text.length;i++){const c=text[i];
+      if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else q=false;}else cell+=c;}
+      else if(c==='"')q=true;
+      else if(c===','){row[row.length-1]=cell;row.push("");cell="";}
+      else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row[row.length-1]=cell;rows.push(row);row=[""];cell="";}
+      else cell+=c;
+    }
+    row[row.length-1]=cell;if(row.length>1||row[0].trim()!=="")rows.push(row);
+    return rows;
+  }
+  function parseCsvOrders(text,opts){
+    const errors=[],orders=[];const withoutComments=text.split(/\r?\n/).filter(line=>!line.trim().startsWith("#")).join("\n");const rows=splitCsv(withoutComments).filter(r=>r.some(c=>c.trim()!==""));
+    if(!rows.length)return {ok:false,errors:["CSV is empty."]};
+    const header=rows[0].map(x=>x.trim());
+    const allowed=["id","flow","amountMinor","currency","destination","reference","createdAt","buyer"];
+    const required=allowed.slice(0,7);
+    for(const c of header)if(!allowed.includes(c))errors.push("CSV unsupported column "+c);
+    for(const c of required)if(!header.includes(c))errors.push("CSV missing column "+c);
+    if(new Set(header).size!==header.length)errors.push("CSV has duplicate columns");
+    if(errors.length)return {ok:false,errors};
+    for(let i=1;i<rows.length;i++){
+      if(rows[i].length!==header.length){errors.push("CSV row "+(i+1)+": expected "+header.length+" columns, got "+rows[i].length);continue;}
+      const raw={};header.forEach((h,j)=>raw[h]=rows[i][j].trim());
+      const o={id:raw.id,flow:raw.flow,currency:raw.currency,destination:raw.destination,reference:raw.reference,createdAt:raw.createdAt};
+      if(!/^[1-9][0-9]*$/.test(raw.amountMinor)){errors.push("CSV row "+(i+1)+": amountMinor must be a positive integer");continue;}
+      o.amountMinor=Number(raw.amountMinor);
+      if(raw.buyer!=="")o.buyer=raw.buyer;
+      const oe=validateOrder(o,i+1,"CSV row");
+      if(oe.length){errors.push(...oe);continue;}
+      orders.push(cleanOrder(o));
+    }
+    if(!orders.length&&!errors.length)errors.push("CSV has a header but no order rows.");
+    const ids=new Set(),refs=new Set();
+    for(const o of orders){if(ids.has(o.id))errors.push("CSV duplicate order id "+o.id);ids.add(o.id);if(refs.has(o.reference))errors.push("CSV duplicate reference "+o.reference);refs.add(o.reference);}
+    if(errors.length)return {ok:false,errors};
+    const dataClass=opts.dataClass||"SYNTHETIC_DEMO";
+    if(!DATA_CLASSES.includes(dataClass))return {ok:false,errors:["Invalid dataClass"]};
+    return {ok:true,format:"csv",packet:{schema:IMPORT_SCHEMA,dataClass,sourceLabel:(opts.sourceLabel||"CSV local order import").slice(0,160),orders,events:[]}};
+  }
+  function normalizePacket(input,opts={}){
+    const errors=[],warnings=[];
+    let raw=input,format=opts.format||null;
+    if(typeof input==="string"){
+      if(input.length===0||input.length>MAX_TEXT)return {ok:false,errors:["Local input must be non-empty and no larger than 1 MB."],warnings};
+      const trimmed=input.trim();
+      if(!format)format=trimmed.startsWith("{")||trimmed.startsWith("[")?"json":"csv";
+      if(format==="csv")return parseCsvOrders(input,opts);
+      if(format!=="json")return {ok:false,errors:["Unsupported local input format; use JSON or CSV."],warnings};
+      try{raw=JSON.parse(input);}catch(e){return {ok:false,errors:["Local JSON could not be parsed."],warnings};}
+    }
+    if(!isObj(raw))return {ok:false,errors:["Local JSON input must be one object."],warnings};
+    for(const k of Object.keys(raw))if(!TOP_KEYS.includes(k))errors.push("Unsupported top-level field: "+k);
+    if(raw.schema!==IMPORT_SCHEMA)errors.push("Schema must be "+IMPORT_SCHEMA);
+    const dataClass=raw.dataClass!==undefined?raw.dataClass:(opts.dataClass||"SYNTHETIC_DEMO");
+    if(!DATA_CLASSES.includes(dataClass))errors.push("dataClass must be SYNTHETIC_DEMO or AUTHORIZED_REDACTED");
+    if(raw.sourceLabel!==undefined&&!isStr(raw.sourceLabel,160))errors.push("sourceLabel must be 1-160 characters");
+    if(raw.note!==undefined&&typeof raw.note!=="string")errors.push("note must be text");
+    if(raw.orders!==undefined&&!Array.isArray(raw.orders))errors.push("orders must be an array");
+    if(raw.events!==undefined&&!Array.isArray(raw.events))errors.push("events must be an array");
+    const rawOrders=raw.orders??[],rawEvents=raw.events??[];
+    if(rawOrders.length>MAX_ORDERS)errors.push("Too many orders; limit is "+MAX_ORDERS);
+    if(rawEvents.length>MAX_EVENTS)errors.push("Too many events; limit is "+MAX_EVENTS);
+    const orders=[],events=[];
+    const ids=new Set(),refs=new Set(),seenKeys=new Map();
+    rawOrders.forEach((o,i)=>{const oe=validateOrder(o,i);if(oe.length){errors.push(...oe);return;}const co=cleanOrder(o);if(ids.has(co.id))errors.push("Duplicate order id in packet: "+co.id);if(refs.has(co.reference))errors.push("Duplicate reference in packet: "+co.reference);ids.add(co.id);refs.add(co.reference);orders.push(co);});
+    rawEvents.forEach((e,i)=>{const ee=validateEvent(e,i);if(ee.length){errors.push(...ee);return;}const ce=cleanEvent(e),key=eventKey(ce),sem=eventSemantic(ce);
+      if(seenKeys.has(key)){if(seenKeys.get(key)!==sem)errors.push("Conflicting repeated event in packet: "+key);}
+      else seenKeys.set(key,sem);
+      events.push(ce);
+    });
+    if(errors.length)return {ok:false,errors,warnings};
+    return {ok:true,format:format||"object",packet:{schema:IMPORT_SCHEMA,dataClass,sourceLabel:raw.sourceLabel||"Local import",note:raw.note||"",orders,events}};
+  }
+  function packetHashOf(packet){
+    return sha256Hex(stableStringify({schema:packet.schema,dataClass:packet.dataClass,sourceLabel:packet.sourceLabel||"",orders:packet.orders,events:packet.events}));
+  }
+  function selectedAudit(state){return engine.reconcile(state.orders||[],state.events||[]);}
+  function summarizeClosed(audit){return audit.rows.filter(r=>r.status==="PAID").map(r=>({id:r.id,amountMinor:r.amountMinor,currency:r.currency,destination:r.destination,reference:r.reference,flow:r.flow,proof:r.proof,why:r.why}));}
+  function createEmptyState({now=nowIso(),dataClass="SYNTHETIC_DEMO"}={}){
+    return {schema:STATE_SCHEMA,revision:0,createdAt:now,updatedAt:now,lastReconciledAt:now,dataClass:DATA_CLASSES.includes(dataClass)?dataClass:"SYNTHETIC_DEMO",orders:[],events:[],seenEvents:{},imports:[],duplicates:[],recoveries:[],pendingImport:null,lastImport:null,closedObligations:[],realPaidCount:0,actualExternalCreditVerified:false};
+  }
+  function validateStateShape(state){
+    return isObj(state)&&state.schema===STATE_SCHEMA&&Array.isArray(state.orders)&&Array.isArray(state.events)&&isObj(state.seenEvents)&&Array.isArray(state.imports)&&Array.isArray(state.duplicates)&&Array.isArray(state.recoveries);
+  }
+  function prepareImport(state,input,opts={}){
+    const norm=normalizePacket(input,opts);
+    if(!norm.ok)return {ok:false,outcome:"refuse",state,errors:norm.errors,warnings:norm.warnings||[],audit:selectedAudit(state)};
+    const packet=norm.packet,packetHash=packetHashOf(packet);
+    if((state.imports||[]).some(imp=>imp.packetHash===packetHash))
+      return {ok:true,outcome:"replay",replay:true,idempotent:true,state,packet,packetHash,errors:[],warnings:[],audit:selectedAudit(state),ordersAdded:0,eventsAdded:0,duplicatesIgnored:0,duplicates:[]};
+    const errors=[],warnings=[];
+    const orders=(state.orders||[]).map(clone),byId=new Map(orders.map(o=>[o.id,o])),byRef=new Map(orders.map(o=>[o.reference,o]));
+    let ordersAdded=0;
+    for(const o of packet.orders){
+      const existing=byId.get(o.id);
+      if(existing){if(stableStringify(existing)!==stableStringify(o))errors.push("Conflicting order ID "+o.id);continue;}
+      const refOrder=byRef.get(o.reference);
+      if(refOrder&&refOrder.id!==o.id){errors.push("Duplicate obligation reference "+o.reference);continue;}
+      orders.push(clone(o));byId.set(o.id,o);byRef.set(o.reference,o);ordersAdded++;
+    }
+    const seen=Object.assign({},state.seenEvents||{}),events=(state.events||[]).map(clone),duplicates=[];
+    let newEvents=0,duplicatesIgnored=0;
+    const now=opts.now||nowIso();
+    for(const e of packet.events){
+      const key=eventKey(e),sem=eventSemantic(e);
+      if(has(seen,key)){
+        if(seen[key]!==sem){errors.push("Conflicting duplicate event key "+key);continue;}
+        duplicatesIgnored++;
+        duplicates.push({key,kind:e.kind,providerId:e.providerId,at:e.at,receivedAt:e.receivedAt||now,detectedAt:now,reason:"same stable event already recorded"});
+        continue;
+      }
+      seen[key]=sem;events.push(clone(e));newEvents++;
+    }
+    if(errors.length)return {ok:false,outcome:"refuse",state,errors,warnings,audit:selectedAudit(state)};
+    const next=clone(state);
+    next.orders=orders;next.events=events;next.seenEvents=seen;next.dataClass=packet.dataClass;
+    next.duplicates=(state.duplicates||[]).concat(duplicates);
+    next.revision=(state.revision||0)+1;next.updatedAt=now;next.lastReconciledAt=now;
+    const audit=engine.reconcile(next.orders,next.events);
+    next.closedObligations=summarizeClosed(audit);
+    next.lastImport=clone(packet);
+    next.pendingImport=null;
+    next.realPaidCount=0;next.actualExternalCreditVerified=false;
+    const outcome=audit.rows.some(r=>r.status==="REVIEW")?"refuse":(newEvents===0&&ordersAdded===0&&duplicatesIgnored>0?"duplicate":(audit.paidCount>0?"settle":"hold"));
+    const importRecord={id:"import-"+(next.imports.length+1),packetHash,importedAt:now,recordedAt:now,sourceLabel:packet.sourceLabel||"",fileName:opts.fileName||null,format:opts.format||norm.format||"object",dataClass:packet.dataClass,ordersAdded,eventsAdded:newEvents,duplicatesIgnored,outcome,paidCount:audit.paidCount,closedObligationIds:audit.rows.filter(r=>r.status==="PAID").map(r=>r.id)};
+    next.imports.push(importRecord);
+    return {ok:true,outcome,state:next,audit,packet,packetHash,errors:[],warnings,ordersAdded,eventsAdded:newEvents,duplicatesIgnored,duplicates,importRecord,idempotent:false};
+  }
+  function applyImport(state,input,opts={}){return prepareImport(state,input,opts);}
+  function stageImport(state,input,opts={}){
+    const norm=normalizePacket(input,opts);
+    if(!norm.ok)return {ok:false,outcome:"refuse",state,errors:norm.errors,warnings:norm.warnings||[],audit:selectedAudit(state)};
+    const dry=prepareImport(state,input,opts);
+    if(!dry.ok)return dry;
+    if(dry.outcome==="replay")return {ok:true,outcome:"replay",replay:true,state,packetHash:dry.packetHash,audit:dry.audit,errors:[],warnings:dry.warnings||[]};
+    const staged=clone(state);
+    staged.pendingImport={packetHash:dry.packetHash,stagedAt:opts.now||nowIso(),sourceLabel:norm.packet.sourceLabel||"",dataClass:norm.packet.dataClass,format:opts.format||norm.format||"object",fileName:opts.fileName||null,ordersCount:norm.packet.orders.length,eventsCount:norm.packet.events.length,packet:norm.packet};
+    return {ok:true,outcome:"staged",state:staged,packet:norm.packet,packetHash:dry.packetHash,errors:[],warnings:dry.warnings||[],audit:dry.audit};
+  }
+  function commitImport(stagedState,opts={}){
+    if(!isObj(stagedState)||!stagedState.pendingImport)return {ok:false,outcome:"refuse",state:stagedState,errors:["No staged import is pending."],audit:selectedAudit(stagedState)};
+    const pending=clone(stagedState.pendingImport),base=clone(stagedState);
+    base.pendingImport=null;
+    const res=prepareImport(base,pending.packet,{now:opts.now,format:pending.format,fileName:pending.fileName,dataClass:pending.dataClass});
+    if(!res.ok){
+      const now=opts.now||nowIso();
+      base.recoveries=(base.recoveries||[]).concat([{kind:"interrupted_import",detectedAt:now,packetHash:pending.packetHash||null,sourceLabel:pending.sourceLabel||"",note:"Staged import could not commit; last committed state kept."}]);
+      base.revision=(base.revision||0)+1;base.updatedAt=now;
+      return {...res,state:base};
+    }
+    return res;
+  }
+  function recoverState(state,{now=nowIso()}={}){
+    const next=clone(state||createEmptyState({now}));
+    let recovered=false;
+    if(next.pendingImport){
+      const p=next.pendingImport;
+      next.pendingImport=null;
+      next.recoveries=(next.recoveries||[]).concat([{kind:"interrupted_import",detectedAt:now,packetHash:p.packetHash||null,sourceLabel:p.sourceLabel||"",note:"Incomplete staged import discarded; last committed state kept."}]);
+      next.revision=(next.revision||0)+1;next.updatedAt=now;recovered=true;
+    }
+    next.orders=Array.isArray(next.orders)?next.orders:[];next.events=Array.isArray(next.events)?next.events:[];
+    next.seenEvents=isObj(next.seenEvents)?next.seenEvents:{};next.imports=Array.isArray(next.imports)?next.imports:[];
+    next.duplicates=Array.isArray(next.duplicates)?next.duplicates:[];next.recoveries=Array.isArray(next.recoveries)?next.recoveries:[];
+    next.dataClass=DATA_CLASSES.includes(next.dataClass)?next.dataClass:"SYNTHETIC_DEMO";
+    next.realPaidCount=0;next.actualExternalCreditVerified=false;
+    const audit=engine.reconcile(next.orders,next.events);
+    next.closedObligations=summarizeClosed(audit);
+    next.lastReconciledAt=next.lastReconciledAt||now;
+    return {state:next,recovered,audit};
+  }
+  function memoryStorage(seed){
+    const map=new Map(Object.entries(seed||{}));
+    return {getItem:k=>map.has(k)?map.get(k):null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k),dump:()=>Object.fromEntries(map)};
+  }
+  function saveState(storage,state){
+    try{
+      const raw=JSON.stringify(state),prev=storage.getItem(STORAGE_KEY);
+      if(prev){try{const p=JSON.parse(prev);if(validateStateShape(p)&&!p.pendingImport)storage.setItem(BACKUP_KEY,prev);}catch(e){}}
+      storage.setItem(STORAGE_KEY,raw);
+      return {ok:true,bytes:raw.length};
+    }catch(e){return {ok:false,error:String(e&&e.message||e)};}
+  }
+  function loadPersistedState(storage,{now=nowIso()}={}){
+    const errors=[];let state=null,source="fresh";
+    try{const raw=storage.getItem(STORAGE_KEY);if(raw){try{const p=JSON.parse(raw);if(validateStateShape(p)){state=p;source="main";}else errors.push("Saved local state has an invalid shape; trying backup.");}catch(e){errors.push("Saved local state is unreadable; trying backup.");}}}catch(e){errors.push("Local storage is unavailable: "+String(e&&e.message||e));}
+    if(!state){try{const raw=storage.getItem(BACKUP_KEY);if(raw){try{const p=JSON.parse(raw);if(validateStateShape(p)){state=p;source="backup";}}catch(e){errors.push("Backup local state is unreadable.");}}}catch(e){}}
+    if(!state){
+      state=createEmptyState({now});
+      if(errors.length){state.revision=1;state.updatedAt=now;state.recoveries.push({kind:"corrupt_state",detectedAt:now,note:"No valid saved state; started a fresh local state."});}
+    }else if(source==="backup"){
+      state=clone(state);state.recoveries=(state.recoveries||[]).concat([{kind:"backup_restore",detectedAt:now,note:"Main local state was unreadable; last valid backup restored."}]);state.revision=(state.revision||0)+1;state.updatedAt=now;
+    }
+    const rec=recoverState(state,{now});
+    return {state:rec.state,source,recovered:rec.recovered,audit:rec.audit,errors};
+  }
+  function clearState(storage){
+    try{if(storage){storage.removeItem(STORAGE_KEY);storage.removeItem(BACKUP_KEY);}return {ok:true};}catch(e){return {ok:false,error:String(e&&e.message||e)};}
+  }
+  function applyDuplicate(state,event,{now=nowIso(),receivedAt=null}={}){
+    const cloned=clone(event);cloned.receivedAt=receivedAt||now;
+    const packet={schema:IMPORT_SCHEMA,dataClass:state.dataClass||"SYNTHETIC_DEMO",sourceLabel:"Late duplicate replay",orders:[],events:[cloned]};
+    return prepareImport(state,packet,{now,format:"object"});
+  }
+  function pickLateDuplicateEvent(state){
+    const events=state.events||[];
+    const origin=events.find(e=>e.kind==="CHAIN_CONFIRMED")||events.find(e=>e.kind==="SHARES_BURNED")||events[events.length-1];
+    return origin?clone(origin):null;
+  }
+  function auditFor(state){return selectedAudit(state);}
+  function classifyStatus(status){
+    if(status==="PAID")return "settle";
+    if(status==="REVIEW")return "refuse";
+    return "hold";
+  }
+  function buildEvidenceExport(state,{now=nowIso()}={}){
+    const audit=auditFor(state),closed=audit.rows.filter(r=>r.status==="PAID");
+    const closedObligations=closed.map(r=>({id:r.id,status:r.status,amountMinor:r.amountMinor,currency:r.currency,destination:r.destination,reference:r.reference,flow:r.flow,proof:r.proof,why:r.why,next:r.next,decision:classifyStatus(r.status)}));
+    const inputs={orders:state.orders||[],events:state.events||[],imports:state.imports||[],duplicates:state.duplicates||[],recoveries:state.recoveries||[],lastImport:state.lastImport||null};
+    const decisions={policy:audit.policy,rows:audit.rows.map(r=>({id:r.id,status:r.status,decision:classifyStatus(r.status),why:r.why,next:r.next,proof:r.proof,amountMinor:r.amountMinor,currency:r.currency,destination:r.destination,reference:r.reference,flow:r.flow})),paidCount:audit.paidCount,closedObligationIds:closed.map(r=>r.id),errors:audit.errors,warnings:audit.warnings,duplicateCount:audit.duplicateCount,admittedCount:audit.admittedCount,receivedCount:audit.receivedCount};
+    const reasons=audit.rows.map(r=>({id:r.id,status:r.status,why:r.why,next:r.next}));
+    const timestamps={stateCreatedAt:state.createdAt,stateUpdatedAt:state.updatedAt,lastReconciledAt:state.lastReconciledAt,exportedAt:now,imports:(state.imports||[]).map(x=>({id:x.id,importedAt:x.importedAt,recordedAt:x.recordedAt})),duplicates:(state.duplicates||[]).map(x=>({detectedAt:x.detectedAt,receivedAt:x.receivedAt})),recoveries:(state.recoveries||[]).map(x=>({kind:x.kind,detectedAt:x.detectedAt}))};
+    const base={schema:EXPORT_SCHEMA,rule:RULE,localOnly:true,readOnly:true,localCandidate:true,dataClass:state.dataClass,realPaidCount:0,actualExternalCreditVerified:false,state:{schema:state.schema,revision:state.revision,createdAt:state.createdAt,updatedAt:state.updatedAt,pendingImport:!!state.pendingImport},inputs,decisions,reasons,timestamps,closedObligations,closedObligationIds:closed.map(r=>r.id),hashes:{inputsSha256:sha256Hex(stableStringify(inputs)),decisionsSha256:sha256Hex(stableStringify(decisions)),stateSha256:sha256Hex(stableStringify({orders:state.orders||[],events:state.events||[],imports:state.imports||[],duplicates:state.duplicates||[],recoveries:state.recoveries||[]}))}};
+    const exportSha256=sha256Hex(stableStringify(base));
+    base.hashes={...base.hashes,exportSha256};
+    return base;
+  }
+  return Object.freeze({STATE_SCHEMA,IMPORT_SCHEMA,EXPORT_SCHEMA,STORAGE_KEY,BACKUP_KEY,DATA_CLASSES,RULE,createEmptyState,normalizePacket,applyImport,stageImport,commitImport,recoverState,loadPersistedState,saveState,clearState,memoryStorage,applyDuplicate,pickLateDuplicateEvent,auditFor,buildEvidenceExport,classifyStatus,sha256Hex,stableStringify,validateOrder,validateEvent});
+});
+
+</script>
+<script>
+/* ClearReceipt persistent local workflow UI. No network. */
+(function(){
+  "use strict";
+  const W=window.ClearReceiptWorkflow;
+  if(!W)return;
+  const $=id=>document.getElementById(id);
+  let storage,persistent=true;
+  try{const candidate=window.localStorage;candidate.getItem(W.STORAGE_KEY);storage=candidate;}catch(e){storage=W.memoryStorage();persistent=false;}
+  const now=()=>new Date().toISOString().replace(/\.\d{3}Z$/,"Z");
+  let state=null,lastLoaded=null,lastExport=null;
+  function setText(id,value){$(id).textContent=String(value);}
+  function setErrors(errors){const a=errors||[];setText("workflowErrors",a.join(" · "));$("workflowErrors").hidden=!a.length;}
+  function showMessage(text){setText("workflowMessage",text);}
+  function saveCurrent(){
+    const r=W.saveState(storage,state);
+    if(!r.ok){setErrors(["Save failed: "+r.error+" Export evidence before closing."]);return false;}
+    return true;
+  }
+  function persistNote(){
+    setText("workflowPersistNote",persistent?"State saves in this browser (localStorage). Reload or restart to verify.":"Browser storage is unavailable. State is in memory only; use Export evidence JSON.");
+  }
+  function render(){
+    const audit=W.auditFor(state);
+    const closed=audit.rows.filter(r=>r.status==="PAID");
+    const held=audit.rows.filter(r=>r.status!=="PAID");
+    setText("workflowMode",(state.dataClass==="SYNTHETIC_DEMO"?"SYNTHETIC LOCAL WORKFLOW":"AUTHORIZED / REDACTED LOCAL WORKFLOW")+" · READ ONLY");
+    setText("workflowClosed",closed.length);
+    setText("workflowHold",held.length);
+    setText("workflowDuplicates",(state.duplicates||[]).length);
+    setText("workflowRealPaid","0");
+    setText("workflowSummary","Obligations "+state.orders.length+" · Closed "+closed.length+" · Held or refused "+held.length+" · Duplicate retries ignored "+(state.duplicates||[]).length+" · Imports "+(state.imports||[]).length+" · State source "+(lastLoaded&&lastLoaded.source?lastLoaded.source:"main")+" · Updated "+state.updatedAt);
+    setText("workflowRevision","Revision "+state.revision+" · last reconciled "+(state.lastReconciledAt||state.updatedAt));
+    $("workflowReplay").disabled=!state.lastImport;
+    $("workflowDuplicateDemo").disabled=!W.pickLateDuplicateEvent(state);
+    $("workflowReset").disabled=!(state.orders.length||state.events.length||(state.imports||[]).length);
+    const rows=$("workflowRows");rows.replaceChildren();
+    if(!audit.rows.length){const p=document.createElement("p");p.className="footnote";p.textContent="No local orders yet. Import a local JSON or CSV file, or run the clearly marked synthetic local demo.";rows.appendChild(p);}
+    for(const r of audit.rows){
+      const card=document.createElement("article");card.className="order-card";
+      const top=document.createElement("div");top.className="order-top";
+      const left=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p");h.textContent=r.id;p.textContent=r.flow==="SEP31"?"Cross-border obligation":"Redemption obligation";left.appendChild(h);left.appendChild(p);
+      const right=document.createElement("div"),amount=document.createElement("strong"),tag=document.createElement("span");amount.textContent=(r.amountMinor/100).toLocaleString("en",{style:"currency",currency:r.currency});tag.className="tag "+(r.status==="PAID"?"paid":r.status==="REVIEW"?"error":"neutral");tag.textContent=r.status+" · "+W.classifyStatus(r.status);right.appendChild(amount);right.appendChild(document.createElement("br"));right.appendChild(tag);
+      top.appendChild(left);top.appendChild(right);
+      const facts=document.createElement("div");facts.className="order-facts";
+      for(const f of ["Reference "+r.reference,"Destination "+r.destination,"Currency "+r.currency]){const s=document.createElement("span");s.className="fact";s.textContent=f;facts.appendChild(s);}
+      const why=document.createElement("p");why.className="why";why.textContent=r.why;
+      const next=document.createElement("div");next.className="next";next.textContent="Next action: "+r.next;
+      const proof=document.createElement("div");proof.className="proof";for(const pr of r.proof){const s=document.createElement("span");s.textContent=pr;proof.appendChild(s);}
+      card.appendChild(top);card.appendChild(facts);card.appendChild(why);card.appendChild(next);card.appendChild(proof);rows.appendChild(card);
+    }
+    const cl=$("workflowClosedList");cl.replaceChildren();const clh=document.createElement("p");clh.className="footnote";clh.textContent="Closed obligations ("+closed.length+"): "+(closed.length?closed.map(r=>r.id+" ["+r.proof.join(" + ")+"]").join("; "):"none");cl.appendChild(clh);
+    const imp=$("workflowImports");imp.replaceChildren();const ih=document.createElement("p");ih.className="footnote";ih.textContent="Import history ("+(state.imports||[]).length+"):";imp.appendChild(ih);
+    for(const x of (state.imports||[]).slice(-8)){const line=document.createElement("p");line.className="footnote";line.textContent=(x.id||"import")+" · "+x.importedAt+" · "+(x.sourceLabel||"local")+" · "+x.outcome+" · orders+"+x.ordersAdded+" events+"+x.eventsAdded+" duplicates="+x.duplicatesIgnored+" · hash "+String(x.packetHash||"").slice(0,16)+"…";imp.appendChild(line);}
+    const rec=$("workflowRecovery");rec.replaceChildren();const rh=document.createElement("p");rh.className="footnote";rh.textContent="Recovery log ("+(state.recoveries||[]).length+"): "+((state.recoveries||[]).length?(state.recoveries||[]).map(x=>x.kind+"@"+x.detectedAt).join("; "):"none");rec.appendChild(rh);
+    $("workflowDataClass").value=state.dataClass||"SYNTHETIC_DEMO";
+    persistNote();
+  }
+  function outcomeText(result){
+    if(!result.ok)return "Refused: "+(result.errors||[]).join(" · ")+" No state changed.";
+    const paid=result.audit?result.audit.paidCount:0;
+    if(result.outcome==="replay")return "Replay ignored (idempotent). State unchanged; closed obligations "+paid+"; real verified credits 0.";
+    if(result.outcome==="duplicate")return "Duplicate retry ignored. Closed obligations stay "+paid+"; duplicate retries "+(state.duplicates||[]).length+"; real verified credits 0.";
+    if(result.outcome==="refuse")return "Import recorded but settlement refused; review required. Closed obligations "+paid+"; real verified credits 0.";
+    if(result.outcome==="settle")return "Settled in local simulation: "+((result.audit&&result.audit.rows.filter(r=>r.status==="PAID").map(r=>r.id).join(", "))||"none")+". Closed "+paid+"; real verified credits 0.";
+    return "Reconciled and held. Closed "+paid+"; real verified credits 0.";
+  }
+  function importText(text,fileName,format){
+    setErrors([]);
+    if(!text||!String(text).trim()){setErrors(["Enter local JSON or CSV text, or choose a local file."]);return false;}
+    const opts={now:now(),format:format||undefined,fileName:fileName||null,dataClass:$("workflowDataClass").value};
+    const stage=W.stageImport(state,text,opts);
+    if(!stage.ok){setErrors(stage.errors||["Import refused."]);return false;}
+    if(stage.outcome==="replay"){showMessage("Replay ignored (idempotent). State unchanged; closed obligations "+(stage.audit?stage.audit.paidCount:0)+"; real verified credits 0.");return true;}
+    state=stage.state;lastLoaded={source:"main"};
+    if(!saveCurrent())return false;
+    const commit=W.commitImport(state,{now:now()});
+    if(!commit.ok){const rec=W.recoverState(commit.state,{now:now()});state=rec.state;lastLoaded={source:"main"};saveCurrent();render();setErrors(commit.errors||["Import could not commit; previous state recovered."]);return false;}
+    state=commit.state;lastLoaded={source:"main"};saveCurrent();render();showMessage(outcomeText(commit));
+    return true;
+  }
+  $("workflowImportText").onclick=()=>{importText($("workflowPaste").value,null,null);};
+  $("workflowFile").onchange=()=>{
+    const input=$("workflowFile"),file=input.files&&input.files[0];
+    if(!file)return;
+    setErrors([]);showMessage("Reading local file: "+file.name);
+    const reader=new FileReader();
+    reader.onload=()=>{input.value="";importText(String(reader.result||""),file.name,null);};
+    reader.onerror=()=>{input.value="";setErrors(["Could not read the local file."]);};
+    reader.readAsText(file);
+  };
+  $("workflowLoadDemo").onclick=()=>{
+    setErrors([]);setText("workflowExportInfo","Evidence export includes inputs, decisions, reasons, timestamps, hashes and the closed obligation list. Real verified credits: 0.");
+    const demo=window.ClearReceiptDemoImport;
+    if(!demo){setErrors(["Synthetic demo fixture is not embedded."]);return;}
+    state=W.createEmptyState({now:now(),dataClass:"SYNTHETIC_DEMO"});
+    const stage=W.stageImport(state,demo,{now:now(),format:"json",fileName:"local-demo-synthetic.json",dataClass:"SYNTHETIC_DEMO"});
+    if(!stage.ok){setErrors(stage.errors||["Synthetic demo import refused."]);return;}
+    state=stage.state;saveCurrent();
+    const commit=W.commitImport(state,{now:now()});
+    if(!commit.ok){setErrors(commit.errors||["Synthetic demo could not commit."]);return;}
+    state=commit.state;lastLoaded={source:"main"};saveCurrent();render();
+    showMessage("Synthetic local demo loaded: 1 fictional order, 1 origin record, 1 fictional booking. Closed 1; real verified credits 0. Click Add late duplicate to test one retry.");
+  };
+  $("workflowReplay").onclick=()=>{
+    setErrors([]);
+    if(!state.lastImport){setErrors(["No previous import to replay."]);return;}
+    const res=W.applyImport(state,state.lastImport,{now:now(),format:"object"});
+    if(!res.ok){setErrors(res.errors||["Replay refused."]);return;}
+    if(res.outcome==="replay"){showMessage("Replay ignored (idempotent). State unchanged; closed obligations "+(res.audit?res.audit.paidCount:0)+"; real verified credits 0.");return;}
+    state=res.state;lastLoaded={source:"main"};saveCurrent();render();showMessage(outcomeText(res));
+  };
+  $("workflowDuplicateDemo").onclick=()=>{
+    setErrors([]);
+    const ev=W.pickLateDuplicateEvent(state);
+    if(!ev){setErrors(["No origin event is available to duplicate."]);return;}
+    const lateAt=now();
+    const res=W.applyDuplicate(state,ev,{now:lateAt,receivedAt:lateAt});
+    if(!res.ok){setErrors(res.errors||["Duplicate replay refused."]);return;}
+    state=res.state;lastLoaded={source:"main"};saveCurrent();render();showMessage(outcomeText(res));
+  };
+  $("workflowExport").onclick=()=>{
+    setErrors([]);
+    const record=W.buildEvidenceExport(state,{now:now()});
+    lastExport=record;
+    const blob=new Blob([JSON.stringify(record,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="clearreceipt-local-evidence.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    setText("workflowExportInfo","Evidence exported: "+record.closedObligationIds.length+" closed; realPaidCount "+record.realPaidCount+"; export hash "+record.hashes.exportSha256+".");
+  };
+  $("workflowReset").onclick=()=>{
+    setErrors([]);
+    W.clearState(storage);
+    state=W.createEmptyState({now:now()});lastLoaded={source:"fresh"};saveCurrent();render();
+    showMessage("Local state cleared. A fresh local state is saved.");
+  };
+  const loaded=W.loadPersistedState(storage,{now:now()});
+  state=loaded.state;lastLoaded=loaded;
+  if(loaded.recovered||loaded.source==="backup")saveCurrent();
+  render();
+  if(loaded.recovered)showMessage("Recovered to a consistent local state: incomplete staged import discarded; last committed state kept.");
+  else if(loaded.source==="backup")showMessage("Recovered last valid local backup after unreadable main state.");
+  else if(loaded.source==="main")showMessage("Restored saved local state ("+state.orders.length+" obligations, "+state.closedObligations.length+" closed).");
+  else showMessage("No saved local state yet. Import a local JSON/CSV file or run the synthetic local demo.");
+  if(loaded.errors.length)setErrors(loaded.errors);
+  window.ClearReceiptWorkflowPage=Object.freeze({getState:()=>JSON.parse(JSON.stringify(state)),getLastExport:()=>lastExport?JSON.parse(JSON.stringify(lastExport)):null});
+})();
+
+</script>
+</body>
+</html>

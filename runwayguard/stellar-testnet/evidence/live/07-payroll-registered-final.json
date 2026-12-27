@@ -1,0 +1,9 @@
+{
+  "kind": "FINAL_RPC",
+  "txHash": "efd087fd45b75c6b69459608f0a16c79e43f345f94997a5f19c265106b9e4d8f",
+  "status": "SUCCESS",
+  "ledger": 6380323,
+  "createdAt": "1797925272",
+  "returnMetaSha256": "d2651e9ed9153986db2aa91dc4465b1aed7ac6e9b41ef2809e4481bcea22f3b0",
+  "resultSha256": "25ce5ee18517889df7e195efb5381cacc12009e45f686f0995196287fce98edd"
+}

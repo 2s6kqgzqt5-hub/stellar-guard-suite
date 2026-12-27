@@ -1,0 +1,2307 @@
+{
+  "schema": "clearreceipt.local_adjudication_cases.v1",
+  "fixtureId": "LOCAL-ADJUDICATION-36",
+  "note": "All orders and events are fictional synthetic demo data. Expected decisions are settle, refuse, hold, duplicate, replay or restart. Real verified credits must remain 0.",
+  "cases": [
+    {
+      "id": "S01",
+      "title": "Settle: pending, chain and exact booked credit",
+      "expectedDecision": "settle",
+      "expected": {
+        "closedObligationIds": [
+          "S01"
+        ],
+        "statuses": {
+          "S01": "PAID"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "S01 (first import)",
+        "orders": [
+          {
+            "id": "S01",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S01",
+            "reference": "SYN-REF-S01",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-S01"
+          }
+        ],
+        "events": [
+          {
+            "kind": "ORDER_PENDING",
+            "source": "origin",
+            "providerId": "pending-S01",
+            "at": "2026-12-26T06:01:00Z",
+            "verified": true,
+            "orderId": "S01"
+          },
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-S01",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "S01"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-S01",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "S01",
+            "reference": "SYN-REF-S01",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S01"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "S02",
+      "title": "Settle: minimal chain and exact booked credit",
+      "expectedDecision": "settle",
+      "expected": {
+        "closedObligationIds": [
+          "S02"
+        ],
+        "statuses": {
+          "S02": "PAID"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "S02 (first import)",
+        "orders": [
+          {
+            "id": "S02",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S02",
+            "reference": "SYN-REF-S02",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-S02"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-S02",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "S02"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-S02",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "S02",
+            "reference": "SYN-REF-S02",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S02"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "S03",
+      "title": "Settle: redemption burn and exact booked credit",
+      "expectedDecision": "settle",
+      "expected": {
+        "closedObligationIds": [
+          "S03"
+        ],
+        "statuses": {
+          "S03": "PAID"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "S03 (first import)",
+        "orders": [
+          {
+            "id": "S03",
+            "flow": "REDEMPTION",
+            "amountMinor": 12500,
+            "currency": "USD",
+            "destination": "SYN-RECV-S03",
+            "reference": "SYN-REF-S03",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-S03"
+          }
+        ],
+        "events": [
+          {
+            "kind": "SHARES_BURNED",
+            "source": "origin",
+            "providerId": "burn-S03",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "S03"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-S03",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "S03",
+            "reference": "SYN-REF-S03",
+            "amountMinor": 12500,
+            "currency": "USD",
+            "destination": "SYN-RECV-S03"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "S04",
+      "title": "Settle: provider completion plus chain and booked credit",
+      "expectedDecision": "settle",
+      "expected": {
+        "closedObligationIds": [
+          "S04"
+        ],
+        "statuses": {
+          "S04": "PAID"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "S04 (first import)",
+        "orders": [
+          {
+            "id": "S04",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S04",
+            "reference": "SYN-REF-S04",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-S04"
+          }
+        ],
+        "events": [
+          {
+            "kind": "ORDER_PENDING",
+            "source": "origin",
+            "providerId": "pending-S04",
+            "at": "2026-12-26T06:01:00Z",
+            "verified": true,
+            "orderId": "S04"
+          },
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-S04",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "S04"
+          },
+          {
+            "kind": "FUNDS_SENT",
+            "source": "provider",
+            "providerId": "send-S04",
+            "at": "2026-12-26T06:05:00Z",
+            "verified": true,
+            "orderId": "S04"
+          },
+          {
+            "kind": "PROVIDER_COMPLETED",
+            "source": "provider",
+            "providerId": "complete-S04",
+            "at": "2026-12-26T06:07:00Z",
+            "verified": true,
+            "orderId": "S04"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-S04",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "S04",
+            "reference": "SYN-REF-S04",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S04"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "S05",
+      "title": "Settle: two orders closed by two exact credits",
+      "expectedDecision": "settle",
+      "expected": {
+        "closedObligationIds": [
+          "S05A",
+          "S05B"
+        ],
+        "statuses": {
+          "S05A": "PAID",
+          "S05B": "PAID"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "S05 (first import)",
+        "orders": [
+          {
+            "id": "S05A",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S05A",
+            "reference": "SYN-REF-S05A",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-S05A"
+          },
+          {
+            "id": "S05B",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S05B",
+            "reference": "SYN-REF-S05B",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-S05B"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-S05A",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "S05A"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-S05A",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "S05A",
+            "reference": "SYN-REF-S05A",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S05A"
+          },
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-S05B",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "S05B"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-S05B",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "S05B",
+            "reference": "SYN-REF-S05B",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S05B"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "S06",
+      "title": "Settle: credit arrives before later origin delivery",
+      "expectedDecision": "settle",
+      "expected": {
+        "closedObligationIds": [
+          "S06"
+        ],
+        "statuses": {
+          "S06": "PAID"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "S06 (first import)",
+        "orders": [
+          {
+            "id": "S06",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S06",
+            "reference": "SYN-REF-S06",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-S06"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-S06",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "S06",
+            "reference": "SYN-REF-S06",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-S06"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "import",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "S06 origin after credit",
+            "orders": [
+              {
+                "id": "S06",
+                "flow": "SEP31",
+                "amountMinor": 10000,
+                "currency": "EUR",
+                "destination": "SYN-RECV-S06",
+                "reference": "SYN-REF-S06",
+                "createdAt": "2026-12-26T06:00:00Z",
+                "buyer": "SYN-BUYER-S06"
+              }
+            ],
+            "events": [
+              {
+                "kind": "CHAIN_CONFIRMED",
+                "source": "origin",
+                "providerId": "chain-S06",
+                "at": "2026-12-26T06:04:00Z",
+                "verified": true,
+                "orderId": "S06"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "title": "Refuse: wrong import schema and no state change",
+      "expectedDecision": "refuse",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {},
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.wrong_schema.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "orders": [
+          {
+            "id": "R01",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-R01",
+            "reference": "SYN-REF-R01",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-R01"
+          }
+        ],
+        "events": []
+      },
+      "followUp": []
+    },
+    {
+      "id": "R02",
+      "title": "Refuse: zero obligation amount and no state change",
+      "expectedDecision": "refuse",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {},
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "R02 invalid amount",
+        "orders": [
+          {
+            "id": "R02",
+            "flow": "SEP31",
+            "amountMinor": 0,
+            "currency": "EUR",
+            "destination": "SYN-RECV-R02",
+            "reference": "SYN-REF-R02",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-R02"
+          }
+        ],
+        "events": []
+      },
+      "followUp": []
+    },
+    {
+      "id": "R03",
+      "title": "Refuse: duplicate obligation reference in packet",
+      "expectedDecision": "refuse",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {},
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "R03 duplicate reference",
+        "orders": [
+          {
+            "id": "R03A",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-R03A",
+            "reference": "SYN-REF-R03A",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-R03A"
+          },
+          {
+            "id": "R03B",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-R03B",
+            "reference": "SYN-REF-R03A",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-R03B"
+          }
+        ],
+        "events": []
+      },
+      "followUp": []
+    },
+    {
+      "id": "R04",
+      "title": "Refuse: wrong credit amount leaves order in review",
+      "expectedDecision": "refuse",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "R04": "REVIEW"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "R04 (first import)",
+        "orders": [
+          {
+            "id": "R04",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-R04",
+            "reference": "SYN-REF-R04",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-R04"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-R04",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "R04"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-R04",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "R04",
+            "reference": "SYN-REF-R04",
+            "amountMinor": 10001,
+            "currency": "EUR",
+            "destination": "SYN-RECV-R04"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "R05",
+      "title": "Refuse: conflicting duplicate event key in a batch",
+      "expectedDecision": "refuse",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "R05": "AWAIT_CREDIT"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "R05 (first import)",
+        "orders": [
+          {
+            "id": "R05",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-R05",
+            "reference": "SYN-REF-R05",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-R05"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-R05",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "R05"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "import",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "R05 conflicting duplicate",
+            "orders": [],
+            "events": [
+              {
+                "kind": "CREDIT_BOOKED",
+                "source": "bank",
+                "providerId": "conflict-book",
+                "at": "2026-12-26T06:08:00Z",
+                "verified": true,
+                "orderId": "R05",
+                "reference": "SYN-REF-R05",
+                "amountMinor": 10000,
+                "currency": "EUR",
+                "destination": "SYN-RECV-R05"
+              },
+              {
+                "kind": "CREDIT_BOOKED",
+                "source": "bank",
+                "providerId": "conflict-book",
+                "at": "2026-12-26T06:08:00Z",
+                "verified": true,
+                "orderId": "R05",
+                "reference": "SYN-REF-R05",
+                "amountMinor": 9999,
+                "currency": "EUR",
+                "destination": "SYN-RECV-R05"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "title": "Refuse: wrong event source role for booked credit",
+      "expectedDecision": "refuse",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {},
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "R06 wrong source role",
+        "orders": [
+          {
+            "id": "R06",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-R06",
+            "reference": "SYN-REF-R06",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-R06"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-R06",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "R06"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "provider",
+            "providerId": "booked-R06",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "R06",
+            "reference": "SYN-REF-R06",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-R06"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "H01",
+      "title": "Hold: origin only, no booked credit",
+      "expectedDecision": "hold",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "H01": "AWAIT_CREDIT"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "H01 (first import)",
+        "orders": [
+          {
+            "id": "H01",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-H01",
+            "reference": "SYN-REF-H01",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-H01"
+          }
+        ],
+        "events": [
+          {
+            "kind": "ORDER_PENDING",
+            "source": "origin",
+            "providerId": "pending-H01",
+            "at": "2026-12-26T06:01:00Z",
+            "verified": true,
+            "orderId": "H01"
+          },
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-H01",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "H01"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "H02",
+      "title": "Hold: booked credit before origin execution",
+      "expectedDecision": "hold",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "H02": "CREDIT_BEFORE_ORIGIN"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "H02 (first import)",
+        "orders": [
+          {
+            "id": "H02",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-H02",
+            "reference": "SYN-REF-H02",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-H02"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-H02",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "H02",
+            "reference": "SYN-REF-H02",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-H02"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "H03",
+      "title": "Hold: unreferenced credit needs exact match",
+      "expectedDecision": "hold",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "H03": "NEEDS_MATCH"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "H03 (first import)",
+        "orders": [
+          {
+            "id": "H03",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-H03",
+            "reference": "SYN-REF-H03",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-H03"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-H03",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "H03"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "unref-book",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": null,
+            "reference": null,
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-H03"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "H04",
+      "title": "Hold: provider progress without origin or credit",
+      "expectedDecision": "hold",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "H04": "AWAIT_ORIGIN"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "H04 (first import)",
+        "orders": [
+          {
+            "id": "H04",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-H04",
+            "reference": "SYN-REF-H04",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-H04"
+          }
+        ],
+        "events": [
+          {
+            "kind": "ORDER_PENDING",
+            "source": "origin",
+            "providerId": "pending-H04",
+            "at": "2026-12-26T06:01:00Z",
+            "verified": true,
+            "orderId": "H04"
+          },
+          {
+            "kind": "FUNDS_SENT",
+            "source": "provider",
+            "providerId": "send-H04",
+            "at": "2026-12-26T06:05:00Z",
+            "verified": true,
+            "orderId": "H04"
+          },
+          {
+            "kind": "PROVIDER_COMPLETED",
+            "source": "provider",
+            "providerId": "complete-H04",
+            "at": "2026-12-26T06:07:00Z",
+            "verified": true,
+            "orderId": "H04"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "H05",
+      "title": "Hold: unverified credit is ignored",
+      "expectedDecision": "hold",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "H05": "AWAIT_CREDIT"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "H05 (first import)",
+        "orders": [
+          {
+            "id": "H05",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-H05",
+            "reference": "SYN-REF-H05",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-H05"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-H05",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "H05"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-H05",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": false,
+            "orderId": "H05",
+            "reference": "SYN-REF-H05",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-H05"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "H06",
+      "title": "Hold: refund reported, not a beneficiary credit",
+      "expectedDecision": "hold",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "H06": "REFUND_REPORTED"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "H06 (first import)",
+        "orders": [
+          {
+            "id": "H06",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-H06",
+            "reference": "SYN-REF-H06",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-H06"
+          }
+        ],
+        "events": [
+          {
+            "kind": "ORDER_PENDING",
+            "source": "origin",
+            "providerId": "pending-H06",
+            "at": "2026-12-26T06:01:00Z",
+            "verified": true,
+            "orderId": "H06"
+          },
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-H06",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "H06"
+          },
+          {
+            "kind": "REFUND_REPORTED",
+            "source": "provider",
+            "providerId": "refund-H06",
+            "at": "2026-12-26T06:09:00Z",
+            "verified": true,
+            "orderId": "H06"
+          }
+        ]
+      },
+      "followUp": []
+    },
+    {
+      "id": "D01",
+      "title": "Duplicate: late origin retry is ignored after settlement",
+      "expectedDecision": "duplicate",
+      "expected": {
+        "closedObligationIds": [
+          "D01"
+        ],
+        "statuses": {
+          "D01": "PAID"
+        },
+        "realPaidCount": 0,
+        "duplicateRetries": 1
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "D01 (first import)",
+        "orders": [
+          {
+            "id": "D01",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D01",
+            "reference": "SYN-REF-D01",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-D01"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-D01",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "D01"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-D01",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "D01",
+            "reference": "SYN-REF-D01",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D01"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "import",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "D01 late origin duplicate",
+            "orders": [],
+            "events": [
+              {
+                "kind": "CHAIN_CONFIRMED",
+                "source": "origin",
+                "providerId": "chain-D01",
+                "at": "2026-12-26T06:04:00Z",
+                "verified": true,
+                "orderId": "D01",
+                "receivedAt": "2026-12-26T06:18:00Z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Duplicate: late booked credit retry creates no second settlement",
+      "expectedDecision": "duplicate",
+      "expected": {
+        "closedObligationIds": [
+          "D02"
+        ],
+        "statuses": {
+          "D02": "PAID"
+        },
+        "realPaidCount": 0,
+        "duplicateRetries": 1
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "D02 (first import)",
+        "orders": [
+          {
+            "id": "D02",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D02",
+            "reference": "SYN-REF-D02",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-D02"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-D02",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "D02"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-D02",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "D02",
+            "reference": "SYN-REF-D02",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D02"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "import",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "D02 late booked duplicate",
+            "orders": [],
+            "events": [
+              {
+                "kind": "CREDIT_BOOKED",
+                "source": "bank",
+                "providerId": "booked-D02",
+                "at": "2026-12-26T06:08:00Z",
+                "verified": true,
+                "orderId": "D02",
+                "reference": "SYN-REF-D02",
+                "amountMinor": 10000,
+                "currency": "EUR",
+                "destination": "SYN-RECV-D02",
+                "receivedAt": "2026-12-26T06:19:00Z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Duplicate: repeated pending notice is ignored",
+      "expectedDecision": "duplicate",
+      "expected": {
+        "closedObligationIds": [
+          "D03"
+        ],
+        "statuses": {
+          "D03": "PAID"
+        },
+        "realPaidCount": 0,
+        "duplicateRetries": 1
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "D03 (first import)",
+        "orders": [
+          {
+            "id": "D03",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D03",
+            "reference": "SYN-REF-D03",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-D03"
+          }
+        ],
+        "events": [
+          {
+            "kind": "ORDER_PENDING",
+            "source": "origin",
+            "providerId": "pending-D03",
+            "at": "2026-12-26T06:01:00Z",
+            "verified": true,
+            "orderId": "D03"
+          },
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-D03",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "D03"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-D03",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "D03",
+            "reference": "SYN-REF-D03",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D03"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "import",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "D03 repeated pending",
+            "orders": [],
+            "events": [
+              {
+                "kind": "ORDER_PENDING",
+                "source": "origin",
+                "providerId": "pending-D03",
+                "at": "2026-12-26T06:01:00Z",
+                "verified": true,
+                "orderId": "D03",
+                "receivedAt": "2026-12-26T06:20:00Z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Duplicate: two orders keep two closures after two retries",
+      "expectedDecision": "duplicate",
+      "expected": {
+        "closedObligationIds": [
+          "D04A",
+          "D04B"
+        ],
+        "statuses": {
+          "D04A": "PAID",
+          "D04B": "PAID"
+        },
+        "realPaidCount": 0,
+        "duplicateRetries": 2
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "D04 (first import)",
+        "orders": [
+          {
+            "id": "D04A",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D04A",
+            "reference": "SYN-REF-D04A",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-D04A"
+          },
+          {
+            "id": "D04B",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D04B",
+            "reference": "SYN-REF-D04B",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-D04B"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-D04A",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "D04A"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-D04A",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "D04A",
+            "reference": "SYN-REF-D04A",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D04A"
+          },
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-D04B",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "D04B"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-D04B",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "D04B",
+            "reference": "SYN-REF-D04B",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D04B"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "import",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "D04 two duplicate credits",
+            "orders": [],
+            "events": [
+              {
+                "kind": "CREDIT_BOOKED",
+                "source": "bank",
+                "providerId": "booked-D04A",
+                "at": "2026-12-26T06:08:00Z",
+                "verified": true,
+                "orderId": "D04A",
+                "reference": "SYN-REF-D04A",
+                "amountMinor": 10000,
+                "currency": "EUR",
+                "destination": "SYN-RECV-D04A"
+              },
+              {
+                "kind": "CREDIT_BOOKED",
+                "source": "bank",
+                "providerId": "booked-D04B",
+                "at": "2026-12-26T06:08:00Z",
+                "verified": true,
+                "orderId": "D04B",
+                "reference": "SYN-REF-D04B",
+                "amountMinor": 10000,
+                "currency": "EUR",
+                "destination": "SYN-RECV-D04B",
+                "receivedAt": "2026-12-26T06:21:00Z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "Duplicate: origin and booking retries together are ignored",
+      "expectedDecision": "duplicate",
+      "expected": {
+        "closedObligationIds": [
+          "D05"
+        ],
+        "statuses": {
+          "D05": "PAID"
+        },
+        "realPaidCount": 0,
+        "duplicateRetries": 2
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "D05 (first import)",
+        "orders": [
+          {
+            "id": "D05",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D05",
+            "reference": "SYN-REF-D05",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-D05"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-D05",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "D05"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-D05",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "D05",
+            "reference": "SYN-REF-D05",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D05"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "import",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "D05 duplicate pair",
+            "orders": [],
+            "events": [
+              {
+                "kind": "CHAIN_CONFIRMED",
+                "source": "origin",
+                "providerId": "chain-D05",
+                "at": "2026-12-26T06:04:00Z",
+                "verified": true,
+                "orderId": "D05",
+                "receivedAt": "2026-12-26T06:22:00Z"
+              },
+              {
+                "kind": "CREDIT_BOOKED",
+                "source": "bank",
+                "providerId": "booked-D05",
+                "at": "2026-12-26T06:08:00Z",
+                "verified": true,
+                "orderId": "D05",
+                "reference": "SYN-REF-D05",
+                "amountMinor": 10000,
+                "currency": "EUR",
+                "destination": "SYN-RECV-D05",
+                "receivedAt": "2026-12-26T06:23:00Z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Duplicate: repeated provider completion after settlement is ignored",
+      "expectedDecision": "duplicate",
+      "expected": {
+        "closedObligationIds": [
+          "D06"
+        ],
+        "statuses": {
+          "D06": "PAID"
+        },
+        "realPaidCount": 0,
+        "duplicateRetries": 1
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "D06 (first import)",
+        "orders": [
+          {
+            "id": "D06",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D06",
+            "reference": "SYN-REF-D06",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-D06"
+          }
+        ],
+        "events": [
+          {
+            "kind": "ORDER_PENDING",
+            "source": "origin",
+            "providerId": "pending-D06",
+            "at": "2026-12-26T06:01:00Z",
+            "verified": true,
+            "orderId": "D06"
+          },
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-D06",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "D06"
+          },
+          {
+            "kind": "PROVIDER_COMPLETED",
+            "source": "provider",
+            "providerId": "complete-D06",
+            "at": "2026-12-26T06:07:00Z",
+            "verified": true,
+            "orderId": "D06"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-D06",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "D06",
+            "reference": "SYN-REF-D06",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-D06"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "import",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "D06 repeated provider complete",
+            "orders": [],
+            "events": [
+              {
+                "kind": "PROVIDER_COMPLETED",
+                "source": "provider",
+                "providerId": "complete-D06",
+                "at": "2026-12-26T06:07:00Z",
+                "verified": true,
+                "orderId": "D06",
+                "receivedAt": "2026-12-26T06:24:00Z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P01",
+      "title": "Replay: exact settled packet is idempotent",
+      "expectedDecision": "replay",
+      "expected": {
+        "closedObligationIds": [
+          "P01"
+        ],
+        "statuses": {
+          "P01": "PAID"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "P01 (first import)",
+        "orders": [
+          {
+            "id": "P01",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P01",
+            "reference": "SYN-REF-P01",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-P01"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-P01",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "P01"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-P01",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "P01",
+            "reference": "SYN-REF-P01",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P01"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "replay"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "Replay: exact order-only packet is idempotent",
+      "expectedDecision": "replay",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "P02": "AWAIT_ORIGIN"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "P02 (first import)",
+        "orders": [
+          {
+            "id": "P02",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P02",
+            "reference": "SYN-REF-P02",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-P02"
+          }
+        ],
+        "events": []
+      },
+      "followUp": [
+        {
+          "op": "replay"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Replay: exact origin-only packet is idempotent",
+      "expectedDecision": "replay",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "P03": "AWAIT_CREDIT"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "P03 (first import)",
+        "orders": [
+          {
+            "id": "P03",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P03",
+            "reference": "SYN-REF-P03",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-P03"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-P03",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "P03"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "replay"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Replay: exact multi-order settled packet is idempotent",
+      "expectedDecision": "replay",
+      "expected": {
+        "closedObligationIds": [
+          "P04A",
+          "P04B"
+        ],
+        "statuses": {
+          "P04A": "PAID",
+          "P04B": "PAID"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "P04 (first import)",
+        "orders": [
+          {
+            "id": "P04A",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P04A",
+            "reference": "SYN-REF-P04A",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-P04A"
+          },
+          {
+            "id": "P04B",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P04B",
+            "reference": "SYN-REF-P04B",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-P04B"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-P04A",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "P04A"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-P04A",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "P04A",
+            "reference": "SYN-REF-P04A",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P04A"
+          },
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-P04B",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "P04B"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-P04B",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "P04B",
+            "reference": "SYN-REF-P04B",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P04B"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "replay"
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "Replay: exact refund packet is idempotent",
+      "expectedDecision": "replay",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "P05": "REFUND_REPORTED"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "P05 (first import)",
+        "orders": [
+          {
+            "id": "P05",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P05",
+            "reference": "SYN-REF-P05",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-P05"
+          }
+        ],
+        "events": [
+          {
+            "kind": "ORDER_PENDING",
+            "source": "origin",
+            "providerId": "pending-P05",
+            "at": "2026-12-26T06:01:00Z",
+            "verified": true,
+            "orderId": "P05"
+          },
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-P05",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "P05"
+          },
+          {
+            "kind": "REFUND_REPORTED",
+            "source": "provider",
+            "providerId": "refund-P05",
+            "at": "2026-12-26T06:09:00Z",
+            "verified": true,
+            "orderId": "P05"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "replay"
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "Replay: original packet remains idempotent after a duplicate",
+      "expectedDecision": "replay",
+      "expected": {
+        "closedObligationIds": [
+          "P06"
+        ],
+        "statuses": {
+          "P06": "PAID"
+        },
+        "realPaidCount": 0,
+        "duplicateRetries": 1
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "P06 (first import)",
+        "orders": [
+          {
+            "id": "P06",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P06",
+            "reference": "SYN-REF-P06",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-P06"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-P06",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "P06"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-P06",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "P06",
+            "reference": "SYN-REF-P06",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-P06"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "import",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "P06 late duplicate",
+            "orders": [],
+            "events": [
+              {
+                "kind": "CHAIN_CONFIRMED",
+                "source": "origin",
+                "providerId": "chain-P06",
+                "at": "2026-12-26T06:04:00Z",
+                "verified": true,
+                "orderId": "P06",
+                "receivedAt": "2026-12-26T06:25:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "op": "replay"
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "title": "Restart: settled state survives storage round trip",
+      "expectedDecision": "restart",
+      "expected": {
+        "closedObligationIds": [
+          "T01"
+        ],
+        "statuses": {
+          "T01": "PAID"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "T01 (first import)",
+        "orders": [
+          {
+            "id": "T01",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-T01",
+            "reference": "SYN-REF-T01",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-T01"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-T01",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "T01"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-T01",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "T01",
+            "reference": "SYN-REF-T01",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-T01"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "restart"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "title": "Restart: held origin-only state survives storage round trip",
+      "expectedDecision": "restart",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "T02": "AWAIT_CREDIT"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "T02 (first import)",
+        "orders": [
+          {
+            "id": "T02",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-T02",
+            "reference": "SYN-REF-T02",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-T02"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-T02",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "T02"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "restart"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "title": "Restart: order-only state survives storage round trip",
+      "expectedDecision": "restart",
+      "expected": {
+        "closedObligationIds": [],
+        "statuses": {
+          "T03": "AWAIT_ORIGIN"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "T03 (first import)",
+        "orders": [
+          {
+            "id": "T03",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-T03",
+            "reference": "SYN-REF-T03",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-T03"
+          }
+        ],
+        "events": []
+      },
+      "followUp": [
+        {
+          "op": "restart"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "title": "Restart: interrupted staged import is discarded on reload",
+      "expectedDecision": "restart",
+      "expected": {
+        "closedObligationIds": [
+          "T04A"
+        ],
+        "statuses": {
+          "T04A": "PAID"
+        },
+        "realPaidCount": 0,
+        "recoveredInterrupted": true
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "T04 (first import)",
+        "orders": [
+          {
+            "id": "T04A",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-T04A",
+            "reference": "SYN-REF-T04A",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-T04A"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-T04A",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "T04A"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-T04A",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "T04A",
+            "reference": "SYN-REF-T04A",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-T04A"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "stageInterrupted",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "T04 interrupted second import",
+            "orders": [
+              {
+                "id": "T04B",
+                "flow": "SEP31",
+                "amountMinor": 10000,
+                "currency": "EUR",
+                "destination": "SYN-RECV-T04B",
+                "reference": "SYN-REF-T04B",
+                "createdAt": "2026-12-26T06:00:00Z",
+                "buyer": "SYN-BUYER-T04B"
+              }
+            ],
+            "events": [
+              {
+                "kind": "CHAIN_CONFIRMED",
+                "source": "origin",
+                "providerId": "chain-T04B",
+                "at": "2026-12-26T06:04:00Z",
+                "verified": true,
+                "orderId": "T04B"
+              },
+              {
+                "kind": "CREDIT_BOOKED",
+                "source": "bank",
+                "providerId": "booked-T04B",
+                "at": "2026-12-26T06:08:00Z",
+                "verified": true,
+                "orderId": "T04B",
+                "reference": "SYN-REF-T04B",
+                "amountMinor": 10000,
+                "currency": "EUR",
+                "destination": "SYN-RECV-T04B"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "title": "Restart: saved state continues with a second settled order",
+      "expectedDecision": "restart",
+      "expected": {
+        "closedObligationIds": [
+          "T05A",
+          "T05B"
+        ],
+        "statuses": {
+          "T05A": "PAID",
+          "T05B": "PAID"
+        },
+        "realPaidCount": 0
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "T05 (first import)",
+        "orders": [
+          {
+            "id": "T05A",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-T05A",
+            "reference": "SYN-REF-T05A",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-T05A"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-T05A",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "T05A"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-T05A",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "T05A",
+            "reference": "SYN-REF-T05A",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-T05A"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "restart"
+        },
+        {
+          "op": "import",
+          "packet": {
+            "schema": "clearreceipt.local_import.v1",
+            "dataClass": "SYNTHETIC_DEMO",
+            "sourceLabel": "T05 second order after restart",
+            "orders": [
+              {
+                "id": "T05B",
+                "flow": "SEP31",
+                "amountMinor": 10000,
+                "currency": "EUR",
+                "destination": "SYN-RECV-T05B",
+                "reference": "SYN-REF-T05B",
+                "createdAt": "2026-12-26T06:00:00Z",
+                "buyer": "SYN-BUYER-T05B"
+              }
+            ],
+            "events": [
+              {
+                "kind": "CHAIN_CONFIRMED",
+                "source": "origin",
+                "providerId": "chain-T05B",
+                "at": "2026-12-26T06:04:00Z",
+                "verified": true,
+                "orderId": "T05B"
+              },
+              {
+                "kind": "CREDIT_BOOKED",
+                "source": "bank",
+                "providerId": "booked-T05B",
+                "at": "2026-12-26T06:08:00Z",
+                "verified": true,
+                "orderId": "T05B",
+                "reference": "SYN-REF-T05B",
+                "amountMinor": 10000,
+                "currency": "EUR",
+                "destination": "SYN-RECV-T05B"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "Restart: corrupt main state restores last valid backup",
+      "expectedDecision": "restart",
+      "expected": {
+        "closedObligationIds": [
+          "T06"
+        ],
+        "statuses": {
+          "T06": "PAID"
+        },
+        "realPaidCount": 0,
+        "backupRestored": true
+      },
+      "packet": {
+        "schema": "clearreceipt.local_import.v1",
+        "dataClass": "SYNTHETIC_DEMO",
+        "sourceLabel": "T06 (first import)",
+        "orders": [
+          {
+            "id": "T06",
+            "flow": "SEP31",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-T06",
+            "reference": "SYN-REF-T06",
+            "createdAt": "2026-12-26T06:00:00Z",
+            "buyer": "SYN-BUYER-T06"
+          }
+        ],
+        "events": [
+          {
+            "kind": "CHAIN_CONFIRMED",
+            "source": "origin",
+            "providerId": "chain-T06",
+            "at": "2026-12-26T06:04:00Z",
+            "verified": true,
+            "orderId": "T06"
+          },
+          {
+            "kind": "CREDIT_BOOKED",
+            "source": "bank",
+            "providerId": "booked-T06",
+            "at": "2026-12-26T06:08:00Z",
+            "verified": true,
+            "orderId": "T06",
+            "reference": "SYN-REF-T06",
+            "amountMinor": 10000,
+            "currency": "EUR",
+            "destination": "SYN-RECV-T06"
+          }
+        ]
+      },
+      "followUp": [
+        {
+          "op": "restartCorrupt"
+        }
+      ]
+    }
+  ]
+}

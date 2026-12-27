@@ -1,0 +1,108 @@
+{
+  "schema": "clearreceipt.local_decision_record.v1",
+  "generatedBy": "local-decision-record.js",
+  "deterministic": true,
+  "fixture": "local-decision-demo.fixture.json",
+  "fixtureSha256": "d080a62d45ba9daf03c59a45558291104de62a9960f040f8abe0f92ed63308af",
+  "fixtureId": "LOCAL-DECISION-001",
+  "rule": "one booked credit closes exactly one obligation",
+  "input": {
+    "expectedOrderCount": 1,
+    "expectedOrder": {
+      "id": "DEMO-SEP31-001",
+      "flow": "SEP31",
+      "amountMinor": 10000,
+      "currency": "EUR",
+      "destination": "FICTIONAL-RECEIVER-001",
+      "reference": "FICTIONAL-EXT-001",
+      "createdAt": "2026-12-26T06:19:00Z"
+    },
+    "captureOriginPacketCount": 1,
+    "captureOrigin": {
+      "operationId": "27695959169351681",
+      "transactionHash": "37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4",
+      "ledger": 6448468,
+      "ledgerHash": "bc9c21f6826256e11d3ff71d0dd7ad006bab999c76b9084c43e77aed864f093e",
+      "capturedAt": "2026-12-26T06:20:19Z"
+    },
+    "fictionalBookingCount": 1,
+    "lateDuplicateCount": 1,
+    "retryCount": 1
+  },
+  "simulation": {
+    "simulatedDecision": "PAID",
+    "simulatedPaidObligations": 1,
+    "closedObligationIds": [
+      "DEMO-SEP31-001"
+    ],
+    "originProofCount": 1,
+    "repeatedOriginDeliveries": 1,
+    "retryCount": 1,
+    "fictionalBookingCount": 1,
+    "realPaidCount": 0,
+    "actualExternalCreditVerified": false,
+    "proof": [
+      "bank:synthetic-bank-booking-001",
+      "origin:stellar-testnet:27695959169351681"
+    ],
+    "fictionalBooking": {
+      "providerId": "synthetic-bank-booking-001",
+      "at": "2026-12-26T07:20:00Z",
+      "receivedAt": "2026-12-26T07:20:00Z",
+      "verified": true
+    },
+    "lateDuplicate": {
+      "providerId": "stellar-testnet:27695959169351681",
+      "at": "2026-12-26T06:20:00Z",
+      "receivedAt": "2026-12-26T08:21:19Z",
+      "duplicate": true
+    },
+    "events": [
+      {
+        "kind": "CHAIN_CONFIRMED",
+        "source": "origin",
+        "providerId": "stellar-testnet:27695959169351681",
+        "orderId": "DEMO-SEP31-001",
+        "at": "2026-12-26T06:20:00Z",
+        "receivedAt": "2026-12-26T06:20:19Z",
+        "verified": true
+      },
+      {
+        "kind": "CREDIT_BOOKED",
+        "source": "bank",
+        "providerId": "synthetic-bank-booking-001",
+        "orderId": "DEMO-SEP31-001",
+        "at": "2026-12-26T07:20:00Z",
+        "receivedAt": "2026-12-26T07:20:00Z",
+        "verified": true
+      },
+      {
+        "kind": "CHAIN_CONFIRMED",
+        "source": "origin",
+        "providerId": "stellar-testnet:27695959169351681",
+        "orderId": "DEMO-SEP31-001",
+        "at": "2026-12-26T06:20:00Z",
+        "receivedAt": "2026-12-26T08:21:19Z",
+        "verified": true
+      }
+    ]
+  },
+  "decision": {
+    "ruleSatisfied": true,
+    "closedObligationIds": [
+      "DEMO-SEP31-001"
+    ],
+    "closedOneOfOne": true,
+    "nonClosedObligations": 0,
+    "duplicateDeliveriesDeduplicated": 1,
+    "retryCount": 1,
+    "realPaidCount": 0,
+    "actualExternalCreditVerified": false,
+    "simulatedPaidCount": 1,
+    "simulatedDecision": "PAID"
+  },
+  "boundaries": [
+    "Local fictional simulation only. No real USDC, SDP, SEP-31 settlement, bank credit, wallet, network or chain call.",
+    "Actual external verified credit count is 0; the fictional booking is simulation-only."
+  ]
+}

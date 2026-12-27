@@ -1,0 +1,36 @@
+{
+  "kind": "INDEPENDENT_UNSIGNED_READ",
+  "ledger": 6380530,
+  "value": {
+    "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "bills": [
+      {
+        "amount": "6000000000",
+        "due": "1797925797",
+        "id": 1,
+        "paid": true,
+        "payee": "GA62W2A4S5ES5G2BG6RGZNMK5QCVZ7ZBRZGRLB3PTKEWMYECPYZ6QHRB"
+      },
+      {
+        "amount": "3000000000",
+        "due": "1797925797",
+        "id": 2,
+        "paid": true,
+        "payee": "GA62W2A4S5ES5G2BG6RGZNMK5QCVZ7ZBRZGRLB3PTKEWMYECPYZ6QHRB"
+      },
+      {
+        "amount": "990000000",
+        "due": "1797925797",
+        "id": 3,
+        "paid": true,
+        "payee": "GA62W2A4S5ES5G2BG6RGZNMK5QCVZ7ZBRZGRLB3PTKEWMYECPYZ6QHRB"
+      }
+    ],
+    "buffer": "500000000",
+    "horizon": "604800",
+    "max_assets": "4000000000",
+    "owner": "GA4YYUXETZ6SUB4NHUPZL6VQKUGDV73YQ42RRZGF2FETSEGFZYAPN7OS",
+    "rev": "9",
+    "vault": "CCLV4H7WTLJQ7ATLHBBQV2WW3OINF3FOY5XZ7VPHZO7NH3D2ZS4GFSF6"
+  }
+}

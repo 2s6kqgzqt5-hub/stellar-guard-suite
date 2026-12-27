@@ -1,0 +1,34 @@
+# Stellar Guard Suite
+
+Three runnable, independently testable browser workbenches, plus the actual archived RunwayGuard Stellar testnet contract source. No login, wallet, account or installation is required to open the web user interface.
+
+## Try the products
+Open the published site when available, or clone this repository and run `python -m http.server 8000` at its root, then open http://localhost:8000/ . Each product is independently accessible from the index. Files are self-contained. Use only synthetic data; evidence examples are archived public testnet or explicitly fictional.
+
+- **RunwayGuard**: add a bill and reserve floor, try an allocation, save and restore evidence. Historical on-chain contract source in `runwayguard/stellar-testnet/contracts/src/lib.rs`, Cargo files, scoped authorization tests, WASM and public receipts; `LIVE_RESULT.html` shows historical testnet execution. The browser tool is not a wallet signer.
+- **ClearReceipt**: load the example or your own workflow test data and distinguish origin proof from separately booked receiving-side credit. Public testnet origin is historical; fictional receiving-side credit remains synthetic.
+- **SwapProof Lab**: inspect your own normalized trace and the archived public Horizon path; distinguish quote, preparation, final state and independent receipt. No live swap or authenticated Soroswap integration.
+
+## Reproduce the builds and tests
+Requires Node 22+ and Python 3. Build commands use no external packages. From repository root:
+
+    cd runwayguard
+    python build.py
+    node --test verify.test.js local-workflow.test.js
+    cd stellar-testnet
+    node --test test/workflow.test.mjs
+    node scripts/verify-live.mjs
+    cd ../../clearreceipt
+    node build.js
+    node --test test.js integration-test.js integration-ui-test.js ui-dom-test.js workflow-test.js workflow-ui-test.js
+    cd ../swapproof
+    node build.js
+    node --test test.js public-path.test.js ui-smoke.js local-workflow.test.js
+
+On December 27, 2026, all staged builds ran locally from their clean source directories: 39 RunwayGuard local tests, 13 historical reference tests, 103 ClearReceipt tests, 91 SwapProof tests = 246 passing, none skipped. The archive verifier also passed. The original reference test paths were corrected using fileURLToPath and the platform temporary directory, fixing Windows paths with spaces without changing the tested behavior.
+
+Rust/Soroban source and its archived WASM are provided for inspection; a fresh Rust build was not run on this Windows machine because the Rust toolchain is absent. The historical testnet transaction receipts are separate from the current browser tests. No production security audit, new wallet action, contest entry or financial results are claimed. See individual product READMEs for mechanism, source evidence, limitations and examples. Reference runner is archived evidence only; do not run against old test identities.
+
+## Release boundary
+This repository provides actual working browser tools for review and reproducible tests, not proof that all requirements of a particular hackathon have been met. A separate acceptance round must verify any required live integration and the exact contest submission criteria. No private information, keys, real wallet funds or live transaction submission is included.
+

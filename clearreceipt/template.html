@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ClearReceipt — Settlement evidence desk</title>
+<style>
+:root{color-scheme:dark;--bg:#080f18;--panel:#101e2d;--panel2:#142538;--line:#264054;--text:#ebf3f8;--muted:#9cb3c4;--aqua:#50dcb7;--blue:#8cbfff;--amber:#ffcb78;--red:#ff969b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 88% 0%,#123045 0,transparent 43%),var(--bg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
+header{border-bottom:1px solid var(--line);background:#0a1420d9;display:flex;align-items:center;justify-content:space-between;padding:16px max(18px,calc((100vw - 1400px)/2));gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.035em;font-size:21px}.mark{position:relative;width:36px;height:36px;border:1px solid #63e7c4;background:#173b37;border-radius:11px;display:grid;place-items:center;color:#75f0cd;font-size:22px}
+header small{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block}.badge{font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--aqua);border:1px solid #377f6e;padding:6px 10px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+main{max-width:1440px;margin:auto;padding:26px 26px 64px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,45px);line-height:1.1;font-weight:760;letter-spacing:-.05em;max-width:800px}
+h1 span{color:var(--aqua)}.hero{display:flex;justify-content:space-between;align-items:end;gap:22px;margin:12px 0 25px}.hero p{color:var(--muted);max-width:700px;font-size:15px;margin-top:11px}.mini{color:var(--blue);font-size:12px;max-width:245px;line-height:1.5;border-left:2px solid var(--blue);padding-left:12px}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua)}.grid{display:grid;grid-template-columns:minmax(270px,1fr) minmax(0,3fr);gap:16px;align-items:start}
+.panel{background:linear-gradient(145deg,#132334,#0e1b29);border:1px solid var(--line);border-radius:15px;overflow:hidden}.head{padding:17px 18px;border-bottom:1px solid var(--line)}.head h2{font-size:17px;letter-spacing:-.015em}.head p{font-size:12px;color:var(--muted);margin-top:3px}.body{padding:17px 18px}.list{max-height:565px;overflow:auto;scrollbar-width:thin;padding:7px 8px 10px}.case-btn{min-height:44px;display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;margin:0 0 5px;padding:11px 10px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--text);cursor:pointer;font:inherit;gap:10px}.case-btn:hover,.case-btn:focus-visible{background:#1b3041;outline:2px solid #87d9c8;outline-offset:-2px}.case-btn.active{border-color:#3d8a79;background:#183c39;color:#dffff4}.case-btn strong{display:block;font-size:13px}.case-btn small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.arrow{font-size:18px;color:#a7c2d0}.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.btn{min-height:44px;cursor:pointer;border:1px solid #456274;background:#1a3044;color:var(--text);padding:9px 13px;font-size:13px;font-weight:700;border-radius:8px}.btn:hover,.btn:focus-visible{outline:2px solid #87d9c8;outline-offset:2px}.btn.primary{background:var(--aqua);color:#092621;border-color:var(--aqua)}.btn.secondary{border-color:#527285}.btn:disabled{opacity:.45;cursor:not-allowed;outline:none}.steps span{margin-left:auto;font-size:12px;color:var(--muted)}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.kpi{background:#0a1522;border:1px solid var(--line);border-radius:10px;padding:12px}.kpi small{display:block;color:var(--muted);font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}.kpi b{color:var(--text);font-variant-numeric:tabular-nums;font-size:25px;letter-spacing:-.04em;display:block;margin-top:3px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 17px}.compare{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#101e2d}.compare small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.compare b{display:block;font-size:20px;margin:2px 0;color:var(--aqua)}.compare p{font-size:12px;color:var(--muted)}.compare.caution{border-color:#795b36;background:#2a2118}.compare.caution b{color:var(--amber)}
+details{padding:14px 0 0}summary{cursor:pointer;font-weight:700;color:var(--blue)}details p,details li{color:var(--muted);font-size:13px;line-height:1.6}
+.cards{display:grid;gap:10px}.order-card{background:#0c1723;border:1px solid var(--line);border-radius:11px;padding:15px}.order-top{display:flex;align-items:start;justify-content:space-between;gap:8px}.order-top h3{font-size:15px;letter-spacing:.02em;color:#ebf3f8}.order-top p{color:var(--muted);font-size:11px}.order-top strong{font-size:22px;color:var(--text);letter-spacing:-.04em}.tag{font-weight:750;font-size:10px;letter-spacing:.04em;text-transform:uppercase;display:inline-block;border-radius:7px;padding:5px 8px;border:1px solid #7c6240;color:var(--amber);background:#3a2b1a;margin-top:6px}
+.tag.paid{border-color:#3a9380;color:var(--aqua);background:#163a34}.tag.error{border-color:#a85256;color:var(--red);background:#40242d}.tag.neutral{border-color:#426582;background:#1a3145;color:var(--blue)}
+.order-facts{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--muted);margin:12px 0}.fact{display:block;border-radius:5px;padding:3px 7px;background:#13283a;overflow-wrap:anywhere}.why{color:var(--text);font-size:13px;margin-bottom:8px}.next{padding:10px 11px;background:#152a3c;border-left:2px solid var(--blue);font-size:12px;color:#c6deed;line-height:1.4;border-radius:4px}.proof{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.proof span{word-break:break-all;color:#9ebdcc;font:10px ui-monospace,Consolas,monospace;background:#172a36;border:1px solid #27485b;padding:3px 5px;border-radius:4px}
+.timeline{padding:4px 0 0;margin:0;list-style:none}.event{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:start;gap:9px;padding:10px 0;border-bottom:1px solid #20394c}.event:last-child{border-bottom:0}.dot{width:11px;height:11px;background:var(--aqua);border-radius:50%;margin-top:5px;border:2px solid #143d34}.dot.bank{background:var(--blue);border-color:#183f56}.dot.warning{background:var(--amber);border-color:#554021}.event strong{font-size:13px}.event small{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.event time{color:var(--muted);font-size:11px;white-space:nowrap}.footnote{font-size:11px;color:var(--muted);margin-top:8px}.alerts{border:1px solid #7c6240;background:#33291e;border-radius:8px;padding:9px 12px;font-size:12px;color:var(--amber);margin:10px 0}.alerts[hidden]{display:none}
+footer{margin-top:24px;padding:15px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}footer strong{color:var(--text)}a{color:#a3ceff}#checks{margin-top:8px}.sep{border-top:1px solid var(--line);margin:16px 0}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.grid>section{grid-row:1}.grid>aside{grid-row:2}.list{max-height:220px}.hero{display:block}.mini{margin-top:13px;max-width:100%}}
+@media(max-width:600px){main{padding:16px 12px 40px}.body,.head{padding:12px}.summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi{padding:8px}.kpi b{font-size:20px}.comparison{grid-template-columns:1fr}.steps span{margin-left:0}.brand{font-size:18px}header{padding:12px}.badge{font-size:9px}.hero{margin-bottom:16px}.event{grid-template-columns:12px 1fr}.event time{grid-column:2}.order-top strong{font-size:18px}}
+.integration{margin:0 0 16px;border-color:#398b78}.int-top{display:flex;align-items:start;justify-content:space-between;gap:15px}.int-top h2{font-size:20px;margin-top:2px}.int-mode{font-size:11px;color:var(--aqua);letter-spacing:.1em;font-weight:800;margin-bottom:8px}.int-grid{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:10px}.int-kpi{padding:12px;border:1px solid var(--line);background:#0a1522;border-radius:10px;min-width:0}.int-kpi small{display:block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700}.int-value{display:block;font-size:clamp(14px,1.9vw,21px);margin-top:5px;line-height:1.2;overflow-wrap:anywhere;color:var(--text)}.int-value.good{color:var(--aqua)}.int-value.amber{color:var(--amber)}.int-value.danger{color:var(--red)}.int-proof{font:12px/1.5 ui-monospace,Consolas,monospace;margin-top:12px;color:var(--blue);overflow-wrap:anywhere}.int-import{margin-top:8px}.int-import label{display:block;margin-top:10px}.int-import textarea{color:var(--text);font:12px/1.5 ui-monospace,Consolas,monospace;background:#0a1522;border:1px solid var(--line);border-radius:8px;width:100%;padding:10px;margin-top:5px;resize:vertical}#integrationNotice{font-weight:700}.workflow{margin:0 0 16px;border-color:#3f7892}.workflow select{width:100%;max-width:520px;min-height:42px;color:var(--text);background:#0a1522;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;margin-top:5px}.workflow input[type=file]{display:block;width:100%;max-width:520px;color:var(--text);background:#0a1522;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:5px;font:13px inherit}.workflow .int-import textarea{max-width:100%}@media(max-width:800px){.int-grid{grid-template-columns:1fr 1fr}.int-top{flex-direction:column}.int-top .badge{align-self:start}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark" aria-hidden="true">✓</div><div>ClearReceipt<small>Settlement evidence desk</small></div></div><span class="badge">● Offline review</span></header>
+<main>
+ <noscript><div class="alerts" role="alert">This offline demo requires JavaScript. No evidence was evaluated and no payment status can be inferred.</div></noscript>
+ <div class="hero"><div><span class="eyebrow">Creative Build Team 2 · Stellar ecosystem prototype</span><h1>Execution is not the same as <span>cash received.</span></h1><p>See why a burn, transaction hash or provider's “complete” status is insufficient for a conservative support desk. Replay fictional events, then close a payment only when the exact booked receipt is present.</p></div><p class="mini">Start with the preloaded case. Click <strong>Try late-credit case</strong>, then <strong>Add final booked credit</strong>, to see what an exact matching receipt changes. No wallet, account or setup.</p></div>
+ <section class="panel workflow" aria-label="Local persistent read-only reconciliation workflow">
+  <div class="head"><div class="int-top"><div><span class="eyebrow">Local read-only workflow · persistent</span><h2>Import orders. Reconcile. Keep the evidence.</h2><p>Load local JSON or CSV buyer/order records. Decisions use exact origin plus one booked credit. State survives reload and browser restart in this browser. No network, server or real money.</p></div><span class="badge">Local only · no network</span></div></div>
+  <div class="body">
+   <div class="int-mode" id="workflowMode" aria-live="polite">NOT EVALUATED</div>
+   <div class="int-grid">
+    <div class="int-kpi"><small>Closed obligations</small><b class="int-value" id="workflowClosed">—</b></div>
+    <div class="int-kpi"><small>Held or refused</small><b class="int-value" id="workflowHold">—</b></div>
+    <div class="int-kpi"><small>Duplicate retries ignored</small><b class="int-value" id="workflowDuplicates">—</b></div>
+    <div class="int-kpi"><small>Real verified credits</small><b class="int-value" id="workflowRealPaid">0</b></div>
+   </div>
+   <p class="int-proof" id="workflowSummary"></p>
+   <div class="alerts" id="workflowMessage" role="status"></div><div class="alerts" id="workflowErrors" role="alert" hidden></div>
+   <div class="steps"><button class="btn primary" id="workflowLoadDemo">Run synthetic local demo</button><button class="btn" id="workflowReplay">Replay last import</button><button class="btn" id="workflowDuplicateDemo">Add late duplicate</button><button class="btn secondary" id="workflowExport">Export evidence JSON</button><button class="btn secondary" id="workflowReset">Clear local state</button><span id="workflowRevision" aria-live="polite"></span></div>
+   <div class="int-import">
+    <label for="workflowDataClass" class="footnote">Data class for CSV or unmarked import</label>
+    <select id="workflowDataClass"><option value="SYNTHETIC_DEMO">Synthetic demo (fictional records)</option><option value="AUTHORIZED_REDACTED">Authorized / redacted buyer record</option></select>
+    <label for="workflowFile" class="footnote">Import local JSON or CSV file (no network)</label>
+    <input type="file" id="workflowFile" accept=".json,.csv,application/json,text/csv">
+    <label for="workflowPaste" class="footnote">Or paste local JSON / CSV text</label>
+    <textarea id="workflowPaste" spellcheck="false" rows="5" placeholder="Paste local JSON (clearreceipt.local_import.v1) or CSV order rows..."></textarea>
+    <div class="steps"><button class="btn" id="workflowImportText">Import pasted JSON/CSV</button><span class="footnote" id="workflowPersistNote">State saves in this browser. Reload or restart to verify.</span></div>
+   </div>
+   <div id="workflowRows" class="cards" aria-live="polite"></div>
+   <details><summary>Closed obligations, import history and recovery</summary><div id="workflowClosedList"></div><div id="workflowImports"></div><div id="workflowRecovery"></div></details>
+   <p class="footnote" id="workflowExportInfo">Evidence export includes inputs, decisions, reasons, timestamps, hashes and the closed obligation list. Real verified credits: 0.</p>
+  </div>
+ </section>
+ <section class="panel integration" aria-label="Public Stellar testnet source integration">
+  <div class="head"><div class="int-top"><div><span class="eyebrow">Integration evidence · public Stellar testnet</span><h2>One real chain receipt. No real bank credit.</h2><p>The four recorded Horizon reads agree on one transfer, its transaction and closed ledger. The local reconciliation policy still waits for the beneficiary record.</p></div><span class="badge">Testnet · read only</span></div></div>
+  <div class="body">
+   <div class="int-mode" id="integrationMode" aria-live="polite">NOT EVALUATED</div>
+   <div class="int-grid">
+    <div class="int-kpi"><small>Origin observation</small><b class="int-value" id="integrationOrigin">—</b></div>
+    <div class="int-kpi"><small>Review decision</small><b class="int-value" id="integrationDecision">—</b></div>
+    <div class="int-kpi"><small>Actual external credits verified</small><b class="int-value" id="integrationRealPaid">—</b></div>
+    <div class="int-kpi"><small>Repeated origin deliveries</small><b class="int-value" id="integrationDuplicates">—</b></div>
+   </div>
+   <p class="int-proof" id="integrationProof"></p><p class="footnote" id="integrationDetail"></p>
+   <div class="alerts" id="integrationNotice" role="status"></div><div class="alerts" id="integrationErrors" role="alert" hidden></div>
+   <div class="steps"><button class="btn primary" id="integrationLoad">Reset to captured testnet proof</button><button class="btn" id="integrationRetry">Replay late duplicate</button><button class="btn secondary" id="integrationBooked">Add fictional booked credit</button><button class="btn secondary" id="integrationExport">Export source review JSON</button></div>
+   <details class="int-import"><summary>Review your own public testnet packet (offline, untrusted)</summary><p>Paste only the minimal schema with testnet addresses and fictional recipient aliases. Never paste customer, wallet-secret or bank data. Matching structure does not authenticate the source; imported records cannot close a payment.</p>
+    <div class="steps"><button class="btn" id="integrationExample">Load example JSON</button><button class="btn" id="integrationReview">Validate pasted packet</button></div>
+    <label for="integrationInput" class="footnote">clearreceipt.horizon_origin_review.v1 JSON</label>
+    <textarea id="integrationInput" spellcheck="false" rows="8" placeholder="Paste a minimal public testnet review packet here..."></textarea>
+   </details>
+   <p class="footnote">Recorded source: <a href="https://horizon-testnet.stellar.org/operations/27695959169351681" target="_blank" rel="noopener noreferrer">operation</a> · <a href="https://horizon-testnet.stellar.org/transactions/37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4" target="_blank" rel="noopener noreferrer">transaction</a> · <a href="https://horizon-testnet.stellar.org/transactions/37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4/payments?limit=200" target="_blank" rel="noopener noreferrer">transaction payments</a> · <a href="https://horizon-testnet.stellar.org/ledgers/6448468" target="_blank" rel="noopener noreferrer">closed ledger</a>. Same official indexer, not independent validator quorum. The page makes no network requests; testnet records may later expire.</p>
+  </div>
+ </section>
+ <div class="grid">
+  <aside class="panel"><div class="head"><h2>Scenario library</h2><p>17 reproducible examples, every event synthetic.</p></div><div class="list" id="caseList"></div></aside>
+  <section class="panel"><div class="head"><span class="eyebrow" id="flowLabel">Redemption</span><h2 id="caseTitle"></h2><p id="caseWhy"></p><div class="steps">
+   <button class="btn secondary" id="reset">Reset</button><button class="btn secondary" id="next">Next evidence</button><button class="btn primary" id="all">Replay complete</button><button class="btn secondary" id="showLate">Try late-credit case →</button><span id="progress" aria-live="polite"></span>
+  </div></div>
+  <div class="body">
+   <div class="summary-grid"><div class="kpi"><small>Proven paid</small><b id="paidCount">—</b></div><div class="kpi"><small>Unclosed</small><b id="unclosedCount">—</b></div><div class="kpi"><small>Retries ignored</small><b id="duplicateCount">—</b></div></div>
+   <div class="comparison"><div id="baselinePanel" class="compare caution"><small>Illustrative naïve rule</small><b id="baselineText"></b><p>Marks a payment paid on origin execution or provider completion. Not a claim about a real vendor.</p></div><div class="compare"><small>ClearReceipt decision</small><b id="guardText"></b><p>Requires exact origin execution plus independent, booked destination evidence.</p></div></div>
+   <div id="alerts" class="alerts" hidden></div>
+   <section aria-label="Obligation decisions"><div class="eyebrow" style="margin-bottom:8px">Evidence-backed decisions</div><div id="rows" class="cards" aria-live="polite"></div></section>
+   <div class="sep"></div>
+   <section><div class="eyebrow">Delivery timeline</div><p class="footnote">Events are shown in arrival order. The decision uses the underlying event time, identity and evidence, not arrival order.</p><ol class="timeline" id="timeline"></ol></section>
+   <div class="sep"></div><div class="steps"><button class="btn" id="testAll">Run all scenario checks</button><button class="btn" id="download">Export this audit JSON</button><span>Read-only · nothing sends money</span></div><div id="checks" aria-live="polite"></div>
+   <details><summary>What this prototype proves — and does not prove</summary><ul><li>All examples are fixed synthetic obligations and normalized records. “Verified” is an assumed fixture flag, not real signature, bank or chain validation.</li><li>Production would authenticate separate issuer/provider and beneficiary-ledger feeds, record exact final net amounts and immutable references, and durably deduplicate/reconcile evidence. This demo does not connect to either service.</li><li>Only single exact credits are supported. Partial payouts, FX, variable yield, fees, return accounting and adjudication are outside scope; exceptions must stay open.</li><li>The strict policy can leave true payments unresolved when independent evidence is missing. That is intentional; a human support team must investigate, not automatically resend.</li></ul></details>
+  </div></section>
+ </div>
+ <footer><strong>Design evidence:</strong> Spiko Distributor API <a href="https://docs.spiko.io/developers/distributor_api/technical_guides/webhooks/" target="_blank" rel="noopener noreferrer">webhook semantics</a> and <a href="https://docs.spiko.io/embedded/distributor_api_recipes/withdrawal/" target="_blank" rel="noopener noreferrer">withdrawal status</a>; Stellar's <a href="https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0031.md" target="_blank" rel="noopener noreferrer">SEP-31</a> cross-border settlement stages. External source links are optional; the demo itself makes no network calls. <br>Independent research prototype; not an official Spiko or Stellar product. Fictional obligations plus one captured public TESTNET transaction · no real customer or production readiness.</footer>
+</main>
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+/*__FIXTURES__*/
+</script>
+<script>
+(function(){
+"use strict";
+const {reconcile}=window.ClearReceipt, {cases}=window.ClearReceiptFixtures;
+let selected=0, cursor=cases[0].events.length;
+const $=id=>document.getElementById(id);
+const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+const add=(parent,...nodes)=>nodes.forEach(node=>parent.appendChild(node));
+const money=(r)=>new Intl.NumberFormat("en",{style:"currency",currency:r.currency}).format(r.amountMinor/100);
+const display=Object.freeze({AWAIT_ORIGIN:"Await origin",AWAIT_CREDIT:"Await booked credit",NEEDS_MATCH:"Needs exact match",PAID:"Paid · evidenced",REVIEW:"Review required",CANCELED:"Canceled",REFUND_REPORTED:"Refund reported",CREDIT_BEFORE_ORIGIN:"Credit awaiting origin",REVERSED:"Reversed · reopened"});
+const evLabel=Object.freeze({ORDER_PENDING:"Order pending",SHARES_BURNED:"Shares burned / origin executed",CHAIN_CONFIRMED:"Stellar transfer confirmed",FUNDS_SENT:"Provider says funds sent",PENDING_EXTERNAL:"External payment pending",PROVIDER_COMPLETED:"Provider reports complete",CANCELED:"Order canceled",REFUND_REPORTED:"Refund reported",CREDIT_BOOKED:"Independent booked credit",CREDIT_PROVISIONAL:"Provisional (not booked)",CREDIT_REVERSED:"Booked credit reversed"});
+function selectedData(){const c=cases[selected];return {c,events:c.events.slice(0,cursor)};}
+function choose(i,full=true){selected=i;cursor=full?cases[i].events.length:0;render();}
+function render(){
+ const {c,events}=selectedData();const d=reconcile(c.orders,events);
+ $("caseTitle").textContent=c.title;$("caseWhy").textContent=c.why;$("flowLabel").textContent=c.subtitle;$("progress").textContent="Evidence "+cursor+" / "+c.events.length;
+ $("next").disabled=cursor===c.events.length;$("all").disabled=cursor===c.events.length;$("reset").disabled=cursor===0;
+ const lastCreditStep=c.id==="late-credit" && cursor===3;
+ $("next").textContent=lastCreditStep?"Add final booked credit":"Next evidence"; $("next").className=lastCreditStep?"btn primary":"btn secondary";$("all").className=lastCreditStep?"btn secondary":"btn primary";
+ $("paidCount").textContent=d.paidCount;$("unclosedCount").textContent=d.rows.filter(r=>r.status!=="PAID"&&r.status!=="CANCELED"&&r.status!=="REFUND_REPORTED").length;$("duplicateCount").textContent=d.duplicateCount;
+ const baseline=c.orders.filter(o=>events.some(e=>e.verified&&e.orderId===o.id&&["SHARES_BURNED","CHAIN_CONFIRMED","PROVIDER_COMPLETED"].includes(e.kind))).length;
+ const naiveMismatch=baseline-d.paidCount;
+ $("baselineText").textContent=baseline+" marked paid";$("guardText").textContent=d.paidCount+" proven paid";
+ $("baselinePanel").className="compare"+(naiveMismatch>0?" caution":"");
+ const alertParts=d.errors.concat(d.warnings,d.orphans.length?["Unbound evidence: "+d.orphans.join(", ")]:[]);
+ $("alerts").hidden=!alertParts.length;$("alerts").textContent=alertParts.join(" · ");
+ $("caseList").replaceChildren();
+ cases.forEach((item,i)=>{const b=make("button",undefined,"case-btn"+(i===selected?" active":""));b.setAttribute("aria-pressed",i===selected?"true":"false");b.type="button";const info=make("div");add(info,make("strong",item.title),make("small",item.subtitle.split(" · ")[0]));add(b,info,make("span","›","arrow"));b.addEventListener("click",()=>choose(i));$("caseList").appendChild(b);});
+ $("rows").replaceChildren();
+ for(const r of d.rows){
+  const card=make("article",undefined,"order-card");card.dataset.status=r.status;card.dataset.order=r.id;
+  const top=make("div",undefined,"order-top"), title=make("div"), val=make("div");
+  add(title,make("h3",r.id),make("p",r.flow==="SEP31"?"Cross-border obligation":"Redemption obligation"));
+  add(val,make("strong",money(r)),make("br"),make("span",display[r.status]??r.status,"tag "+(r.status==="PAID"?"paid":["REVIEW","REVERSED"].includes(r.status)?"error":["CANCELED","REFUND_REPORTED"].includes(r.status)?"neutral":"")));
+  add(top,title,val);const facts=make("div",undefined,"order-facts");
+  for(const fact of ["Reference "+r.reference,"Destination "+r.destination,"Currency "+r.currency])add(facts,make("span",fact,"fact"));
+  const proof=make("div",undefined,"proof");
+  for(const p of r.proof)add(proof,make("span",p));
+  add(card,top,facts,make("p",r.why,"why"),make("div","Next action: "+r.next,"next"),proof);$("rows").appendChild(card);
+ }
+ $("timeline").replaceChildren();
+ if(events.length===0)$("timeline").appendChild(make("li","No notices delivered yet. Click Next evidence.","footnote"));
+ events.forEach((e,i)=>{
+  const li=make("li",undefined,"event"), desc=make("div"), role=e.source==="bank"?"Receiver ledger":e.source==="origin"?"Origin record":"Provider report";
+  const duplicate=events.slice(0,i).some(b=>b.source===e.source&&b.providerId===e.providerId);
+  const label=evLabel[e.kind]??e.kind;
+  const detail=role+" · "+e.providerId+(e.orderId?" · "+e.orderId:"")+(e.reference?" · ref "+e.reference:"")+(e.amountMinor?" · "+(money(e)):"")+(duplicate?" · repeated ID":"")+(e.verified?"":" · unverified");
+  add(desc,make("strong",label),make("small",detail));const at=e.at.slice(11,16), arrival=(e.receivedAt??e.at).slice(11,16);
+  const time=make("time",arrival+" arrival"+(at!==arrival?" / "+at+" event":""));add(li,make("span",undefined,"dot "+(!e.verified||duplicate?"warning":e.source==="bank"?"bank":"")),desc,time);$("timeline").appendChild(li);
+ });
+ $("checks").replaceChildren();
+}
+$("reset").addEventListener("click",()=>{cursor=0;render();});
+$("next").addEventListener("click",()=>{cursor=Math.min(cursor+1,cases[selected].events.length);render();});
+$("all").addEventListener("click",()=>{cursor=cases[selected].events.length;render();});
+$("showLate").addEventListener("click",()=>{choose(cases.findIndex(c=>c.id==="late-credit"),false);cursor=3;render(); $("next").focus();});
+$("testAll").addEventListener("click",()=>{
+ const checks=cases.map(c=>({name:c.title,actual:reconcile(c.orders,c.events).rows.map(r=>r.status),expected:c.expected}));
+ const failed=checks.filter(r=>JSON.stringify(r.actual)!==JSON.stringify(r.expected));
+ const paidFalse=checks.reduce((n,r)=>n+r.actual.filter((v,i)=>v==="PAID"&&r.expected[i]!=="PAID").length,0);
+ $("checks").textContent=checks.length-failed.length+"/"+checks.length+" scenarios passed · "+paidFalse+" false PAID outcomes in these synthetic fixtures"+(failed.length?" · Failed: "+failed.map(r=>r.name).join(", "):".");
+});
+$("download").addEventListener("click",()=>{
+ const {c,events}=selectedData(); const content={mode:"synthetic-only",scenario:c.id,obligations:c.orders,receivedEvents:events,audit:reconcile(c.orders,events)};
+ const blob=new Blob([JSON.stringify(content,null,2)],{type:"application/json"}), url=URL.createObjectURL(blob);
+ const anchor=document.createElement("a");anchor.href=url;anchor.download="clearreceipt-"+c.id+"-audit.json";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+})();
+</script>
+<script>
+/*__PUBLIC_CAPTURE__*/
+</script>
+<script>
+/*__INTEGRATION_ADAPTER__*/
+</script>
+<script>
+/*__INTEGRATION_UI__*/
+</script>
+<script>
+/*__LOCAL_DEMO__*/
+</script>
+<script>
+/*__WORKFLOW__*/
+</script>
+<script>
+/*__WORKFLOW_UI__*/
+</script>
+</body>
+</html>

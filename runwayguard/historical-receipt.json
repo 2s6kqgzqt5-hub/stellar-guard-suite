@@ -1,0 +1,37 @@
+{
+  "scope": "Archived faucet-only Stellar testnet, December 22 2026. Not fresh RPC; prior independent offline audit.",
+  "asof": "2026-12-22T08:00:00Z",
+  "artifact": {
+    "name": "RunwayGuard-Stellar-Live-Guard-Payout-20261222.zip",
+    "bytes": 120109,
+    "sha256": "9f79d768be59bae5acefe17d60fb3b0a09a1b1ff8c68a3d538b060e78735fa41",
+    "public_source": "stellar-testnet/"
+  },
+  "guard": "CDAJNVIY4LEHUOU24VT6IAA5X2HWCTKSDVUKWX5BECBRJ7ENXEE7BFFP",
+  "wasm_sha256": "4f56567fb1477ea9d3cf68793c0836170c2408b84c18cb2210784747a3453839",
+  "tx": {
+    "upload": "2fefa7cdae3f2e5e07cc1e044dffee63ea8449c0db4d42d79ddb4139b587acb8",
+    "deploy": "8b3643eb36e1d4aace8c9d83b0388551707a8ff7c8b5f12695a15bc96ed2c9ac",
+    "allocation": "56719a15ec6cf7445ca437b9ccbc8ed2146e0e229dfc52d95f7714a856c1f9f4",
+    "redemption": "6feb52619259287ab11cc75bf0e2ce4413d3c424d74fc0175c04ba34fc554409",
+    "final_payout": "ed082934491b014e07e85ec292b0dd177cb80969e86f5d47ff549e76d7904e22"
+  },
+  "results": {
+    "success_unique": 11,
+    "unsigned_expected_refusals": 8,
+    "deposit_test_xlm": 5,
+    "shares_raw": 29981,
+    "redeemed_test_xlm": 4.9998492,
+    "paid_test_xlm": 999,
+    "final_guard_cash_test_xlm": 0.9998492,
+    "final_vault_shares": 0,
+    "bills": [
+      600,
+      300,
+      99
+    ],
+    "buffer_target": 50,
+    "buffer_restored": false
+  },
+  "verification": "Previously independently audited captured public receipts, package manifest, CRC, WASM, clean extraction and 13 Node checks plus 5 prior Soroban host tests. New browser UI has separate model and tests. Original ZIP could not be re-materialized here; archived receipt was independently re-read."
+}

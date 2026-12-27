@@ -1,0 +1,49 @@
+{
+  "schema": "clearreceipt.local_decision_demo.v1",
+  "fixtureId": "LOCAL-DECISION-001",
+  "rule": "one booked credit closes exactly one obligation",
+  "description": "Local fictional demo: one expected order, one capture-origin packet, one fictional booking and one late duplicate that gives one retry and zero real credits.",
+  "expectedOrder": {
+    "id": "DEMO-SEP31-001",
+    "flow": "SEP31",
+    "amountMinor": 10000,
+    "currency": "EUR",
+    "destination": "FICTIONAL-RECEIVER-001",
+    "reference": "FICTIONAL-EXT-001",
+    "createdAt": "2026-12-26T06:19:00Z"
+  },
+  "captureOrigin": {
+    "packetSource": "bundled public testnet snapshot (public-testnet-capture.json)",
+    "captureCount": 1,
+    "operationId": "27695959169351681",
+    "transactionHash": "37a919e219fe03ada260a13511803b23f4d137f0928b9b62fc4ac29d4748b2a4",
+    "ledger": 6448468,
+    "ledgerHash": "bc9c21f6826256e11d3ff71d0dd7ad006bab999c76b9084c43e77aed864f093e",
+    "capturedAt": "2026-12-26T06:20:19Z"
+  },
+  "demo": {
+    "expectedOrderCount": 1,
+    "captureOriginPacketCount": 1,
+    "fictionalBookingCount": 1,
+    "lateDuplicateCount": 1,
+    "retryCount": 1,
+    "fictionalCredit": true
+  },
+  "expected": {
+    "simulatedDecision": "PAID",
+    "simulatedPaidObligations": 1,
+    "closedObligationIds": [
+      "DEMO-SEP31-001"
+    ],
+    "originProofCount": 1,
+    "repeatedOriginDeliveries": 1,
+    "retryCount": 1,
+    "fictionalBookingCount": 1,
+    "realPaidCount": 0,
+    "actualExternalCreditVerified": false,
+    "proof": [
+      "bank:synthetic-bank-booking-001",
+      "origin:stellar-testnet:27695959169351681"
+    ]
+  }
+}

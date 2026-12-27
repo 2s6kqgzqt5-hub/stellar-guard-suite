@@ -1,0 +1,110 @@
+{
+  "source": "https://horizon-testnet.stellar.org",
+  "observed_at": "2026-12-26T06:20:42.674851+00:00",
+  "method": "GET historical public transaction resources only; no wallet or transaction submission",
+  "checks": [
+    {
+      "label": "allocation",
+      "url": "https://horizon-testnet.stellar.org/transactions/56719a15ec6cf7445ca437b9ccbc8ed2146e0e229dfc52d95f7714a856c1f9f4",
+      "error": "URLError",
+      "matches": false
+    },
+    {
+      "label": "redemption",
+      "url": "https://horizon-testnet.stellar.org/transactions/6feb52619259287ab11cc75bf0e2ce4413d3c424d74fc0175c04ba34fc554409",
+      "error": "URLError",
+      "matches": false
+    },
+    {
+      "label": "final_payout",
+      "url": "https://horizon-testnet.stellar.org/transactions/ed082934491b014e07e85ec292b0dd177cb80969e86f5d47ff549e76d7904e22",
+      "http": 200,
+      "hash": "ed082934491b014e07e85ec292b0dd177cb80969e86f5d47ff549e76d7904e22",
+      "successful": true,
+      "ledger": 6380523,
+      "created_at": "2026-12-22T07:57:52Z",
+      "matches": true
+    }
+  ],
+  "follow_up_checks": [
+    {
+      "label": "allocation",
+      "resource": "/transaction",
+      "url": "https://horizon-testnet.stellar.org/transactions/56719a15ec6cf7445ca437b9ccbc8ed2146e0e229dfc52d95f7714a856c1f9f4",
+      "error": "URLError"
+    },
+    {
+      "label": "redemption",
+      "resource": "/transaction",
+      "url": "https://horizon-testnet.stellar.org/transactions/6feb52619259287ab11cc75bf0e2ce4413d3c424d74fc0175c04ba34fc554409",
+      "error": "URLError"
+    },
+    {
+      "label": "allocation",
+      "resource": "/effects",
+      "url": "https://horizon-testnet.stellar.org/transactions/56719a15ec6cf7445ca437b9ccbc8ed2146e0e229dfc52d95f7714a856c1f9f4/effects",
+      "error": "URLError"
+    },
+    {
+      "label": "redemption",
+      "resource": "/effects",
+      "url": "https://horizon-testnet.stellar.org/transactions/6feb52619259287ab11cc75bf0e2ce4413d3c424d74fc0175c04ba34fc554409/effects",
+      "http": 200,
+      "count": 2,
+      "records": [
+        {
+          "type": "contract_debited",
+          "amount": "4.9998492",
+          "asset_type": "native",
+          "contract": "CCLV4H7WTLJQ7ATLHBBQV2WW3OINF3FOY5XZ7VPHZO7NH3D2ZS4GFSF6",
+          "id": "0027404060307107841-0000000001"
+        },
+        {
+          "type": "contract_credited",
+          "amount": "4.9998492",
+          "asset_type": "native",
+          "contract": "CDAJNVIY4LEHUOU24VT6IAA5X2HWCTKSDVUKWX5BECBRJ7ENXEE7BFFP",
+          "id": "0027404060307107841-0000000002"
+        }
+      ]
+    },
+    {
+      "label": "final_payout",
+      "resource": "/effects",
+      "url": "https://horizon-testnet.stellar.org/transactions/ed082934491b014e07e85ec292b0dd177cb80969e86f5d47ff549e76d7904e22/effects",
+      "http": 200,
+      "count": 2,
+      "records": [
+        {
+          "type": "contract_debited",
+          "amount": "99.0000000",
+          "asset_type": "native",
+          "contract": "CDAJNVIY4LEHUOU24VT6IAA5X2HWCTKSDVUKWX5BECBRJ7ENXEE7BFFP",
+          "id": "0027404137616429057-0000000001"
+        },
+        {
+          "type": "account_credited",
+          "amount": "99.0000000",
+          "asset_type": "native",
+          "id": "0027404137616429057-0000000002"
+        }
+      ]
+    },
+    {
+      "label": "final_payout",
+      "resource": "/operations",
+      "url": "https://horizon-testnet.stellar.org/transactions/ed082934491b014e07e85ec292b0dd177cb80969e86f5d47ff549e76d7904e22/operations",
+      "http": 200,
+      "count": 1,
+      "records": [
+        {
+          "type": "invoke_host_function",
+          "transaction_hash": "ed082934491b014e07e85ec292b0dd177cb80969e86f5d47ff549e76d7904e22",
+          "transaction_successful": true,
+          "id": "27404137616429057"
+        }
+      ]
+    }
+  ],
+  "follow_up_observed_at": "2026-12-26T06:21:40.380987+00:00"
+}

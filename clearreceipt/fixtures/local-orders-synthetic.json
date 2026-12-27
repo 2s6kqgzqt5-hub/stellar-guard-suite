@@ -1,0 +1,58 @@
+{
+  "schema": "clearreceipt.local_import.v1",
+  "dataClass": "SYNTHETIC_DEMO",
+  "sourceLabel": "Clearly marked synthetic local order import: two fictional orders.",
+  "note": "Fictional synthetic demo records only. One order settles; one stays held awaiting a booked credit.",
+  "orders": [
+    {
+      "id": "SYN-ORDER-001",
+      "flow": "SEP31",
+      "amountMinor": 12500,
+      "currency": "EUR",
+      "destination": "SYN-RECV-001",
+      "reference": "SYN-REF-001",
+      "createdAt": "2026-12-26T06:00:00Z",
+      "buyer": "SYN-BUYER-001"
+    },
+    {
+      "id": "SYN-ORDER-002",
+      "flow": "SEP31",
+      "amountMinor": 8400,
+      "currency": "EUR",
+      "destination": "SYN-RECV-002",
+      "reference": "SYN-REF-002",
+      "createdAt": "2026-12-26T06:00:00Z",
+      "buyer": "SYN-BUYER-002"
+    }
+  ],
+  "events": [
+    {
+      "kind": "CHAIN_CONFIRMED",
+      "source": "origin",
+      "providerId": "syn-chain-001",
+      "orderId": "SYN-ORDER-001",
+      "at": "2026-12-26T06:04:00Z",
+      "verified": true
+    },
+    {
+      "kind": "CREDIT_BOOKED",
+      "source": "bank",
+      "providerId": "syn-booking-001",
+      "orderId": "SYN-ORDER-001",
+      "reference": "SYN-REF-001",
+      "amountMinor": 12500,
+      "currency": "EUR",
+      "destination": "SYN-RECV-001",
+      "at": "2026-12-26T06:08:00Z",
+      "verified": true
+    },
+    {
+      "kind": "CHAIN_CONFIRMED",
+      "source": "origin",
+      "providerId": "syn-chain-002",
+      "orderId": "SYN-ORDER-002",
+      "at": "2026-12-26T06:05:00Z",
+      "verified": true
+    }
+  ]
+}
