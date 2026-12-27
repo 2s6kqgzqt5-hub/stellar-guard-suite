@@ -1,15 +1,114 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://soroban-testnet.stellar.org https://horizon-testnet.stellar.org; style-src 'self'; script-src 'self'"><title>RunwayGuard • Testnet Treasury</title><link rel="stylesheet" href="wallet.css"><script src="wallet.bundle.js" defer></script></head>
-<body><aside class="side"><a href="../../index.html" class="brand"><span class="logo">RG</span><span>RunwayGuard<small>Treasury workspace</small></span></a>
-<nav><a href="#dashboard">01 / Treasury overview</a><a href="#action">02 / Guard actions</a><a href="#review">03 / Review envelope</a><a href="../stellar-testnet/verify-public.html">04 / Ledger proof ↗</a></nav><footer><div class="chip"><span class="dot"></span> Stellar TESTNET</div><p>Non-custodial. No private keys.<br>User-confirmed TESTNET actions.</p></footer></aside>
-<main><header><div><div class="overline">TREASURY / OPERATIONS</div><h1>Give every bill<br>the cash it deserves<span>.</span></h1><p class="sub">A live Stellar testnet workspace. Connect a wallet, inspect a guard and prepare owner-authorized actions without touching real money.</p></div><div class="walletbox"><span id="walletStatus" class="pill">Not connected</span><button id="connect">Connect Varial wallet ↗</button><small>Formerly Freighter · desktop extension</small><button id="disconnect" class="link" disabled>Disconnect</button><a target="_blank" rel="noopener noreferrer" href="https://docs.varialwallet.com/extension-varial-sdk/installation">Wallet setup guide ↗</a></div></header>
-<p id="status" role="status" aria-live="polite" class="status">Load the public guard to inspect real on-chain balances, or connect your own TESTNET wallet.</p>
-<section id="dashboard"><div class="sectionhead"><div><span class="overline">01 / LIVE ACCOUNT &amp; GUARD</span><h2>Cash comes first.</h2></div><button id="example" class="secondary">Load public guard</button></div>
-<div class="lookup"><label>Stellar guard contract ID<input id="guard" spellcheck="false" autocomplete="off" value="CDAJNVIY4LEHUOU24VT6IAA5X2HWCTKSDVUKWX5BECBRJ7ENXEE7BFFP"></label><button class="secondary" id="refresh">Refresh live guard</button></div>
-<div id="accountDetails" class="account">Wallet not connected. Public example is inspection-only.</div>
-<div class="metrics"><article><label>Cash balance</label><div id="cash">—</div><small>Test XLM, guard custody</small></article><article><label>Reserved</label><div id="reserve">—</div><small>Open bills + liquidity buffer</small></article><article><label>Available above reserve</label><div id="available">—</div><small>Before transaction fees</small></article></div>
-<div class="wide"><div class="subhead"><h3>Guard details</h3><span id="guardTag" class="pill">No snapshot</span></div><dl id="details"><dt>State</dt><dd>Load guard to inspect its owner, vault shares, revision and ledger range.</dd></dl><div class="tableWrap"><table><thead><tr><th>Bill ID</th><th>Amount (XLM)</th><th>Due</th><th>Status</th></tr></thead><tbody id="bills"><tr><td colspan="4">No live bill data loaded.</td></tr></tbody></table></div></div></section>
-<section id="action"><div class="sectionhead"><div><span class="overline">02 / OWNER ACTIONS</span><h2>Make your own guard.</h2></div><span class="pill">Simulation only</span></div><p>After connecting your TESTNET wallet, deploy a new guard you own. The archived public guard belongs to a separate test account; it cannot be operated from your wallet.</p>
-<div class="actionGrid"><article><div class="subhead"><h3>Create guard</h3><span class="pill">Step 1</span></div><label>Reserve horizon (hours)<input id="hours" value="168" type="number" min="1" max="8760"></label><label>Cash buffer (test XLM)<input id="buffer" value="50" inputmode="decimal"></label><label>Vault position cap (test XLM)<input id="cap" value="400" inputmode="decimal"></label><button data-action="deploy" disabled>Simulate deployment</button></article><article><div class="subhead"><h3>Fund your guard</h3><span class="pill">Step 2</span></div><p>Paste your deployed C-address above and refresh, then simulate a transfer into the guard.</p><label>Amount (test XLM)<input id="fund" value="100" inputmode="decimal"></label><button data-action="fund" disabled>Simulate funding</button></article><article><div class="subhead"><h3>Record a bill</h3><span class="pill">Step 3</span></div><label>Bill ID<input id="bill" value="1" type="number" min="1" max="4294967295"></label><label>Payee (public testnet G-address)<input id="payee" spellcheck="false" autocomplete="off"></label><label>Amount (test XLM)<input id="amount" value="25" inputmode="decimal"></label><label>Due (your local time)<input id="due" type="datetime-local"></label><button data-action="bill" disabled>Simulate bill</button></article><article><div class="subhead"><h3>Pay a due bill</h3><span class="pill">Step 4</span></div><p>The contract selects the earliest unpaid matured bill. You cannot change the destination or amount at payout time.</p><label>Existing bill ID<input id="payoutBill" value="1" type="number" min="1" max="4294967295"></label><button data-action="payout" disabled>Simulate payout</button></article><article><div class="subhead"><h3>Allocate excess cash</h3><span class="pill">Guarded yield</span></div><p>Cash reserved for bills stays in the guard. Vault allocation will be refused if a bill is due or the reserve, share or value floors fail.</p><label>Allocation (test XLM)<input id="allocateAmount" value="" inputmode="decimal"></label><label>Minimum raw vault share units<input id="minShares" value="" inputmode="numeric"></label><label>Minimum redeemable value (test XLM)<input id="minValue" value="" inputmode="decimal"></label><button data-action="allocate" disabled>Simulate vault allocation</button></article><article><div class="subhead"><h3>Recover liquidity</h3><span class="pill">Guarded redemption</span></div><p>Redeem vault shares before paying a bill. Use the live guard share balance, and explicitly set the minimum acceptable XLM output.</p><label>Raw shares to redeem<input id="redeemShares" value="" inputmode="numeric"></label><label>Minimum XLM received<input id="minOut" value="" inputmode="decimal"></label><button data-action="redeem" disabled>Simulate vault redemption</button></article></div></section>
-<section id="review"><span class="overline">03 / MANUAL HANDOFF</span><h2>Review before signing.</h2><p>Simulation does not sign or submit. Review the exact testnet action, then use the separate Varial signing button. Only a separate explicit confirmation submits the signed envelope to the fixed Stellar testnet RPC. Nothing runs automatically.</p><div id="reviewDetails">Nothing prepared.</div><label>Unsigned XDR<textarea id="envelope" readonly rows="5" placeholder="Successful simulations appear here."></textarea></label><div class="reviewButtons"><button id="copy" disabled>Copy unsigned XDR</button><button id="download" class="secondary" disabled>Download unsigned XDR</button><a class="secondary linkbutton" href="https://lab.stellar.org/transaction/sign" rel="noopener noreferrer" target="_blank">Open official Stellar Lab ↗</a><button id="reset" class="link">Clear review</button></div><div class='signpanel'><h3>Optional: execute with your own wallet</h3><p>Only testnet faucet XLM. Sign in Varial, then explicitly authorize the separate submission. A signature does not submit anything.</p><button id='sign' disabled>Review and sign in Varial</button><label class='confirm'><input type='checkbox' id='confirmSubmit' disabled> I have reviewed the exact signed TESTNET action and want to submit it.</label><button id='submit' disabled>Submit signed TESTNET transaction</button></div><div class='signpanel'><h3>Independent receipt</h3><label>Transaction hash<input id='receiptHash' spellcheck='false' autocomplete='off' placeholder='64-character testnet transaction hash'></label><button class='secondary' id='checkReceipt'>Check testnet receipt</button><p id='receiptStatus' aria-live='polite'>No transaction receipt checked.</p></div><small>Stellar Lab is available as an alternative manual handoff. Check TESTNET. Envelopes expire rapidly. A predicted guard address is not proof of deployment.</small></section>
-<footer class="bottom">Research prototype · Testnet only · No audit or production-readiness claim · <a href="../stellar-testnet/README.md">Contract evidence and limits</a></footer></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://soroban-testnet.stellar.org https://horizon-testnet.stellar.org; style-src 'self'; script-src 'self'">
+  <title>RunwayGuard | Treasury workspace</title>
+  <link rel="stylesheet" href="wallet.css">
+  <script src="wallet.bundle.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../index.html" class="brand" aria-label="RunwayGuard — back to product suite">
+      <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v9c0 6-4.8 10.5-11 13-6.2-2.5-11-7-11-13V7l11-4Z" stroke="currentColor" stroke-width="2"/><path d="M10 21v-4m6 3v-8m6 7V9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      <span>Runway<span class="brand-accent">Guard</span><small>TREASURY WORKSPACE</small></span>
+    </a>
+    <nav aria-label="Workspace sections">
+      <a href="#action">Actions</a><a href="#dashboard">Portfolio</a><a href="#review">Transactions</a>
+      <a href="../stellar-testnet/verify-public.html">Ledger proof <span aria-hidden="true">↗</span></a>
+    </nav>
+    <span class="network"><span class="network-dot"></span> Stellar Testnet</span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">RUNWAYGUARD / CASH MANAGEMENT</div>
+        <h1 id="hero">Protect the cash<br> your bills need<span class="gold">.</span></h1>
+        <p class="lead">Reserve tomorrow's obligations on-chain. Put excess test XLM to work in the pinned DeFindex vault, recover liquidity, and pay recorded bills without surrendering your wallet keys.</p>
+        <div class="system-stack"><span>Soroban reserve guard</span><span>DeFindex vault</span><span>Varial wallet</span></div>
+      </div>
+      <div class="walletbox">
+        <div class="wallethead"><span class="wallet-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6.5h17v13H3zM17 11h5v5h-5a2.5 2.5 0 010-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m3 6.5 13-3v3" stroke="currentColor" stroke-width="1.5"/></svg></span><span id="walletStatus" class="pill">Not connected</span></div>
+        <h2>Your wallet controls every action.</h2>
+        <p>Connect a funded Stellar testnet account in Varial (formerly Freighter). Your keys never leave the extension.</p>
+        <button id="connect" class="primary">Connect Varial wallet <span aria-hidden="true">↗</span></button>
+        <div class="walletlinks"><button id="disconnect" class="link" disabled>Disconnect</button><a target="_blank" rel="noopener noreferrer" href="https://docs.varialwallet.com/extension-varial-sdk/installation">Wallet setup guide ↗</a></div>
+      </div>
+    </section>
+
+    <div class="statusbar"><span class="status-label">WORKSPACE STATUS</span><p id="status" role="status" aria-live="polite" class="status">Connect your wallet to create or operate a guard. The public example is available for inspection below.</p></div>
+    <section id="action" aria-labelledby="action-title" class="section">
+      <div class="sectionhead"><div><div class="eyebrow">01 / START HERE</div><h2 id="action-title">Set up your treasury.</h2></div><span class="quiet-pill">Owner-controlled testnet transactions</span></div>
+      <div class="start-grid">
+        <article class="card start-card">
+          <div class="card-heading"><span class="step-number">01</span><div><h3>Create a guard</h3><p>Deploy a new Soroban contract controlled by your connected account.</p></div></div>
+          <div class="field-grid">
+            <label>Reserve horizon (hours)<input id="hours" value="168" type="number" min="1" max="8760"></label>
+            <label>Cash buffer (test XLM)<input id="buffer" value="50" inputmode="decimal"></label>
+            <label class="full">Vault position cap (test XLM)<input id="cap" value="400" inputmode="decimal"></label>
+          </div>
+          <button data-action="deploy" class="primary" disabled>Review guard deployment <span aria-hidden="true">→</span></button>
+          <p class="help">The review uses live Stellar RPC to estimate fees and validate authorization before you sign.</p>
+        </article>
+        <article class="card start-card open-card">
+          <div class="card-heading"><span class="step-number secondary-number">02</span><div><h3>Open an existing guard</h3><p>Paste your deployed C-address to read its live state.</p></div></div>
+          <label>Stellar guard contract ID<input id="guard" spellcheck="false" autocomplete="off" value="CDAJNVIY4LEHUOU24VT6IAA5X2HWCTKSDVUKWX5BECBRJ7ENXEE7BFFP"></label>
+          <button id="refresh" class="secondary">Open &amp; refresh live guard <span aria-hidden="true">→</span></button>
+          <div class="example-box"><span class="small-heading">EXPLORE WITHOUT A WALLET</span><p>The sample guard has a separate historical testnet owner. You can inspect it, but cannot control it with your wallet.</p><button id="example" class="textbutton">Load public guard <span aria-hidden="true">↗</span></button></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section" aria-labelledby="dashboard-title">
+      <div class="sectionhead"><div><div class="eyebrow">02 / LIVE PORTFOLIO</div><h2 id="dashboard-title">Treasury overview</h2></div><span id="guardTag" class="pill">No snapshot</span></div>
+      <div id="accountDetails" class="account">Wallet not connected. Public example is inspection-only.</div>
+      <div class="metrics">
+        <article><div class="metric-head"><label>Liquid cash</label><span class="metric-symbol">↘</span></div><div id="cash">—</div><small>Test XLM held by the guard</small></article>
+        <article><div class="metric-head"><label>Required reserve</label><span class="metric-symbol gold-tint">◇</span></div><div id="reserve">—</div><small>Open bills + cash buffer</small></article>
+        <article class="accent-metric"><div class="metric-head"><label>Available above reserve</label><span class="metric-symbol cobalt-tint">↗</span></div><div id="available">—</div><small>Before fees and position caps</small></article>
+      </div>
+      <div class="ledger-grid">
+        <article class="card statecard"><h3>Guard identity &amp; state</h3><dl id="details"><dt>State</dt><dd>Open a guard to inspect owner, vault share balance, revision and observed ledgers.</dd></dl></article>
+        <article class="card billcard"><div class="subhead"><h3>Bill register</h3><span class="fineprint">On-chain state</span></div><div class="tableWrap"><table><thead><tr><th>Bill ID</th><th>Amount (XLM)</th><th>Due</th><th>Status</th></tr></thead><tbody id="bills"><tr><td colspan="4">No live bill data loaded.</td></tr></tbody></table></div></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="operation-title">
+      <div class="sectionhead"><div><div class="eyebrow">03 / OPERATE YOUR GUARD</div><h2 id="operation-title">Move capital with rules.</h2></div><span id="ownerGate" class="quiet-pill">Connect wallet &amp; open your guard</span></div>
+      <p class="section-copy">Only the verified owner can execute these operations. Each action opens a live fee and safety review, then allows an explicit wallet signature and submission.</p>
+      <div class="actionGrid">
+        <article class="card action-card"><div class="card-heading"><span class="step-number">A</span><div><h3>Fund guard</h3><p>Transfer test XLM into your owned contract.</p></div></div><label>Amount (test XLM)<input id="fund" value="100" inputmode="decimal"></label><button data-action="fund" class="secondary" disabled>Review funding →</button></article>
+        <article class="card action-card"><div class="card-heading"><span class="step-number">B</span><div><h3>Record a bill</h3><p>Reserve an obligation with a fixed recipient and due date.</p></div></div><div class="field-grid"><label>Bill ID<input id="bill" value="1" type="number" min="1" max="4294967295"></label><label>Amount (test XLM)<input id="amount" value="25" inputmode="decimal"></label><label class="full">Payee (public testnet G-address)<input id="payee" spellcheck="false" autocomplete="off"></label><label class="full">Due (local time)<input id="due" type="datetime-local"></label></div><button data-action="bill" class="secondary" disabled>Review bill registration →</button></article>
+        <article class="card action-card"><div class="card-heading"><span class="step-number gold-number">C</span><div><h3>Allocate excess cash</h3><p>Deposit into DeFindex. A due bill or failed reserve, share or value floor blocks the action.</p></div></div><div class="field-grid"><label>Allocation (test XLM)<input id="allocateAmount" inputmode="decimal"></label><label>Minimum raw vault shares<input id="minShares" inputmode="numeric"></label><label class="full">Minimum redeemable value (test XLM)<input id="minValue" inputmode="decimal"></label></div><button data-action="allocate" class="secondary" disabled>Review vault allocation →</button></article>
+        <article class="card action-card"><div class="card-heading"><span class="step-number gold-number">D</span><div><h3>Recover liquidity</h3><p>Redeem vault shares into the guard before payment.</p></div></div><label>Raw shares to redeem<input id="redeemShares" inputmode="numeric"></label><label>Minimum XLM received<input id="minOut" inputmode="decimal"></label><button data-action="redeem" class="secondary" disabled>Review vault redemption →</button></article>
+        <article class="card action-card"><div class="card-heading"><span class="step-number">E</span><div><h3>Pay a due bill</h3><p>The contract selects the earliest unpaid matured bill. Recipient and amount cannot be changed at payout.</p></div></div><label>Existing bill ID<input id="payoutBill" value="1" type="number" min="1" max="4294967295"></label><button data-action="payout" class="secondary" disabled>Review bill payment →</button></article>
+      </div>
+    </section>
+
+    <section id="review" class="section transaction-section" aria-labelledby="review-title">
+      <div class="sectionhead"><div><div class="eyebrow">04 / WALLET TRANSACTIONS</div><h2 id="review-title">Review, sign, send.</h2></div><span id="flowStatus" class="pill">Ready to prepare</span></div>
+      <ol class="timeline" aria-label="Transaction progress">
+        <li id="stepReview" class="current"><span>1</span><strong>Review action</strong><small>RPC preflight</small></li>
+        <li id="stepSign"><span>2</span><strong>Sign with wallet</strong><small>Varial approval</small></li>
+        <li id="stepSend"><span>3</span><strong>Send transaction</strong><small>Explicit testnet click</small></li>
+        <li id="stepReceipt"><span>4</span><strong>Verify receipt</strong><small>Ledger success</small></li>
+      </ol>
+      <p class="section-copy">Stellar's simulation endpoint is RunwayGuard's required preflight for Soroban resource fees and authorization. It does not move money. After review, your wallet signs the exact transaction and your separate approval submits it to testnet. Only independent ledger success confirms execution.</p>
+      <div class="card review-card">
+        <h3>Transaction details</h3><div id="reviewDetails" class="review-details">Choose an action to prepare a live testnet transaction.</div>
+        <details class="advanced"><summary>Unsigned transaction (XDR) &amp; manual handoff</summary><label>Unsigned XDR<textarea id="envelope" readonly rows="4" placeholder="Successful preflight produces an unsigned transaction."></textarea></label><div class="reviewButtons"><button id="copy" class="secondary" disabled>Copy unsigned XDR</button><button id="download" class="secondary" disabled>Download XDR</button><a class="linkbutton" href="https://lab.stellar.org/transaction/sign" rel="noopener noreferrer" target="_blank">Official Stellar Lab ↗</a></div></details>
+        <div class="execution"><button id="sign" class="primary" disabled>Sign with Varial wallet →</button><div class="submit-group"><label class="confirm"><input type="checkbox" id="confirmSubmit" disabled><span>I reviewed the exact signed testnet action and want to send it.</span></label><button id="submit" class="submit-button" disabled>Send signed testnet transaction →</button></div><button id="reset" class="link">Clear review</button></div>
+      </div>
+      <article class="card receipt-card"><div class="card-heading"><span class="step-number gold-number">04</span><div><h3>Verify on-chain receipt</h3><p>RPC acknowledgement is not final execution. Verify the exact hash on Stellar testnet.</p></div></div><div class="receipt-lookup"><label>Transaction hash<input id="receiptHash" spellcheck="false" autocomplete="off" placeholder="64-character testnet transaction hash"></label><button class="secondary" id="checkReceipt">Verify receipt →</button></div><p id="receiptStatus" aria-live="polite" class="receipt-status">No transaction receipt checked.</p><button id="openReceiptGuard" class="primary" hidden>Open confirmed deployed guard →</button></article>
+    </section>
+
+    <section class="evidence">
+      <div><div class="eyebrow">PUBLIC TESTNET EVIDENCE</div><h2>See what already happened on-chain.</h2><p>Archived proof documents the historical guard's deployed contract, actual vault redemption and payout receipts. It is not a new transaction from this browser or your wallet.</p></div>
+      <a href="../stellar-testnet/verify-public.html" class="evidence-link">Read independent ledger proof ↗</a>
+    </section>
+    <footer class="bottom"><span>RunwayGuard · Testnet research product · No mainnet support or production audit claimed.</span><a href="../stellar-testnet/README.md">Contract evidence and limits ↗</a></footer>
+  </main>
+</body>
+</html>
