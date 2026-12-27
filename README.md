@@ -2,6 +2,10 @@
 
 Three browser products with actual Stellar TESTNET wallet integration and public network reads, plus the archived RunwayGuard smart contract. The public examples work without a wallet. To use your own testnet account, connect Varial (formerly Freighter). No real funds.
 
+## Full Orbit submission evidence (not submitted)
+
+[RunwayGuard acceptance and contest checklist](runwayguard/CONTEST-README.md): own testnet contract and transactions, run instructions, current gaps. The ClearReceipt and SwapProof public sample receipts are third-party examples, not project-owned testnet execution evidence.
+
 ## Primary wallet-connected entrypoints
 
 - [RunwayGuard treasury desk](runwayguard/wallet/index.html): live contract inspection, owner-bound guard deployment and six real contract actions, with optional user-initiated testnet signature and separate confirmed submission. Historical guard is inspection-only for users who do not own it. See [setup, safety and test instructions](runwayguard/wallet/README.md).
