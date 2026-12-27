@@ -21,6 +21,13 @@ jobs:
         run: |
           python3 build.py
           node --test verify.test.js local-workflow.test.js
+      - name: RunwayGuard wallet
+        working-directory: runwayguard/wallet
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+          git diff --exit-code -- wallet.bundle.js wallet.bundle.js.LEGAL.txt
       - name: Historical reference and receipt verifier
         working-directory: runwayguard/stellar-testnet
         run: |
@@ -31,12 +38,13 @@ jobs:
         working-directory: clearreceipt
         run: |
           node build.js
-          node --test test.js integration-test.js integration-ui-test.js ui-dom-test.js workflow-test.js workflow-ui-test.js
+          node --test test.js integration-test.js integration-ui-test.js ui-dom-test.js workflow-test.js workflow-ui-test.js wallet.test.js
       - name: SwapProof Lab
         working-directory: swapproof
         run: |
           node build.js
           node --test test.js public-path.test.js ui-smoke.js local-workflow.test.js
+          node wallet-sdk-test.mjs
       - name: Reproducible checked-in HTML
         run: git diff --exit-code -- runwayguard/START-RUNWAYGUARD.html clearreceipt/ClearReceipt.html swapproof/SwapProof-Lab.html
   soroban_contract:
