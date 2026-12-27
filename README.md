@@ -49,7 +49,7 @@ Open runwayguard/stellar-testnet/verify-public.html on the site and check the tw
 
 ### Wallet verification
 
-The 27 December wallet implementation was independently tested with actual public testnet reads, headless desktop/mobile browser smoke, mock wallet authorization/signature behavior, and real unsigned Soroban simulations. No actual new wallet signature or transaction submission was exercised. Public testnet proof is not mainnet readiness. Run additional tests:
+The 27 December wallet implementation was independently tested with actual public testnet reads, headless desktop/mobile browser smoke, mock wallet authorization/signature behavior, and real unsigned Soroban simulations. A fresh December 27 app-core run signed and submitted six actual TESTNET transactions using one isolated disposable in-memory signing adapter; the actual installed wallet extension approval UI remains unverified. [Fresh acceptance proof and live verification](https://2s6kqgzqt5-hub.github.io/stellar-guard-suite/runwayguard/stellar-testnet/verify-acceptance.html), [user guide](runwayguard/USER-GUIDE.md). Public testnet proof is not mainnet readiness. Run additional tests:
 
     cd runwayguard/wallet
     npm ci

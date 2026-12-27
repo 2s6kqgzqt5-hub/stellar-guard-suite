@@ -16,7 +16,7 @@
     </a>
     <nav aria-label="Workspace sections">
       <a href="#action">Actions</a><a href="#dashboard">Portfolio</a><a href="#review">Transactions</a>
-      <a href="../stellar-testnet/verify-public.html">Ledger proof <span aria-hidden="true">↗</span></a>
+      <a href="../stellar-testnet/verify-acceptance.html">Latest live proof <span aria-hidden="true">↗</span></a>
     </nav>
     <span class="network"><span class="network-dot"></span> Stellar Testnet</span>
   </header>
@@ -56,7 +56,7 @@
           <div class="card-heading"><span class="step-number secondary-number">02</span><div><h3>Open an existing guard</h3><p>Paste your deployed C-address to read its live state.</p></div></div>
           <label>Stellar guard contract ID<input id="guard" spellcheck="false" autocomplete="off" value="CDAJNVIY4LEHUOU24VT6IAA5X2HWCTKSDVUKWX5BECBRJ7ENXEE7BFFP"></label>
           <button id="refresh" class="secondary">Open &amp; refresh live guard <span aria-hidden="true">→</span></button>
-          <div class="example-box"><span class="small-heading">EXPLORE WITHOUT A WALLET</span><p>The sample guard has a separate historical testnet owner. You can inspect it, but cannot control it with your wallet.</p><button id="example" class="textbutton">Load public guard <span aria-hidden="true">↗</span></button></div>
+          <div class="example-box"><span class="small-heading">EXPLORE WITHOUT A WALLET</span><p>The sample guard has a separate historical testnet owner. You can inspect it, but cannot control it with your wallet.</p><button id="example" class="textbutton">Load public guard <span aria-hidden="true">↗</span></button><button id="exampleLatest" class="textbutton">Load latest verified testnet guard →</button></div>
         </article>
       </div>
     </section>
@@ -106,7 +106,7 @@
 
     <section class="evidence">
       <div><div class="eyebrow">PUBLIC TESTNET EVIDENCE</div><h2>See what already happened on-chain.</h2><p>Archived proof documents the historical guard's deployed contract, actual vault redemption and payout receipts. It is not a new transaction from this browser or your wallet.</p></div>
-      <a href="../stellar-testnet/verify-public.html" class="evidence-link">Read independent ledger proof ↗</a>
+      <a href="../stellar-testnet/verify-acceptance.html" class="evidence-link">Six real Dec 27 acceptance transactions →</a><a href="https://github.com/2s6kqgzqt5-hub/stellar-guard-suite/blob/main/runwayguard/USER-GUIDE.md" class="evidence-link">Step-by-step user guide →</a><a href="../stellar-testnet/verify-public.html" class="evidence-link">Read historical ledger proof ↗</a>
     </section>
     <footer class="bottom"><span>RunwayGuard · Testnet research product · No mainnet support or production audit claimed.</span><a href="../stellar-testnet/README.md">Contract evidence and limits ↗</a></footer>
   </main>

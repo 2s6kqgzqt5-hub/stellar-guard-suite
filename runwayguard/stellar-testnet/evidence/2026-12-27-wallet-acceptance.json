@@ -1,0 +1,84 @@
+{
+  "schema": "runwayguard.acceptance.public.v1",
+  "network": "stellar-testnet",
+  "timestamp": "2026-12-27T19:03:41.261Z",
+  "sourceCommit": "3b15df2468ebdd71739eccde7eeaa1c7102b7109",
+  "coreSha256": "4dc3442d85154d6e076647711b55271c3a295102406e6c67a64b4f5a24c654a2",
+  "guard": "CDR2UC6PACS3Z3E5OVTLYUGJZTP6FKFX3JTBP4BYFU5BFLSFHBP72OWG",
+  "disposableOwner": "GD6FLZS23NMXM4FOIJIKWVVR5WHFRPEWTXEMAQW2PQMSDFOLHX72EPHJ",
+  "vault": "CCLV4H7WTLJQ7ATLHBBQV2WW3OINF3FOY5XZ7VPHZO7NH3D2ZS4GFSF6",
+  "actions": [
+    {
+      "action": "deploy",
+      "hash": "21f76b706716e9ad1f35bfbeeb64dba299e79da12e3e3619d3c72d3211fcb36f",
+      "ledger": 6474901,
+      "actualFeeStroops": "55042",
+      "successful": true
+    },
+    {
+      "action": "fund",
+      "hash": "f3ef4f81f25cc9f5baf0bddfc02355c975237d5b76140a908e52f2b2e2ac8bfc",
+      "ledger": 6474903,
+      "actualFeeStroops": "105016",
+      "successful": true
+    },
+    {
+      "action": "allocate",
+      "hash": "fc44a9b8c2bef2a537670dd09dc54fc5f66d509d30670ae61ae7bc4a18741970",
+      "ledger": 6474906,
+      "actualFeeStroops": "301305",
+      "successful": true
+    },
+    {
+      "action": "bill",
+      "hash": "876d276a4a56abb559ccf6d17e0bdec826c1af6ccaaf244cc87ccad3ca6aeef4",
+      "ledger": 6474908,
+      "actualFeeStroops": "21209",
+      "successful": true
+    },
+    {
+      "action": "redeem",
+      "hash": "01db436505d1a3995136b096de070afab3d798cf69f59c034850ae2fc931f786",
+      "ledger": 6474911,
+      "actualFeeStroops": "49385",
+      "successful": true
+    },
+    {
+      "action": "payout",
+      "hash": "ebb9f95f0974c58dcf4acab5e424fd05f4de4bca9e9e9110968cdeab10d8c9da",
+      "ledger": 6474913,
+      "actualFeeStroops": "38570",
+      "successful": true
+    }
+  ],
+  "refusals": [
+    {
+      "kind": "allocate",
+      "reason": "Not enough live cash above reserve. Allocation is blocked.",
+      "unchangedState": true,
+      "signDelta": 0,
+      "sendDelta": 0
+    },
+    {
+      "kind": "payout",
+      "reason": "Simulation refused: HostError: Error(Contract, #9)",
+      "unchangedState": true,
+      "signDelta": 0,
+      "sendDelta": 0
+    }
+  ],
+  "final": {
+    "cashXlm": "1.9998520",
+    "reserveXlm": "1.0000000",
+    "shares": "0",
+    "revision": 5,
+    "billPaid": true,
+    "redeemedXlm": "4.9998520",
+    "actualPayeeCreditXlm": "28.0000000",
+    "payoutFeeXlm": "0.0038570",
+    "aggregateActualFeeXlm": "0.0570527",
+    "debitEffect": "0027809539579629569-0000000001",
+    "creditEffect": "0027809539579629569-0000000002"
+  },
+  "scope": "Real application-core signed and submitted Stellar TESTNET transactions using one fresh in-memory disposable signer adapter; actual Varial browser extension approval flow not exercised. No real funds or keys persisted."
+}
