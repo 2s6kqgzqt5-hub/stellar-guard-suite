@@ -26,6 +26,7 @@ jobs:
         run: |
           node --test test/workflow.test.mjs
           node scripts/verify-live.mjs
+          node --test live-proof.test.js
       - name: ClearReceipt
         working-directory: clearreceipt
         run: |

@@ -32,3 +32,6 @@ Rust/Soroban source and its archived WASM are provided for inspection; a fresh R
 ## Release boundary
 This repository provides actual working browser tools for review and reproducible tests, not proof that all requirements of a particular hackathon have been met. A separate acceptance round must verify any required live integration and the exact contest submission criteria. No private information, keys, real wallet funds or live transaction submission is included.
 
+
+### Live testnet receipt verification
+Open runwayguard/stellar-testnet/verify-public.html on the site and check the two fixed public testnet Horizon receipts. This verifies exact native asset, amount, sender, destination and operation ID against historical evidence; it never signs or submits. Missing or inconsistent records fail closed. Six additional tests: node --test runwayguard/stellar-testnet/live-proof.test.js.

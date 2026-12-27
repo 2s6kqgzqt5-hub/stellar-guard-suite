@@ -1,0 +1,5 @@
+'use strict';
+const api=window.RunwayProof,button=document.getElementById('check'),rows=document.getElementById('rows'),summary=document.getElementById('summary');
+const display=(c,result)=>{const a=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('p'),t=document.createElement('p'),link=document.createElement('a');h.textContent=c.label;p.textContent=result.state+' — '+result.reason;p.className=result.state==='VERIFIED_EFFECTS'?'verified':'state';t.textContent=c.expected[0].amount+' test XLM';link.textContent='View raw Horizon effects';link.href=api.url(c);link.rel='noreferrer';a.append(h,p,t,link);rows.append(a);};
+button.addEventListener('click',async()=>{button.disabled=true;rows.replaceChildren();summary.textContent='Reading Stellar testnet Horizon…';try{const results=await Promise.all(api.cases.map(c=>api.check(c)));api.cases.forEach((c,i)=>display(c,results[i]));const n=results.filter(r=>r.state==='VERIFIED_EFFECTS').length;summary.textContent=n+'/2 exact public receipts verified at '+new Date().toISOString()+'. Historical testnet, no transaction.';}finally{button.disabled=false;}});
+
