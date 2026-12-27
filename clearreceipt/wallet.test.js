@@ -1,0 +1,22 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),C=require('./wallet-engine');
+const f=require('./public-testnet-capture.json'),a=C.SAMPLE,p=C.normalize(f.operation,a);
+const effects=[
+ {id:'0027695959169351681-0000000001',type:'account_credited',account:p.to,amount:p.amount,asset_type:f.operation.asset_type,asset_code:f.operation.asset_code,asset_issuer:f.operation.asset_issuer,created_at:p.time},
+ {id:'0027695959169351681-0000000002',type:'account_debited',account:p.from,amount:p.amount,asset_type:f.operation.asset_type,asset_code:f.operation.asset_code,asset_issuer:f.operation.asset_issuer,created_at:p.time}
+];
+function mock(change=()=>{}){const db={operation:structuredClone(f.operation),tx:structuredClone(f.transaction),ledger:structuredClone(f.ledger),effects:structuredClone(effects),account:[structuredClone(f.operation)]};change(db);
+ return async(url,opts)=>{assert.equal(new URL(url).origin,C.BASE);assert.equal(opts.method,'GET');assert.equal(opts.credentials,'omit');assert.equal(opts.redirect,'error');assert.equal(opts.referrerPolicy,'no-referrer');let d=url.includes('/effects?')?{_embedded:{records:db.effects}}:url.includes('/operations/')?db.operation:url.includes('/transactions/')?db.tx:url.includes('/ledgers/')?db.ledger:{_embedded:{records:db.account}};return {ok:true,text:async()=>JSON.stringify(d)}};
+}
+test('account checksum and exact positive amounts',()=>{assert(C.address(a));assert(!C.address(a.slice(0,-1)+'A'));assert.throws(()=>C.amount('0'));assert.throws(()=>C.amount('1.00000001'));assert.equal(C.amount('120.0000000'),1200000000n);assert.throws(()=>C.amount('999999999999.9999999'));});
+test('mock public list filters failed, unrelated, duplicates and unsupported',async()=>{const r=await C.list(a,mock(d=>d.account.push({...f.operation},{...f.operation,id:'1234',type:'invoke_host_function'},{...f.operation,id:'1235',transaction_successful:false},{...f.operation,id:'1236',to:f.operation.asset_issuer})));assert.equal(r.rows.length,1);assert.equal(r.excluded,4);});
+test('matches transaction, ledger, debit and credit, not external settlement',async()=>{const r=await C.check(a,p,mock());assert.equal(r.stellarWalletCreditVerified,true);assert.equal(r.externalBookedCreditVerified,false);assert.equal(r.ledger,6448468);assert.equal(r.creditEffect,effects[0].id);});
+for(const [name,fn] of [
+ ['operation amount',d=>d.operation.amount='121'],['wrong op id',d=>d.operation.id='123'],['transaction failure',d=>d.tx.successful=false],['ledger mismatch',d=>d.ledger.sequence++],['ledger timestamp',d=>d.ledger.closed_at='2026-01-01T00:00:00Z'],['missing effect',d=>d.effects.pop()],['duplicate credit',d=>d.effects[1].type='account_credited'],['wrong issuer',d=>d.effects[0].asset_issuer=p.from],['wrong recipient',d=>d.effects[0].account=p.from],['wrong amount',d=>d.effects[0].amount='12'],['wrong effect op',d=>d.effects[0].id='0000000000000000123-0000000001'],['wrong effect time',d=>d.effects[0].created_at='2026-01-01T00:00:00Z']
+])test('fails closed: '+name,async()=>assert.rejects(C.check(a,p,mock(fn))));
+test('refuses unauthorized paths and invalid addresses before fetch',async()=>{let calls=0;const fetcher=async()=>{calls++};await assert.rejects(C.get('/transactions',fetcher));await assert.rejects(C.list('not-an-address',fetcher));assert.equal(calls,0)});
+test('HTTP errors do not generate proof',async()=>assert.rejects(C.check(a,p,async()=>({ok:false,status:429})),/HTTP 429/));
+function fake(net=C.PASS,addr=a){return {isConnected:async()=>({isConnected:true}),getNetworkDetails:async()=>({networkPassphrase:net}),requestAccess:async()=>({address:addr}),getAddress:async()=>({address:addr})}}
+test('mock wallet connect uses permission then reads exact account',async()=>assert.equal(await C.verifyWallet(fake()),a));
+test('mock wallet mainnet rejected before authorization',async()=>{const w=fake('Public Global Stellar Network ; September 2015');w.requestAccess=()=>assert.fail('must not request mainnet access');await assert.rejects(C.verifyWallet(w),/TESTNET/)});
+test('missing extension and wallet rejection fail closed',async()=>{await assert.rejects(C.verifyWallet(null),/unavailable/);const w=fake();w.requestAccess=async()=>({address:'',error:{message:'refused'}});await assert.rejects(C.verifyWallet(w),/rejected/)});
+test('mock wallet switch caught after authorization',async()=>{const w=fake();w.getAddress=async()=>({address:p.from});await assert.rejects(C.verifyWallet(w),/changed/);});
